@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Breadcrumbs, CtaBand, ProjectCard } from "@/components/blocks";
 import { archive, archiveCategories, caseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -20,7 +21,7 @@ export default function WorkPage() {
 					<Breadcrumbs items={[{ name: "Work", href: "/work" }]} />
 					<h1>Selected work</h1>
 					<p className="lead">
-						Three projects explained in detail, followed by an archive of WordPress, Shopify and local business websites I have built or worked on.
+						Three featured projects, each with a full <Link href="/case-studies">case study</Link>, followed by an archive of WordPress, Shopify and local business websites I have built or worked on.
 					</p>
 				</div>
 			</header>
@@ -67,7 +68,7 @@ export default function WorkPage() {
 												<Image src={site.image} alt={`${site.domain} homepage`} width={800} height={500} sizes="(min-width: 1200px) 270px, (min-width: 600px) 45vw, 92vw" loading="lazy" />
 											) : (
 												<div className="no-shot" aria-hidden="true">
-													No screenshot yet
+													{site.domain.replace(/^www\./, "").split(".")[0].replace(/-/g, " ")}
 												</div>
 											)}
 											<p>

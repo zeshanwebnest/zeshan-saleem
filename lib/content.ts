@@ -218,6 +218,16 @@ export interface CaseStudy {
 	pendingNote?: string;
 	/** Thin pages stay out of the index until the content is confirmed */
 	indexable: boolean;
+	/** Designed cover used where no approved screenshot exists: domain plus verified highlights */
+	cover: { domain: string; highlights: string[] };
+	/** The problem the project had to solve */
+	challenge?: string;
+	/** How the work was approached, one paragraph each */
+	approach: string[];
+	role: string;
+	stack: string[];
+	/** Where the "visible features" were observed, shown under that chapter */
+	visibleSource?: string;
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -252,6 +262,17 @@ export const caseStudies: CaseStudy[] = [
 			caption: "The EVoptix homepage: charger finder, category buttons, filters and the first product row. Captured 7 December 2026.",
 		},
 		thumb: { src: evoptixThumb, alt: "EVoptix homepage product filters beside the charger catalogue" },
+		cover: { domain: "evoptix.com", highlights: ["Custom theme", "Homepage filters", "Tracking"] },
+		challenge:
+			"EV chargers differ by where they are installed, their power and their cable type. Shoppers need to compare those details before they buy, and a standard collection grid leaves them to work it out alone.",
+		approach: [
+			"Build the storefront from scratch instead of adapting a ready-made theme, so the layout could follow the way people choose a charger.",
+			"Bring the products and the filters onto the homepage, so shoppers start narrowing the range on the first page they see.",
+			"Add automation and tracking integrations to the store.",
+		],
+		role: "Shopify developer: custom theme, homepage filters and integrations",
+		stack: ["Shopify", "Liquid", "JavaScript", "HTML & CSS", "Tracking integrations"],
+		visibleSource: "Seen on the live homepage on 7 December 2026.",
 		gallery: [{ src: evoptixFinder, alt: "EVoptix charger finder asking where the charger goes, its power and cable type", caption: "The charger finder sits directly above the catalogue." }],
 		indexable: true,
 	},
@@ -277,10 +298,21 @@ export const caseStudies: CaseStudy[] = [
 		visible: [
 			{ title: "Business listings", text: "Listings that present each online business for sale." },
 			{ title: "Transactions", text: "Backend features that support buying and selling through the platform." },
+			{ title: "Buy, sell and valuation paths", text: "Separate routes for buyers and sellers, and a request form for a free site valuation." },
 		],
+		cover: { domain: "investloft.club", highlights: ["Business listings", "Transactions", "Performance & UX"] },
+		challenge:
+			"A marketplace for online businesses has to present each business clearly, support buying and selling, and stay fast and reliable as listings grow.",
+		approach: [
+			"Build custom backend features for business listings and transactions on WordPress, rather than relying only on off-the-shelf plugins.",
+			"Improve performance and UX across the platform.",
+			"Look after domains, hosting and migrations so the platform stayed online and up to date.",
+		],
+		role: "WordPress & web developer (part-time, remote), July 2023 – November 2026",
+		stack: ["WordPress", "PHP", "MySQL", "JavaScript"],
+		visibleSource: "Buy, sell and valuation paths seen in an archived copy of the homepage from October 2025.",
 		gallery: [],
-		pendingNote:
-			"Screens for this project are being prepared. The public site could not be reached on 7 December 2026, so no screenshot or live link is shown yet.",
+		pendingNote: "The public site could not be reached on 7 December 2026, so no live link is shown.",
 		indexable: true,
 	},
 	{
@@ -289,14 +321,19 @@ export const caseStudies: CaseStudy[] = [
 		platform: "Laravel",
 		year: "2025",
 		service: "laravel-development",
-		cardSummary: "A Laravel web application built in 2025.",
+		cardSummary: "A Laravel web application for a basketball community, with member accounts and sign-in, built in 2025.",
 		seoTitle: "Scout Court Laravel Web Application | Zeshan Saleem",
 		seoDescription: "Scout Court, a Laravel web application project by Zeshan Saleem from 2025.",
 		h1: "Scout Court: a Laravel web application",
-		intro: "Scout Court is a Laravel web application I worked on in 2025.",
+		intro: "Scout Court is a Laravel web application for a basketball community, which I worked on in 2025.",
 		need: "",
 		built: ["Laravel web application development"],
-		visible: [],
+		visible: [{ title: "Member accounts", text: "Members sign in, or create an account, to access the basketball community." }],
+		cover: { domain: "scoutcourt.com", highlights: ["Laravel", "Member accounts", "Community"] },
+		approach: ["Develop the web application on Laravel. The details of my scope will be added once they can be shared."],
+		role: "Laravel developer (project, 2025)",
+		stack: ["Laravel", "PHP", "MySQL"],
+		visibleSource: "Seen on the public sign-in page in February 2026.",
 		gallery: [],
 		pendingNote: "A fuller write-up, with approved or redacted screens, will be added once the project scope can be shared.",
 		indexable: false,

@@ -5,6 +5,15 @@ import type { ServiceSlug } from "./content"
 export interface BlogSection {
 	heading: string
 	paragraphs: string[]
+	/** Optional bullet list shown after the paragraphs */
+	bullets?: string[]
+}
+
+export type BlogCategory = "Shopify" | "WordPress" | "Laravel" | "Website care"
+
+export interface BlogFaq {
+	question: string
+	answer: string
 }
 
 export interface BlogPost {
@@ -21,7 +30,16 @@ export interface BlogPost {
 	service?: ServiceSlug
 }
 
-export const blogPosts: BlogPost[] = [
+export interface EnrichedBlogPost extends BlogPost {
+	category: BlogCategory
+	/** Short answer-first summary shown above the article (good for readers and search snippets) */
+	keyPoints: string[]
+	faqs: BlogFaq[]
+	/** Case study the article refers to, if any */
+	caseStudy?: string
+}
+
+const rawPosts: BlogPost[] = [
 	{
 		slug: "wordpress-vs-shopify-which-platform-to-choose",
 		service: "wordpress-development",
@@ -238,3 +256,309 @@ export const blogPosts: BlogPost[] = [
 		],
 	},
 ]
+
+// New long-form guides aimed at the service keywords in the content plan.
+const newPosts: BlogPost[] = [
+	{
+		slug: "wordpress-redesign-vs-rebuild-vs-migration",
+		service: "wordpress-development",
+		title: "WordPress Redesign, Rebuild or Migration: Which Does Your Site Need?",
+		description: "How to tell whether your WordPress site needs a redesign, a rebuild on a custom theme, or a migration to new hosting, with a checklist to bring to a developer.",
+		keywords: ["WordPress redesign", "WordPress redesign developer Lahore", "custom WordPress theme developer Pakistan", "WordPress migration", "redesign WordPress website"],
+		date: "2026-12-07",
+		dateLabel: "7 December 2026",
+		readMinutes: 0,
+		intro: "When a WordPress site stops working for a business, owners usually ask for a redesign. Sometimes that is right. Often the real problem is the theme underneath, or the hosting the site runs on. This guide helps you name the problem before you pay to fix it.",
+		sections: [
+			{
+				heading: "Three different jobs that are often called a redesign",
+				paragraphs: [
+					"A redesign changes how the site looks and how pages are laid out, but keeps the same content and usually the same technical base. It suits a site that works well but looks dated or doesn't match the brand any more.",
+					"A rebuild replaces the theme, and sometimes the page builder, with a custom theme. Content is carried across, but the code that displays it is new. It suits a site that is slow, hard to edit, or held together by plugins that fight each other.",
+					"A migration moves the site to new hosting or a new domain without changing how it looks. It suits a site that is fine on the surface but unreliable, slow to load from the server, or stuck with a host you want to leave.",
+				],
+			},
+			{
+				heading: "Signs you need a redesign",
+				paragraphs: ["A visual redesign is enough when the problems are mostly about presentation:"],
+				bullets: [
+					"The site looks out of date next to your competitors, but it loads quickly and is easy to edit.",
+					"Your services, prices or branding have changed and the pages no longer explain what you sell.",
+					"Visitors land on the site but don't find the contact or quote button.",
+				],
+			},
+			{
+				heading: "Signs you need a rebuild on a custom theme",
+				paragraphs: ["A rebuild is worth considering when the trouble is underneath the design:"],
+				bullets: [
+					"Simple edits break the layout, or only one person knows how to change a page.",
+					"Pages are slow even on good hosting, because the theme loads features you don't use.",
+					"You need a feature, such as listings, bookings or a custom form flow, that your current theme and plugins can't handle cleanly.",
+					"Every plugin or theme update is a risk, so updates are postponed.",
+				],
+			},
+			{
+				heading: "Signs you need a migration",
+				paragraphs: ["A migration is the right first step when the site itself is fine but its home is not:"],
+				bullets: [
+					"The site goes down, or the server responds slowly, even when traffic is normal.",
+					"You can't get backups, staging copies or support from your current host.",
+					"You are changing domain, merging two sites, or moving away from an agency's hosting.",
+				],
+			},
+			{
+				heading: "An example from my own work",
+				paragraphs: [
+					"On Invest Loft, a WordPress platform for buying and selling profitable websites, the work combined all three. I built custom backend features for business listings and transactions, improved performance and UX, and looked after domains, hosting and migrations. Treating them as separate jobs made each one easier to plan and test.",
+				],
+			},
+			{
+				heading: "What to send a developer before any of these",
+				paragraphs: ["You will get a faster and more accurate quote if you prepare:"],
+				bullets: [
+					"Your current site address and admin access, or at least a list of the plugins and theme in use.",
+					"The three things that frustrate you most about the site today.",
+					"Pages, URLs or features that must not change, especially pages that already rank in search.",
+					"Where the site is hosted, and who controls the domain.",
+				],
+			},
+		],
+	},
+	{
+		slug: "shopify-homepage-product-filters",
+		service: "shopify-development",
+		title: "Shopify Homepage Product Filters: When They Help and How to Plan Them",
+		description: "When putting product filters on your Shopify homepage helps shoppers, which filters to choose, and how to plan them, with the EVoptix storefront as an example.",
+		keywords: ["Shopify homepage product filter", "Shopify product filter developer", "Shopify homepage filters", "custom Shopify storefront", "Shopify filter by attribute"],
+		date: "2026-12-07",
+		dateLabel: "7 December 2026",
+		readMinutes: 0,
+		intro: "Most Shopify stores keep filters on collection pages. For some catalogues, moving filtering onto the homepage gets shoppers to the right product faster. This guide explains when that is worth doing and how to plan it so it stays fast and easy to maintain.",
+		sections: [
+			{
+				heading: "When homepage filters make sense",
+				paragraphs: ["Homepage filters help when shoppers arrive knowing their requirements but not the product name. Typical signs:"],
+				bullets: [
+					"Products differ by a few technical attributes, such as size, power, compatibility or material.",
+					"Customers often ask which product suits their situation before they buy.",
+					"The catalogue is small to medium, so showing products straight away is practical.",
+				],
+			},
+			{
+				heading: "When they don't",
+				paragraphs: [
+					"If shoppers mostly browse by style or mood, as in fashion or gifts, large images and curated collections usually work better than filters. If the catalogue runs to thousands of products, a search-led homepage with filters on collection pages is often clearer.",
+				],
+			},
+			{
+				heading: "Choosing the filters",
+				paragraphs: [
+					"Start from the questions customers ask, not from every attribute in your product data. Three or four filters that match real buying decisions beat a long sidebar. Each filter should map to clean, consistent product data, usually product options, tags or metafields, so new products appear in the right results without manual work.",
+				],
+			},
+			{
+				heading: "An example: the EVoptix storefront",
+				paragraphs: [
+					"EVoptix sells home and workplace EV chargers. I built its Shopify storefront from scratch, without a ready-made theme, and brought the products and filters onto the homepage. Today the homepage opens with a short charger finder that asks where the charger will go, its power and its cable type, and the catalogue below has filters for brand, power, cable, maximum price and MID meter beside the products.",
+					"For a product where the wrong choice is costly, that layout lets a shopper narrow the range without leaving the first page.",
+				],
+			},
+			{
+				heading: "Keep it fast and maintainable",
+				paragraphs: ["Filtering on the homepage adds work to the most visited page, so plan for performance from the start:"],
+				bullets: [
+					"Load only the products and data the first view needs, and fetch more as the shopper filters.",
+					"Make the filtered state shareable in the URL, so customers can send a result to someone else.",
+					"Test on a mid-range phone, not only on a desktop.",
+					"Document which product fields drive each filter, so your team keeps the data consistent.",
+				],
+			},
+		],
+	},
+	{
+		slug: "planning-a-laravel-dashboard",
+		service: "laravel-development",
+		title: "Planning a Laravel Dashboard: What to Prepare Before You Hire a Developer",
+		description: "What to decide before building a Laravel admin dashboard or client portal: users and roles, data, integrations and delivery stages, so your quote is accurate.",
+		keywords: ["Laravel dashboard developer", "freelance Laravel dashboard developer Pakistan", "Laravel admin panel development", "custom Laravel application", "Laravel API development"],
+		date: "2026-12-07",
+		dateLabel: "7 December 2026",
+		readMinutes: 0,
+		intro: "A custom dashboard can replace spreadsheets, email threads and copy-pasting between tools. The projects that go smoothly are the ones where a few decisions were made before any code was written. Here is what to prepare.",
+		sections: [
+			{
+				heading: "Start with the people, not the screens",
+				paragraphs: ["List everyone who will use the dashboard and what each of them needs to do. Roles drive almost everything else: what each person can see, what they can change, and what they should be notified about."],
+				bullets: [
+					"Who signs in: staff, managers, clients, partners?",
+					"What each role must be able to view, create, edit and approve.",
+					"What must never be visible to a given role.",
+				],
+			},
+			{
+				heading: "Describe the data you already have",
+				paragraphs: [
+					"Collect examples of the spreadsheets, forms or exports you use today. They show the fields you need, how records relate to each other, and where the data is messy. Cleaning up data is often a bigger task than building the screens, so it is better to know early.",
+				],
+			},
+			{
+				heading: "List the integrations",
+				paragraphs: ["Note every system the dashboard must talk to, and in which direction. Each integration is quoted and tested separately:"],
+				bullets: [
+					"Your website, store or CRM.",
+					"Payment providers or accounting tools.",
+					"Email and notifications.",
+					"Any external APIs, and whether you already have access and documentation for them.",
+				],
+			},
+			{
+				heading: "Plan delivery in stages",
+				paragraphs: [
+					"Ask for the first stage to cover the smallest useful version: sign-in, one core record type and the main list and detail screens. Using it for real will change your priorities for the next stage. In my Laravel work, projects are carried through delivery, testing and fixes, and staged releases make each of those steps easier to check.",
+				],
+			},
+			{
+				heading: "Questions to ask any Laravel developer",
+				paragraphs: ["Before you agree on a quote, ask:"],
+				bullets: [
+					"How will user roles and permissions be handled?",
+					"How will the data be backed up, and who owns the code and the server?",
+					"What is included in testing, and how are bugs after launch handled?",
+					"How will the API be documented if other systems need to use it?",
+				],
+			},
+		],
+	},
+]
+
+/** SEO and reader aids per article: category, answer-first key points and FAQs. */
+const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
+	"wordpress-vs-shopify-which-platform-to-choose": {
+		category: "WordPress",
+		keyPoints: [
+			"Choose Shopify if selling products online is the main job of the site.",
+			"Choose WordPress if your business depends on content, service pages and enquiries.",
+			"Many businesses use both: WordPress for the main site, Shopify for the shop.",
+		],
+		faqs: [
+			{ question: "Is WordPress or Shopify cheaper?", answer: "WordPress software is free, but you pay for hosting, premium plugins and maintenance. Shopify charges a monthly subscription that includes hosting and security, plus the cost of any apps. The cheaper option depends on how much of the technical work you want handled for you." },
+			{ question: "Can I sell products on WordPress?", answer: "Yes. WooCommerce adds a full online shop to WordPress. It suits businesses that want content and a shop on one site and are happy to manage hosting and updates." },
+		],
+	},
+	"shopify-store-customization-guide": {
+		category: "Shopify",
+		keyPoints: [
+			"Start with your theme settings and brand before writing any code.",
+			"Product pages do most of the selling: invest in titles, photos and key details.",
+			"Make deeper code changes on a duplicate theme and test them before publishing.",
+		],
+		faqs: [
+			{ question: "Can I customize a Shopify theme without code?", answer: "Yes. The theme editor lets you change colours, fonts, images and section order without code. Custom layouts and features beyond the theme's sections usually need changes to the theme files." },
+		],
+		caseStudy: "evoptix",
+	},
+	"wordpress-website-maintenance-checklist": {
+		category: "Website care",
+		keyPoints: [
+			"Update WordPress, themes and plugins monthly, testing important sites on staging first.",
+			"Keep automatic off-site backups and check that you can restore them.",
+			"Review speed and Search Console regularly so problems don't build up.",
+		],
+		faqs: [
+			{ question: "How often should a WordPress site be updated?", answer: "Check for updates at least monthly, and apply security updates as soon as they are released. Business-critical sites should be tested on a staging copy first." },
+		],
+	},
+	"domain-and-hosting-basics-for-wordpress": {
+		category: "Website care",
+		keyPoints: [
+			"Your domain is your address; hosting is where the site's files and database live.",
+			"Keep the domain registered in your own name, with auto-renew and current contact details.",
+			"Move files and database together, then check redirects, forms and email after a migration.",
+		],
+		faqs: [
+			{ question: "What happens if my domain expires?", answer: "Your website and any email on that domain stop working, and after a grace period someone else may be able to register it. Turn on auto-renew and keep the registration contact details up to date." },
+		],
+	},
+	"how-to-test-a-website-before-launch": {
+		category: "Website care",
+		keyPoints: [
+			"Test on real phones and several browsers, not only on your own computer.",
+			"Submit every form and complete a test purchase before launch.",
+			"Check titles, links, image alt text, SSL and redirects from old pages.",
+		],
+		faqs: [
+			{ question: "What should I test first before launching a website?", answer: "Test the actions that make you money or bring enquiries: contact forms, quote requests, checkout and payment. Then check layout on phones, page titles, broken links and redirects." },
+		],
+	},
+	"custom-shopify-theme-vs-ready-made-theme": {
+		category: "Shopify",
+		keyPoints: [
+			"A ready-made theme is the fastest, most affordable start for a straightforward catalogue.",
+			"A custom theme pays off when customers need to compare details or answer questions before choosing.",
+			"List customer questions, compared details, product count and required integrations before deciding.",
+		],
+		faqs: [
+			{ question: "How much more does a custom Shopify theme cost?", answer: "A custom theme costs more up front because layouts and features are built for your store rather than configured. The difference depends on the number of page templates and custom features, so ask for a quote based on your catalogue and requirements." },
+			{ question: "Can I switch from a ready-made theme to a custom theme later?", answer: "Yes. Products, collections, customers and orders stay in Shopify, so a new theme can be built and tested on a duplicate before you publish it." },
+		],
+		caseStudy: "evoptix",
+	},
+	"wordpress-redesign-vs-rebuild-vs-migration": {
+		category: "WordPress",
+		keyPoints: [
+			"Redesign when the site works but looks dated or no longer explains what you sell.",
+			"Rebuild on a custom theme when the site is slow, fragile or can't support a feature you need.",
+			"Migrate when the site is fine but the hosting or domain setup is the problem.",
+		],
+		faqs: [
+			{ question: "Will a WordPress redesign affect my search rankings?", answer: "It can, if URLs, page titles or content change without planning. Keep URLs that already rank, redirect any that must change, and check titles and headings before launch." },
+			{ question: "How long does a WordPress redesign take?", answer: "It depends on the number of page templates, how ready the content is and the number of revisions. A rebuild on a custom theme takes longer than a visual redesign of the same site." },
+		],
+		caseStudy: "invest-loft",
+	},
+	"shopify-homepage-product-filters": {
+		category: "Shopify",
+		keyPoints: [
+			"Homepage filters help when shoppers know their requirements but not the product name.",
+			"Pick three or four filters that match real buying decisions, backed by clean product data.",
+			"Plan for speed: load only what the first view needs and test on a mid-range phone.",
+		],
+		faqs: [
+			{ question: "Can Shopify show product filters on the homepage?", answer: "Yes. Filters usually live on collection pages, but a custom theme section can show products and filters on the homepage, as on the EVoptix storefront." },
+			{ question: "What product data do filters need?", answer: "Each filter should map to consistent data, such as product options, tags or metafields, so new products appear in the right results without manual work." },
+		],
+		caseStudy: "evoptix",
+	},
+	"planning-a-laravel-dashboard": {
+		category: "Laravel",
+		keyPoints: [
+			"Define users and roles first: they decide what each screen shows and allows.",
+			"Share real examples of your data and list every integration before asking for a quote.",
+			"Deliver in stages, starting with the smallest version your team can use.",
+		],
+		faqs: [
+			{ question: "Why use Laravel for a business dashboard?", answer: "Laravel is a mature PHP framework with built-in tools for authentication, permissions, databases, queues and APIs, so a custom dashboard can be built around your exact workflow and data." },
+			{ question: "What do I need to prepare before hiring a Laravel developer?", answer: "A list of users and roles, examples of the data you work with today, the systems the dashboard must connect to, and which features matter for the first release." },
+		],
+		caseStudy: "scout-court",
+	},
+}
+
+const wordCount = (post: BlogPost) =>
+	[post.intro, ...post.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? [])])].join(" ").split(/\s+/).length
+
+export const blogPosts: EnrichedBlogPost[] = [...rawPosts, ...newPosts].map((post) => ({
+	...post,
+	// Reading time from the actual text, at about 220 words per minute
+	readMinutes: Math.max(2, Math.round(wordCount(post) / 220)),
+	...extras[post.slug],
+}))
+
+export const blogCategories: BlogCategory[] = ["Shopify", "WordPress", "Laravel", "Website care"]
+
+/** Turns a heading into an anchor id for the table of contents */
+export const headingId = (heading: string) =>
+	heading
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-|-$/g, "")

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PostCard } from "@/components/BlogParts";
 import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
-import { blogPosts } from "@/lib/blog-posts";
-import { getService } from "@/lib/content";
+import { blogPosts, headingId } from "@/lib/blog-posts";
+import { getCaseStudy, getService, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -21,8 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const post = getPost((await params).slug);
 	if (!post) return {};
 	return {
-		...pageMetadata({ title: post.title.length > 55 ? post.title : `${post.title} | Zeshan Saleem`, description: post.description, path: `/blog/${post.slug}`, type: "article", publishedTime: post.date }),
+		...pageMetadata({
+			title: post.title.length > 55 ? post.title : `${post.title} | Zeshan Saleem`,
+			description: post.description,
+			path: `/blog/${post.slug}`,
+			type: "article",
+			publishedTime: post.date,
+		}),
 		keywords: post.keywords,
+		authors: [{ name: profile.name, url: absoluteUrl("/about") }],
 	};
 }
 
@@ -30,19 +39,42 @@ export default async function BlogPostPage({ params }: Props) {
 	const post = getPost((await params).slug);
 	if (!post) notFound();
 	const service = post.service ? getService(post.service) : undefined;
+	const caseStudy = post.caseStudy ? getCaseStudy(post.caseStudy) : undefined;
+	const url = absoluteUrl(`/blog/${post.slug}`);
+	const related = [...blogPosts.filter((item) => item.slug !== post.slug && item.category === post.category), ...blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category)].slice(0, 3);
+	const serviceNoun = service?.inquiry === "shopify" ? "your Shopify store" : service?.inquiry === "laravel" ? "an application" : "your WordPress site";
 
 	return (
 		<>
 			<JsonLd
 				data={{
 					"@context": "https://schema.org",
-					"@type": "BlogPosting",
-					headline: post.title,
-					description: post.description,
-					datePublished: post.date,
-					url: absoluteUrl(`/blog/${post.slug}`),
-					mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
-					author: { "@id": absoluteUrl("/#person"), "@type": "Person", name: "Zeshan Saleem", url: absoluteUrl("/about") },
+					"@graph": [
+						{
+							"@type": "BlogPosting",
+							headline: post.title,
+							description: post.description,
+							datePublished: post.date,
+							dateModified: post.date,
+							url,
+							mainEntityOfPage: url,
+							image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+							articleSection: post.category,
+							keywords: post.keywords.join(", "),
+							wordCount: post.readMinutes * 220,
+							inLanguage: "en",
+							author: { "@type": "Person", "@id": absoluteUrl("/#person"), name: profile.name, url: absoluteUrl("/about") },
+							publisher: { "@type": "Person", "@id": absoluteUrl("/#person"), name: profile.name },
+						},
+						...(post.faqs.length
+							? [
+									{
+										"@type": "FAQPage",
+										mainEntity: post.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+									},
+								]
+							: []),
+					],
 				}}
 			/>
 			<article>
@@ -54,36 +86,96 @@ export default async function BlogPostPage({ params }: Props) {
 								{ name: post.title, href: `/blog/${post.slug}` },
 							]}
 						/>
-						<h1 className="measure" style={{ fontSize: "clamp(2.25rem, 1.6rem + 3vw, 3.75rem)" }}>
-							{post.title}
-						</h1>
+						<span className="eyebrow">{post.category}</span>
+						<h1 style={{ maxWidth: "22ch" }}>{post.title}</h1>
+						<p className="lead">{post.description}</p>
 						<p className="post-meta">
-							<time dateTime={post.date}>{post.dateLabel}</time> · {post.readMinutes} min read · By <Link href="/about">Zeshan Saleem</Link>
+							By <Link href="/about">{profile.name}</Link> · <time dateTime={post.date}>{post.dateLabel}</time> · {post.readMinutes} min read
 						</p>
 					</div>
 				</header>
-				<div className="container prose" style={{ paddingBottom: 48 }}>
-					<p className="lead">{post.intro}</p>
-					{post.sections.map((section) => (
-						<section key={section.heading}>
-							<h2>{section.heading}</h2>
-							{section.paragraphs.map((paragraph) => (
-								<p key={paragraph}>{paragraph}</p>
+
+				<div className="container article-layout" style={{ paddingBottom: 64 }}>
+					<nav className="toc" aria-label="In this article">
+						<p>In this article</p>
+						<ol>
+							{post.sections.map((section) => (
+								<li key={section.heading}>
+									<a href={`#${headingId(section.heading)}`}>{section.heading}</a>
+								</li>
 							))}
-						</section>
-					))}
+							{post.faqs.length > 0 && (
+								<li>
+									<a href="#faq">Frequently asked questions</a>
+								</li>
+							)}
+						</ol>
+					</nav>
+
+					<div className="prose">
+						<aside className="key-points" aria-label="Key takeaways">
+							<p>Key takeaways</p>
+							<ul>
+								{post.keyPoints.map((point) => (
+									<li key={point}>{point}</li>
+								))}
+							</ul>
+						</aside>
+
+						<p className="lead">{post.intro}</p>
+
+						{post.sections.map((section) => (
+							<section key={section.heading}>
+								<h2 id={headingId(section.heading)}>{section.heading}</h2>
+								{section.paragraphs.map((paragraph) => (
+									<p key={paragraph}>{paragraph}</p>
+								))}
+								{section.bullets && (
+									<ul>
+										{section.bullets.map((bullet) => (
+											<li key={bullet}>{bullet}</li>
+										))}
+									</ul>
+								)}
+							</section>
+						))}
+
+						{caseStudy && (
+							<p className="notice" style={{ marginTop: 32 }}>
+								See the full case study: <Link href={`/case-studies/${caseStudy.slug}`}>{caseStudy.h1}</Link>.
+							</p>
+						)}
+
+						{post.faqs.length > 0 && (
+							<section>
+								<h2 id="faq">Frequently asked questions</h2>
+								<div className="faq" style={{ marginTop: 16 }}>
+									{post.faqs.map((faq) => (
+										<details key={faq.question}>
+											<summary>{faq.question}</summary>
+											<p>{faq.answer}</p>
+										</details>
+									))}
+								</div>
+							</section>
+						)}
+
+						<div className="author-box">
+							<Image src={profile.photo} alt="" width={64} height={64} />
+							<p>
+								<strong>Written by {profile.name}</strong>
+								Software engineer in Lahore, building WordPress sites, Shopify stores and Laravel applications for clients since {profile.since}.{" "}
+								<Link href="/about">About me</Link>
+							</p>
+						</div>
+					</div>
 				</div>
 			</article>
+
 			<section className="section-tight">
 				<div className="container">
 					{service ? (
-						<CtaBand
-							title={`Need help with ${service.inquiry === "shopify" ? "your Shopify store" : service.inquiry === "laravel" ? "an application" : "your WordPress site"}?`}
-							text={service.summary}
-							label={service.cta}
-							service={service.inquiry}
-							location={`blog-${post.slug}`}
-						/>
+						<CtaBand title={`Need help with ${serviceNoun}?`} text={service.summary} label={service.cta} service={service.inquiry} location={`blog-${post.slug}`} />
 					) : (
 						<CtaBand title="Need help with your website?" text="I build, redesign and maintain WordPress sites and Shopify stores." label="Discuss my project" location={`blog-${post.slug}`} />
 					)}
@@ -92,6 +184,22 @@ export default async function BlogPostPage({ params }: Props) {
 							Related service: <Link href={`/services/${service.slug}`}>{service.name}</Link>
 						</p>
 					)}
+				</div>
+			</section>
+
+			<section className="section section-surface" aria-labelledby="related-heading">
+				<div className="container">
+					<div className="section-head">
+						<h2 id="related-heading">Related guides</h2>
+						<Link href="/blog" className="text-link arrow">
+							All articles
+						</Link>
+					</div>
+					<div className="post-grid">
+						{related.map((item) => (
+							<PostCard key={item.slug} post={item} />
+						))}
+					</div>
 				</div>
 			</section>
 		</>

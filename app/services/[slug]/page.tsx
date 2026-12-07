@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: Props) {
 						<Link href={contactHref} className="button button-primary" data-cta="contact" data-service={service.inquiry} data-location="service-top">
 							{service.cta}
 						</Link>
-						<Link href={`/work/${example.slug}`} className="text-link arrow">
+						<Link href={`/case-studies/${example.slug}`} className="text-link arrow">
 							See the {example.name} project
 						</Link>
 					</div>

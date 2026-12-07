@@ -30,6 +30,7 @@ export default function SiteFooter() {
 					<p className="footer-heading">Site</p>
 					<ul>
 						<li><Link href="/work">Work</Link></li>
+						<li><Link href="/case-studies">Case studies</Link></li>
 						<li><Link href="/about">About</Link></li>
 						<li><Link href="/pricing">Pricing</Link></li>
 						<li><Link href="/blog">Blog</Link></li>

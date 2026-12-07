@@ -5,6 +5,8 @@ const retiredRoutes = [
 	{ source: "/index-2", destination: "/" },
 	{ source: "/index-3", destination: "/" },
 	{ source: "/work-single", destination: "/work" },
+	// Case studies moved from /work/:slug to their own section
+	{ source: "/work/:slug", destination: "/case-studies/:slug" },
 ];
 
 // The old Vercel address (zeshan-saleem.vercel.app, still printed on the CV) serves a duplicate of the site.

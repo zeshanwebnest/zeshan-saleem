@@ -7,12 +7,12 @@ import { absoluteUrl } from "@/lib/site";
 const CONTENT_UPDATED = new Date("2026-12-07");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const pages = ["/", "/work", "/services", "/about", "/contact", "/pricing", "/blog"];
+	const pages = ["/", "/work", "/case-studies", "/services", "/about", "/contact", "/pricing", "/blog"];
 	return [
 		...pages.map((path) => ({ url: absoluteUrl(path), lastModified: CONTENT_UPDATED })),
 		...services.map((service) => ({ url: absoluteUrl(`/services/${service.slug}`), lastModified: CONTENT_UPDATED })),
 		// Only case studies that are open to indexing; thin ones are noindex until confirmed
-		...caseStudies.filter((item) => item.indexable).map((item) => ({ url: absoluteUrl(`/work/${item.slug}`), lastModified: CONTENT_UPDATED })),
+		...caseStudies.filter((item) => item.indexable).map((item) => ({ url: absoluteUrl(`/case-studies/${item.slug}`), lastModified: CONTENT_UPDATED })),
 		...blogPosts.map((post) => ({ url: absoluteUrl(`/blog/${post.slug}`), lastModified: new Date(post.date) })),
 	];
 }

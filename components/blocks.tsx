@@ -49,26 +49,65 @@ export function Breadcrumbs({ items }: { items: { name: string; href: string }[]
 	);
 }
 
+/* ---------- Screenshot frame and designed cover ---------- */
+
+/** Light browser chrome around a genuine screenshot, showing the site address. */
+export function BrowserFrame({ domain, children, className = "" }: { domain: string; children: React.ReactNode; className?: string }) {
+	return (
+		<div className={`browser ${className}`}>
+			<div className="browser-bar" aria-hidden="true">
+				<span className="browser-dots">
+					<i />
+					<i />
+					<i />
+				</span>
+				<span className="browser-url">{domain}</span>
+			</div>
+			<div className="browser-view">{children}</div>
+		</div>
+	);
+}
+
+/** Designed project cover, used where no approved screenshot exists yet. Not presented as a screenshot. */
+export function ProjectCover({ project, large = false }: { project: CaseStudy; large?: boolean }) {
+	return (
+		<div className={`cover cover-${project.slug}${large ? " cover-large" : ""}`} role="img" aria-label={`${project.name} project cover`}>
+			<div className="cover-top">
+				<span>{project.platform}</span>
+				<span>{project.year}</span>
+			</div>
+			<div>
+				<p className="cover-name">{project.name}</p>
+				<ul className="cover-chips">
+					{project.cover.highlights.map((item) => (
+						<li key={item}>{item}</li>
+					))}
+				</ul>
+			</div>
+			<p className="cover-domain">{project.cover.domain}</p>
+		</div>
+	);
+}
+
 /* ---------- Project card ---------- */
 
 export function ProjectCard({ project, featured = false, headingLevel = "h3", priority = false }: { project: CaseStudy; featured?: boolean; headingLevel?: "h2" | "h3"; priority?: boolean }) {
 	const Heading = headingLevel;
 	const service = getService(project.service);
-	const href = `/work/${project.slug}`;
+	const href = `/case-studies/${project.slug}`;
 	return (
 		<article className={`project-card${featured ? " is-featured" : ""}`}>
-			<Link href={href} tabIndex={-1} aria-hidden="true" className="shot">
-				{project.thumb && featured && project.hero ? (
-					<ResponsiveShot wide={project.hero.src} narrow={project.thumb.src} alt="" sizes="(min-width: 1200px) 620px, (min-width: 900px) 52vw, 92vw" priority={priority} />
-				) : project.thumb ? (
-					<Image src={project.thumb.src} alt="" sizes="(min-width: 1200px) 560px, (min-width: 900px) 46vw, 92vw" placeholder="blur" priority={priority} />
+			<Link href={href} tabIndex={-1} aria-hidden="true" className="project-media">
+				{project.thumb ? (
+					<BrowserFrame domain={project.cover.domain}>
+						{featured && project.hero ? (
+							<ResponsiveShot wide={project.hero.src} narrow={project.thumb.src} alt="" sizes="(min-width: 1200px) 640px, (min-width: 900px) 54vw, 92vw" priority={priority} />
+						) : (
+							<Image src={project.thumb.src} alt="" sizes="(min-width: 1200px) 560px, (min-width: 900px) 46vw, 92vw" placeholder="blur" priority={priority} />
+						)}
+					</BrowserFrame>
 				) : (
-					<div className="shot-pending">
-						<div>
-							<strong>{project.name}</strong>
-							{project.platform} project · screens being prepared
-						</div>
-					</div>
+					<ProjectCover project={project} />
 				)}
 			</Link>
 			<div className="project-card-body">
@@ -79,18 +118,18 @@ export function ProjectCard({ project, featured = false, headingLevel = "h3", pr
 				<Heading>
 					<Link href={href}>{project.name}</Link>
 				</Heading>
-				<p className="muted mb-0">{project.cardSummary}</p>
+				<p className="project-summary">{project.cardSummary}</p>
 				<div className="card-links">
 					<Link href={href} className="text-link arrow">
 						Read the case study<span className="visually-hidden">: {project.name}</span>
 					</Link>
 					{service && (
-						<Link href={`/services/${service.slug}`} className="text-link">
+						<Link href={`/services/${service.slug}`} className="text-link quiet">
 							{service.name}
 						</Link>
 					)}
 					{project.liveUrl && (
-						<a href={project.liveUrl} className="text-link external" target="_blank" rel="noopener">
+						<a href={project.liveUrl} className="text-link quiet external" target="_blank" rel="noopener">
 							View live store<span className="visually-hidden"> (opens in a new tab)</span>
 						</a>
 					)}
@@ -105,24 +144,29 @@ export function ProjectCard({ project, featured = false, headingLevel = "h3", pr
 export function ServiceRows({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
 	const Heading = headingLevel;
 	return (
-		<ul className="service-list">
-			{services.map((service) => (
+		<ol className="service-list">
+			{services.map((service, index) => (
 				<li key={service.slug} className="service-row">
-					<Heading>
-						<Link href={`/services/${service.slug}`}>{service.name}</Link>
-					</Heading>
-					<p>{service.summary}</p>
+					<span className="service-index" aria-hidden="true">
+						0{index + 1}
+					</span>
+					<div>
+						<Heading>
+							<Link href={`/services/${service.slug}`}>{service.name}</Link>
+						</Heading>
+						<p>{service.summary}</p>
+					</div>
 					<div className="row-links">
 						<Link href={`/services/${service.slug}`} className="text-link arrow">
 							Service details<span className="visually-hidden">: {service.name}</span>
 						</Link>
-						<Link href={`/work/${service.exampleSlug}`} className="text-link">
+						<Link href={`/case-studies/${service.exampleSlug}`} className="text-link quiet">
 							Example: {getCaseStudy(service.exampleSlug)?.name}
 						</Link>
 					</div>
 				</li>
 			))}
-		</ul>
+		</ol>
 	);
 }
 
@@ -136,7 +180,7 @@ export function CtaBand({ title, text, label, service, location }: { title: stri
 				<h2>{title}</h2>
 				<p>{text}</p>
 			</div>
-			<Link href={href} className="button button-primary" data-cta="contact" data-service={service} data-location={location}>
+			<Link href={href} className="button button-light arrow" data-cta="contact" data-service={service} data-location={location}>
 				{label}
 			</Link>
 		</div>
@@ -172,7 +216,9 @@ export function ContactSection({ location, id = "contact", headingLevel = "h2", 
 						<li className="muted">Based in Lahore, Pakistan. Working with local and remote clients.</li>
 					</ul>
 				</div>
-				<ContactForm location={location} headingId={`${id}-heading`} defaultService={defaultService} />
+				<div className="form-card">
+					<ContactForm location={location} headingId={`${id}-heading`} defaultService={defaultService} />
+				</div>
 			</div>
 		</section>
 	);
