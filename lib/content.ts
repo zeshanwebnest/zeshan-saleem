@@ -314,6 +314,8 @@ export interface CaseStudy {
 	/** Thin pages stay out of the index until the content is confirmed */
 	indexable: boolean;
 	role: string;
+	/** Short role label for compact tables */
+	roleShort: string;
 	stack: string[];
 	/** Other sites in the project records, with notes */
 	relatedSites?: { domain: string; url: string; note?: string }[];
@@ -357,6 +359,7 @@ export const caseStudies: CaseStudy[] = [
 		gallery: [{ src: evoptixFinder, alt: "EVoptix charger finder asking where the charger goes, its power and cable type", caption: "The charger finder sits directly above the catalogue." }],
 		indexable: true,
 		role: "Shopify developer: custom theme, homepage filters and integrations",
+		roleShort: "Shopify developer",
 		stack: ["Shopify", "Liquid", "JavaScript", "HTML and CSS"],
 	},
 	{
@@ -396,6 +399,7 @@ export const caseStudies: CaseStudy[] = [
 		gallery: [{ src: autofocussFocus, alt: "Autofocuss homepage section with three sector cards: SaaS, healthcare and hospitality", caption: "The sector focus areas on the homepage." }],
 		indexable: true,
 		role: "Full-stack WordPress and web developer (remote), June 2023 – present",
+		roleShort: "Full-stack WordPress developer",
 		stack: ["WordPress", "PHP", "Webflow"],
 		relatedSites: [
 			{ domain: "autofocuss.com", url: "https://autofocuss.com/", note: "autofocuss.in and autofocuss.co.uk now redirect here" },
@@ -435,6 +439,7 @@ export const caseStudies: CaseStudy[] = [
 		pendingNote: "Technical details and the exact scope of my work on this site will be added once confirmed.",
 		indexable: true,
 		role: "Website developer",
+		roleShort: "Website developer",
 		stack: [],
 	},
 	{
@@ -462,6 +467,7 @@ export const caseStudies: CaseStudy[] = [
 		pendingNote: "The public site could not be reached on 7 December 2026, so no live link or screenshot is shown.",
 		indexable: true,
 		role: "WordPress and web developer (part-time, remote), July 2023 – November 2026",
+		roleShort: "WordPress & web developer",
 		stack: ["WordPress", "PHP", "MySQL", "JavaScript"],
 	},
 	{
@@ -485,6 +491,7 @@ export const caseStudies: CaseStudy[] = [
 		pendingNote: "A fuller write-up, with approved or redacted screens, will be added once the project scope can be shared.",
 		indexable: false,
 		role: "Laravel developer (project, 2025)",
+		roleShort: "Laravel developer",
 		stack: ["Laravel", "PHP", "MySQL"],
 	},
 ];
@@ -506,6 +513,10 @@ export interface Experience {
 	location: string;
 	points: string[];
 	tools: string[];
+	/** "YYYY-MM"; end omitted while the role is current */
+	start: string;
+	end?: string;
+	related: { label: string; href: string }[];
 }
 
 /** Development roles from the résumé (Dec 2026), most recent first. The full chronology is in the CV. */
@@ -522,6 +533,8 @@ export const experience: Experience[] = [
 			"WordPress, Shopify and PHP/Laravel development, website maintenance and performance optimisation.",
 		],
 		tools: ["WordPress", "Shopify", "PHP", "Laravel"],
+		start: "2025-02",
+		related: [{ label: "WordPress websites, themes and plugins", href: "/services/wordpress-development" }, { label: "Shopify storefront development", href: "/services/shopify-development" }],
 	},
 	{
 		id: "stellar",
@@ -532,6 +545,8 @@ export const experience: Experience[] = [
 		location: "Pakistan",
 		points: ["Project-based development for custom software: web applications, APIs and dashboards built to client requirements, through delivery, testing and fixes."],
 		tools: ["Laravel", "PHP", "REST APIs", "MySQL"],
+		start: "2025-03",
+		related: [{ label: "Web application development", href: "/services/laravel-development" }, { label: "Scout Court case study", href: "/case-studies/scout-court" }],
 	},
 	{
 		id: "autofocuss",
@@ -546,6 +561,8 @@ export const experience: Experience[] = [
 			"Automation workflows and payment integrations.",
 		],
 		tools: ["WordPress", "PHP", "Webflow"],
+		start: "2023-06",
+		related: [{ label: "Autofocuss Marketing case study", href: "/case-studies/autofocuss-marketing" }, { label: "WordPress theme development", href: "/services/wordpress-development#themes" }],
 	},
 	{
 		id: "pak-champ",
@@ -560,6 +577,9 @@ export const experience: Experience[] = [
 			"Laravel web applications, with performance and UX optimisation.",
 		],
 		tools: ["WordPress", "PHP", "Shopify", "Laravel"],
+		start: "2025-05",
+		end: "2026-11",
+		related: [{ label: "Shopify storefront development", href: "/services/shopify-development" }, { label: "Web application development", href: "/services/laravel-development" }],
 	},
 	{
 		id: "dynamasstech",
@@ -570,6 +590,9 @@ export const experience: Experience[] = [
 		location: "Lahore, Pakistan",
 		points: ["Senior CMS developer and associate team lead, responsible for website development and management across client projects."],
 		tools: ["WordPress", "CMS"],
+		start: "2025-08",
+		end: "2025-12",
+		related: [{ label: "Custom WordPress websites and redesigns", href: "/services/wordpress-development#websites" }],
 	},
 	{
 		id: "invest-loft",
@@ -583,6 +606,9 @@ export const experience: Experience[] = [
 			"Performance and UX optimisation; domains, hosting and migrations.",
 		],
 		tools: ["WordPress", "PHP", "MySQL"],
+		start: "2023-07",
+		end: "2026-11",
+		related: [{ label: "Invest Loft case study", href: "/case-studies/invest-loft" }, { label: "WordPress plugin development", href: "/services/wordpress-development#plugins" }],
 	},
 	{
 		id: "c-zone",
@@ -593,6 +619,9 @@ export const experience: Experience[] = [
 		location: "Rahim Yar Khan, Pakistan",
 		points: ["WordPress development and customisation, website testing and website management."],
 		tools: ["WordPress"],
+		start: "2021-09",
+		end: "2022-09",
+		related: [{ label: "Custom WordPress websites and redesigns", href: "/services/wordpress-development#websites" }],
 	},
 ];
 

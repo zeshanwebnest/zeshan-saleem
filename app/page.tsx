@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactSection, JsonLd, personSchema } from "@/components/blocks";
 import ExperienceTabs from "@/components/home/ExperienceTabs";
+import { ProjectArt } from "@/components/ProjectArt";
 import WorkShowcase, { type ShowcaseProject } from "@/components/home/WorkShowcase";
 import { blogPosts } from "@/lib/blog-posts";
 import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceDirectory, skillGroups } from "@/lib/content";
@@ -37,14 +38,15 @@ export default function Home() {
 		category: categoryOf(project.slug),
 		summary: project.contribution,
 		image: project.hero ? { src: project.hero.src, alt: project.hero.alt } : undefined,
+		art: project.hero ? undefined : <ProjectArt slug={project.slug} />,
 		domain: project.domain,
 		live: Boolean(project.liveUrl),
 		liveUrl: project.liveUrl,
+		// The same four rows for every project, so each slide has the same shape
 		rows: [
 			{ label: "Client", value: project.name },
-			{ label: "My role", value: project.role },
-			...(project.platform ? [{ label: "Platform", value: project.platform }] : []),
-			...(project.year ? [{ label: "When", value: project.year }] : []),
+			{ label: "My role", value: project.roleShort },
+			{ label: "Type", value: categoryOf(project.slug) },
 			{ label: "Service", value: getService(project.service)?.name ?? "" },
 		],
 	}));
@@ -179,7 +181,7 @@ export default function Home() {
 						</a>
 						.
 					</p>
-					<ExperienceTabs items={experience} />
+					<ExperienceTabs items={experience} degree={{ label: "BS degree (IUB)", start: "2020-10", end: "2024-06" }} />
 				</section>
 
 				{/* Education */}

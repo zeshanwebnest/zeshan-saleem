@@ -939,8 +939,153 @@ main:focus {
 	color: var(--text);
 }
 
-.xp-company .badge {
-	margin-left: 6px;
+.xp-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 4px;
+}
+
+.xp-badges .badge {
+	margin-left: 0;
+}
+
+.xp-side {
+	display: grid;
+	gap: 16px;
+	align-content: start;
+}
+
+.xp-related {
+	margin-top: 22px;
+	padding-top: 18px;
+	border-top: 1px solid var(--line);
+}
+
+.xp-related-label {
+	display: block;
+	margin: 0 0 8px;
+	font-family: var(--font-mono);
+	font-size: 0.8125rem;
+	color: var(--accent);
+}
+
+.xp-related ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: 0.875rem;
+}
+
+/* Career timeline chart */
+.xp-timeline {
+	margin: 0;
+	padding: 22px 24px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--panel-2);
+}
+
+.xp-timeline figcaption {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 16px;
+	margin-bottom: 14px;
+}
+
+.xp-legend {
+	font-size: 0.75rem;
+	color: var(--quiet);
+}
+
+.tl-grid,
+.tl-rows li {
+	display: grid;
+	grid-template-columns: 150px minmax(0, 1fr);
+	align-items: center;
+}
+
+.tl-grid {
+	position: relative;
+	height: 20px;
+	margin-left: 150px;
+	display: block;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	color: var(--quiet);
+}
+
+.tl-year {
+	position: absolute;
+	top: 0;
+	transform: translateX(-2px);
+}
+
+.tl-rows {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.tl-rows li {
+	min-height: 30px;
+}
+
+.tl-name {
+	overflow: hidden;
+	padding-right: 12px;
+	font-size: 0.8125rem;
+	color: var(--muted);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.tl-track {
+	position: relative;
+	height: 30px;
+	background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 7));
+}
+
+.tl-bar {
+	position: absolute;
+	top: 9px;
+	height: 12px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: #3a4741;
+	cursor: pointer;
+}
+
+.tl-rows li.is-active .tl-name {
+	color: var(--text);
+	font-weight: 600;
+}
+
+.tl-rows li.is-active .tl-bar {
+	background: var(--accent);
+}
+
+.tl-edu .tl-bar {
+	background: transparent;
+	border: 1.5px dashed var(--quiet);
+	cursor: default;
+}
+
+@media (max-width: 599.98px) {
+	.tl-grid {
+		margin-left: 104px;
+	}
+
+	.tl-grid,
+	.tl-rows li {
+		grid-template-columns: 104px minmax(0, 1fr);
+	}
 }
 
 .xp-period {
@@ -1090,20 +1235,28 @@ main:focus {
 	color: var(--accent-ink);
 }
 
+/* All slides occupy the same cell, so the stage always has the tallest slide's height */
 .showcase-stage {
+	display: grid;
 	border: 1px solid var(--line);
 	border-radius: 12px;
 	background: var(--panel-2);
 }
 
 .showcase-slide {
+	grid-area: 1 / 1;
 	display: grid;
 	gap: 24px;
+	align-content: start;
 	padding: 20px;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.2s ease;
 }
 
-.showcase-slide[hidden] {
-	display: none;
+.showcase-slide.is-active {
+	visibility: visible;
+	opacity: 1;
 }
 
 .showcase-media {
@@ -1115,11 +1268,18 @@ main:focus {
 	background: #fff;
 }
 
-.showcase-media img {
+.showcase-media img,
+.showcase-media .project-art {
+	display: block;
 	width: 100%;
+	height: auto;
 	aspect-ratio: 16 / 10;
 	object-fit: cover;
 	object-position: top;
+}
+
+.showcase-summary {
+	min-height: 3.2em;
 }
 
 .showcase-cover {
@@ -1220,10 +1380,29 @@ main:focus {
 
 @media (min-width: 960px) {
 	.showcase-slide {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
 		gap: 40px;
+		align-items: center;
 		padding: 32px;
 	}
+}
+
+/* Illustrations used where there is no approved screenshot */
+.project-art {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.art-thumb,
+.art-hero {
+	overflow: hidden;
+	border-radius: 10px;
+	border: 1px solid var(--line-strong);
+}
+
+.art-hero {
+	border-radius: 12px;
 }
 
 /* ---------- Skills ---------- */

@@ -10,6 +10,8 @@ export interface ShowcaseProject {
 	category: string;
 	summary: string;
 	image?: { src: StaticImageData; alt: string };
+	/** Illustration rendered on the server, for projects without a screenshot */
+	art?: React.ReactNode;
 	domain: string;
 	live: boolean;
 	liveUrl?: string;
@@ -18,8 +20,9 @@ export interface ShowcaseProject {
 
 /**
  * Filterable project showcase: one project at a time with a "Project info" table,
- * previous/next buttons and a position counter. All projects are rendered as links in the HTML;
- * inactive ones are hidden, so the case studies stay crawlable.
+ * previous/next buttons and a position counter.
+ * All slides share one grid cell, so the stage is always as tall as the tallest project and never jumps;
+ * inactive slides are invisible and inert. Every project stays in the HTML as a crawlable link.
  */
 export default function WorkShowcase({ projects }: { projects: ShowcaseProject[] }) {
 	const categories = useMemo(() => ["All", ...Array.from(new Set(projects.map((project) => project.category)))], [projects]);
@@ -28,6 +31,7 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
 	const visible = filter === "All" ? projects : projects.filter((project) => project.category === filter);
 	const current = Math.min(index, visible.length - 1);
 	const go = (step: number) => setIndex((current + step + visible.length) % visible.length);
+	const activeSlug = visible[current]?.slug;
 
 	return (
 		<div className="showcase">
@@ -50,25 +54,24 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
 
 			<div className="showcase-stage" aria-live="polite">
 				{projects.map((project) => {
-					const shown = visible[current]?.slug === project.slug;
+					const shown = project.slug === activeSlug;
 					return (
-						<article key={project.slug} className="showcase-slide" hidden={!shown} aria-label={`${project.name}, project ${visible.indexOf(project) + 1} of ${visible.length}`}>
+						<article
+							key={project.slug}
+							className={`showcase-slide${shown ? " is-active" : ""}`}
+							aria-hidden={!shown}
+							inert={!shown}
+							aria-label={`${project.name}, project ${visible.indexOf(project) + 1} of ${visible.length}`}
+						>
 							<Link href={`/case-studies/${project.slug}`} className="showcase-media" tabIndex={-1} aria-hidden="true">
-								{project.image ? (
-									<Image src={project.image.src} alt="" sizes="(min-width: 960px) 520px, 92vw" placeholder="blur" />
-								) : (
-									<span className="showcase-cover">
-										<span className="showcase-cover-name">{project.name}</span>
-										<span className="showcase-cover-domain">{project.domain}</span>
-									</span>
-								)}
+								{project.image ? <Image src={project.image.src} alt="" sizes="(min-width: 960px) 540px, 92vw" placeholder="blur" /> : project.art}
 							</Link>
 							<div className="showcase-body">
 								<h3>
 									<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
 									<span className={`badge${project.live ? " badge-live" : ""}`}>{project.live ? "Live" : "Site offline"}</span>
 								</h3>
-								<p>{project.summary}</p>
+								<p className="showcase-summary">{project.summary}</p>
 								<p className="info-label">Project info</p>
 								<dl className="info-table">
 									{project.rows.map((row) => (

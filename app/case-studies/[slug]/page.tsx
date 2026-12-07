@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd, TypeCover } from "@/components/blocks";
+import { hasProjectArt, ProjectArt } from "@/components/ProjectArt";
 import { caseStudies, getCaseStudy, getService } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -76,6 +77,13 @@ export default async function CaseStudyPage({ params }: Props) {
 					<figure className="shot">
 						<Image src={project.hero.src} alt={project.hero.alt} priority placeholder="blur" sizes="(min-width: 1260px) 1180px, 94vw" />
 						{project.hero.caption && <figcaption>{project.hero.caption}</figcaption>}
+					</figure>
+				) : hasProjectArt(project.slug) ? (
+					<figure className="shot">
+						<div className="art-hero">
+							<ProjectArt slug={project.slug} />
+						</div>
+						<figcaption>Illustration. Screenshots of the site will be added once approved.</figcaption>
 					</figure>
 				) : (
 					<TypeCover project={project} />
