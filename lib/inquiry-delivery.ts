@@ -1,6 +1,7 @@
 import "server-only";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { profile } from "@/lib/content";
 
 export interface Inquiry {
 	name: string;
@@ -30,12 +31,53 @@ function format(inquiry: Inquiry) {
 	return { subject, textBody, htmlBody };
 }
 
+// FormSubmit is the owner's chosen delivery service (set up on the live site in Dec 2026). It needs no API key:
+// the first message to a new address triggers a one-time activation email to that inbox.
+const FORMSUBMIT_DEFAULT_TO = profile.email;
+
+async function sendWithFormSubmit(inquiry: Inquiry, subject: string): Promise<boolean> {
+	const to = process.env.CONTACT_FORMSUBMIT_EMAIL || FORMSUBMIT_DEFAULT_TO;
+	const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.zeshansaleem.com").replace(/\/+$/, "");
+	try {
+		const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+			method: "POST",
+			// FormSubmit identifies the form by the page it was sent from
+			headers: { "Content-Type": "application/json", Accept: "application/json", Origin: site, Referer: `${site}/` },
+			body: JSON.stringify({
+				_subject: subject,
+				_template: "table",
+				_replyto: inquiry.email,
+				Name: inquiry.name,
+				Email: inquiry.email,
+				Service: inquiry.service ?? "",
+				Budget: inquiry.budget ?? "",
+				Website: inquiry.website ?? "",
+				"Sent from": inquiry.sourcePage ?? "",
+				"Project brief": inquiry.brief,
+			}),
+			signal: AbortSignal.timeout(15000),
+		});
+		const result = (await response.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+		// FormSubmit answers 200 even when it refuses (e.g. activation pending), so check the body as well
+		if (!response.ok || String(result.success) !== "true") {
+			console.error(`[inquiry] FormSubmit did not accept the message: ${response.status} ${result.message ?? ""}`);
+			return false;
+		}
+		return true;
+	} catch (error) {
+		console.error("[inquiry] FormSubmit request failed", error);
+		return false;
+	}
+}
+
 /**
  * Sends an inquiry to the owner's inbox. Returns true only when the provider accepted the message.
  *
- * Production: set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL (a sender on a domain verified in Resend).
- * Testing without a provider: `next dev`, or any build with CONTACT_OUTBOX=1, writes the inquiry to .outbox/ instead.
- * A deployed build without configuration reports failure, so visitors are never shown a false confirmation.
+ * Order of providers:
+ * 1. Resend, when RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL are set.
+ * 2. Testing: `next dev`, or any build with CONTACT_OUTBOX=1, writes the inquiry to .outbox/ instead of sending.
+ * 3. FormSubmit in production builds (to CONTACT_FORMSUBMIT_EMAIL, or the owner's address). Set CONTACT_FORMSUBMIT=off to disable.
+ * If nothing accepts the message, the visitor sees an error with the email address, never a false confirmation.
  */
 export async function deliverInquiry(inquiry: Inquiry): Promise<boolean> {
 	const { subject, textBody, htmlBody } = format(inquiry);
@@ -73,6 +115,8 @@ export async function deliverInquiry(inquiry: Inquiry): Promise<boolean> {
 		console.info(`[inquiry] Email delivery is not configured; saved to ${file}`);
 		return true;
 	}
+
+	if (process.env.CONTACT_FORMSUBMIT !== "off") return sendWithFormSubmit(inquiry, subject);
 
 	console.error("[inquiry] Email delivery is not configured: set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL.");
 	return false;
