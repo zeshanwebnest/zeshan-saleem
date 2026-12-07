@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { Breadcrumbs, CtaBand, JsonLd, ProjectCard } from "@/components/blocks";
+import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { caseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-	title: "Case Studies: Shopify, WordPress & Laravel – Zeshan Saleem",
+	title: "Case Studies: Shopify, WordPress & Web Projects – Zeshan Saleem",
 	description:
-		"In-depth case studies by Zeshan Saleem: the EVoptix custom Shopify storefront, Invest Loft's listing and transaction features, and the Scout Court Laravel app.",
+		"Case studies by Zeshan Saleem: the EVoptix Shopify storefront, websites for Autofocuss Marketing, the Electric Miles website, Invest Loft and Scout Court.",
 	path: "/case-studies",
 });
 
@@ -26,36 +26,22 @@ export default function CaseStudiesPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Case studies", href: "/case-studies" }]} />
-					<span className="eyebrow">Case studies</span>
-					<h1>
-						How the work was <em>built</em>
-					</h1>
+					<h1>Case studies</h1>
 					<p className="lead">
-						Each case study covers what the client needed, how I approached it, what I built myself, and what visitors can see. For a wider view of my work, see
-						the <Link href="/work">website archive</Link>.
+						What each client needed, what I built myself, and what visitors can see. The wider list of sites I've worked on is in the{" "}
+						<Link href="/work#archive">website archive</Link>.
 					</p>
 				</div>
 			</header>
-
-			<section className="section-tight" style={{ paddingTop: 0 }}>
+			<section className="section" style={{ paddingTop: 0, borderTop: 0 }}>
 				<div className="container">
 					<h2 className="visually-hidden">All case studies</h2>
-					<div className="work-grid">
-						{caseStudies.map((project, index) => (
-							<ProjectCard key={project.slug} project={project} featured={index === 0} priority={index === 0} />
-						))}
-					</div>
+					<CaseList projects={caseStudies} />
 				</div>
 			</section>
-
-			<section className="section-tight">
+			<section className="section">
 				<div className="container">
-					<CtaBand
-						title="Want your project to be the next case study?"
-						text="Send a short brief about the site, store or application you have in mind."
-						label="Discuss my project"
-						location="case-studies"
-					/>
+					<CtaBand title="What are you looking to build?" text="Send a short brief about the site, store or application you have in mind." label="Discuss a project" location="case-studies" />
 				</div>
 			</section>
 		</>

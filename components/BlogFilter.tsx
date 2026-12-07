@@ -19,7 +19,7 @@ export default function BlogFilter({ categories, children }: { categories: strin
 					</li>
 				))}
 			</ul>
-			<style>{active === "All" ? "" : `.blog-filter .post-card:not([data-category="${active}"]){display:none}`}</style>
+			<style>{active === "All" ? "" : `.blog-filter .post-item:not([data-category="${active}"]){display:none}`}</style>
 			{children}
 		</div>
 	);

@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import ResponsiveShot from "@/components/ResponsiveShot";
-import { getCaseStudy, getService, profile, services, type CaseStudy } from "@/lib/content";
+import { getCaseStudy, profile, serviceDirectory, getService, type CaseStudy } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
 /* ---------- JSON-LD ---------- */
@@ -22,7 +21,7 @@ export const personSchema = {
 	address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
 	sameAs: [profile.linkedin],
 	alumniOf: { "@type": "CollegeOrUniversity", name: "The Islamia University of Bahawalpur" },
-	knowsAbout: ["WordPress", "Shopify", "Laravel", "PHP", "WooCommerce", "JavaScript", "MySQL"],
+	knowsAbout: ["WordPress", "WordPress theme development", "WordPress plugin development", "Shopify", "Laravel", "PHP", "MySQL"],
 };
 
 /* ---------- Breadcrumbs ---------- */
@@ -49,120 +48,38 @@ export function Breadcrumbs({ items }: { items: { name: string; href: string }[]
 	);
 }
 
-/* ---------- Screenshot frame and designed cover ---------- */
-
-/** Light browser chrome around a genuine screenshot, showing the site address. */
-export function BrowserFrame({ domain, children, className = "" }: { domain: string; children: React.ReactNode; className?: string }) {
+/** Type-led cover for projects without an approved screenshot. Not presented as a screenshot. */
+export function TypeCover({ project }: { project: CaseStudy }) {
 	return (
-		<div className={`browser ${className}`}>
-			<div className="browser-bar" aria-hidden="true">
-				<span className="browser-dots">
-					<i />
-					<i />
-					<i />
-				</span>
-				<span className="browser-url">{domain}</span>
-			</div>
-			<div className="browser-view">{children}</div>
+		<div className="type-cover" role="img" aria-label={`${project.name}: no screenshot available yet`}>
+			<p className="cover-meta">{[project.platform, project.year].filter(Boolean).join(" · ")}</p>
+			<p className="cover-title">{project.name}</p>
+			<p className="cover-meta">{project.domain}</p>
 		</div>
 	);
 }
 
-/** Designed project cover, used where no approved screenshot exists yet. Not presented as a screenshot. */
-export function ProjectCover({ project, large = false }: { project: CaseStudy; large?: boolean }) {
-	return (
-		<div className={`cover cover-${project.slug}${large ? " cover-large" : ""}`} role="img" aria-label={`${project.name} project cover`}>
-			<div className="cover-top">
-				<span>{project.platform}</span>
-				<span>{project.year}</span>
-			</div>
-			<div>
-				<p className="cover-name">{project.name}</p>
-				<ul className="cover-chips">
-					{project.cover.highlights.map((item) => (
-						<li key={item}>{item}</li>
-					))}
-				</ul>
-			</div>
-			<p className="cover-domain">{project.cover.domain}</p>
-		</div>
-	);
-}
+const projectKind = (project: CaseStudy) => [project.platform, project.year].filter(Boolean).join(" · ") || getService(project.service)?.name;
 
-/* ---------- Project card ---------- */
+/* ---------- Homepage project index ---------- */
 
-export function ProjectCard({ project, featured = false, headingLevel = "h3", priority = false }: { project: CaseStudy; featured?: boolean; headingLevel?: "h2" | "h3"; priority?: boolean }) {
-	const Heading = headingLevel;
-	const service = getService(project.service);
-	const href = `/case-studies/${project.slug}`;
+/** Compact rows: name, one sentence about my contribution and a small thumbnail. */
+export function ProjectRows({ projects, leadSlug }: { projects: CaseStudy[]; leadSlug?: string }) {
 	return (
-		<article className={`project-card${featured ? " is-featured" : ""}`}>
-			<Link href={href} tabIndex={-1} aria-hidden="true" className="project-media">
-				{project.thumb ? (
-					<BrowserFrame domain={project.cover.domain}>
-						{featured && project.hero ? (
-							<ResponsiveShot wide={project.hero.src} narrow={project.thumb.src} alt="" sizes="(min-width: 1200px) 640px, (min-width: 900px) 54vw, 92vw" priority={priority} />
-						) : (
-							<Image src={project.thumb.src} alt="" sizes="(min-width: 1200px) 560px, (min-width: 900px) 46vw, 92vw" placeholder="blur" priority={priority} />
-						)}
-					</BrowserFrame>
-				) : (
-					<ProjectCover project={project} />
-				)}
-			</Link>
-			<div className="project-card-body">
-				<div className="project-meta">
-					<span className="tag">{project.platform}</span>
-					{project.year && <span>{project.year}</span>}
-				</div>
-				<Heading>
-					<Link href={href}>{project.name}</Link>
-				</Heading>
-				<p className="project-summary">{project.cardSummary}</p>
-				<div className="card-links">
-					<Link href={href} className="text-link arrow">
-						Read the case study<span className="visually-hidden">: {project.name}</span>
-					</Link>
-					{service && (
-						<Link href={`/services/${service.slug}`} className="text-link quiet">
-							{service.name}
-						</Link>
+		<ol className="project-rows">
+			{projects.map((project) => (
+				<li key={project.slug} className={`project-row${project.slug === leadSlug ? " is-lead" : ""}`}>
+					{project.thumb ? (
+						<Image className="project-row-thumb" src={project.thumb.src} alt="" width={96} height={72} sizes="96px" />
+					) : (
+						<span className="project-row-thumb" aria-hidden="true" />
 					)}
-					{project.liveUrl && (
-						<a href={project.liveUrl} className="text-link quiet external" target="_blank" rel="noopener">
-							View live store<span className="visually-hidden"> (opens in a new tab)</span>
-						</a>
-					)}
-				</div>
-			</div>
-		</article>
-	);
-}
-
-/* ---------- Service rows ---------- */
-
-export function ServiceRows({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
-	const Heading = headingLevel;
-	return (
-		<ol className="service-list">
-			{services.map((service, index) => (
-				<li key={service.slug} className="service-row">
-					<span className="service-index" aria-hidden="true">
-						0{index + 1}
-					</span>
 					<div>
-						<Heading>
-							<Link href={`/services/${service.slug}`}>{service.name}</Link>
-						</Heading>
-						<p>{service.summary}</p>
-					</div>
-					<div className="row-links">
-						<Link href={`/services/${service.slug}`} className="text-link arrow">
-							Service details<span className="visually-hidden">: {service.name}</span>
-						</Link>
-						<Link href={`/case-studies/${service.exampleSlug}`} className="text-link quiet">
-							Example: {getCaseStudy(service.exampleSlug)?.name}
-						</Link>
+						<h3>
+							<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+						</h3>
+						<p>{project.contribution}</p>
+						<span className="project-kind">{projectKind(project)}</span>
 					</div>
 				</li>
 			))}
@@ -170,17 +87,81 @@ export function ServiceRows({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3
 	);
 }
 
-/* ---------- CTA band ---------- */
+/* ---------- Case list (work and case studies pages) ---------- */
+
+export function CaseList({ projects, headingLevel = "h3" }: { projects: CaseStudy[]; headingLevel?: "h2" | "h3" }) {
+	const Heading = headingLevel;
+	return (
+		<ol className="case-list">
+			{projects.map((project) => {
+				const service = getService(project.service);
+				return (
+					<li key={project.slug} className="case-item">
+						{project.thumb ? (
+							<Image src={project.thumb.src} alt="" sizes="(min-width: 760px) 280px, 92vw" placeholder="blur" />
+						) : (
+							<TypeCover project={project} />
+						)}
+						<div>
+							<p className="post-meta">{projectKind(project)}</p>
+							<Heading>
+								<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+							</Heading>
+							<p>{project.contribution}</p>
+							<div className="case-links">
+								{service && <Link href={`/services/${service.slug}`}>{service.name}</Link>}
+								{project.liveUrl && (
+									<a href={project.liveUrl} className="external" target="_blank" rel="noopener">
+										{project.liveLabel}
+										<span className="visually-hidden"> (opens in a new tab)</span>
+									</a>
+								)}
+							</div>
+						</div>
+					</li>
+				);
+			})}
+		</ol>
+	);
+}
+
+/* ---------- Services directory ---------- */
+
+export function ServiceDirectory({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
+	const Heading = headingLevel;
+	return (
+		<ul className="service-directory">
+			{serviceDirectory.map((entry) => {
+				const project = getCaseStudy(entry.project);
+				return (
+					<li key={entry.name} className="service-entry">
+						<Heading>
+							<Link href={entry.href}>{entry.name}</Link>
+						</Heading>
+						<p>{entry.description}</p>
+						{project && (
+							<p className="related">
+								Related work: <Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+							</p>
+						)}
+					</li>
+				);
+			})}
+		</ul>
+	);
+}
+
+/* ---------- CTA strip ---------- */
 
 export function CtaBand({ title, text, label, service, location }: { title: string; text: string; label: string; service?: string; location: string }) {
 	const href = service ? `/contact?service=${service}` : "/contact";
 	return (
-		<div className="cta-band">
+		<div className="cta-strip">
 			<div>
 				<h2>{title}</h2>
 				<p>{text}</p>
 			</div>
-			<Link href={href} className="button button-light arrow" data-cta="contact" data-service={service} data-location={location}>
+			<Link href={href} className="button button-primary" data-cta="contact" data-service={service} data-location={location}>
 				{label}
 			</Link>
 		</div>
@@ -192,14 +173,11 @@ export function CtaBand({ title, text, label, service, location }: { title: stri
 export function ContactSection({ location, id = "contact", headingLevel = "h2", defaultService }: { location: string; id?: string; headingLevel?: "h1" | "h2"; defaultService?: string }) {
 	const Heading = headingLevel;
 	return (
-		<section id={id} className="section contact-section" aria-labelledby={`${id}-heading`}>
+		<section id={id} className="section" aria-labelledby={`${id}-heading`}>
 			<div className="container contact-grid">
 				<div>
-					<span className="eyebrow">Start a project</span>
-					<Heading id={`${id}-heading`}>What would you like to build or improve?</Heading>
-					<p className="lead">
-						Tell me about your website, store or application. Three details are enough to start: your name, an email I can reply to, and a short brief.
-					</p>
+					<Heading id={`${id}-heading`}>What are you looking to build?</Heading>
+					<p className="lead">Tell me about the website, store or application you have in mind. Your name, an email I can reply to and a short brief are enough to start.</p>
 					<ul className="contact-details">
 						<li>
 							Email:{" "}
@@ -213,10 +191,10 @@ export function ContactSection({ location, id = "contact", headingLevel = "h2", 
 								zeshan-saleem-khiljee
 							</a>
 						</li>
-						<li className="muted">Based in Lahore, Pakistan. Working with local and remote clients.</li>
+						<li>Based in Lahore, Pakistan, working with local and remote clients.</li>
 					</ul>
 				</div>
-				<div className="form-card">
+				<div className="form-surface">
 					<ContactForm location={location} headingId={`${id}-heading`} defaultService={defaultService} />
 				</div>
 			</div>

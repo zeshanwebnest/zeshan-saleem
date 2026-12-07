@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PostCard } from "@/components/BlogParts";
+import { PostItem } from "@/components/BlogParts";
 import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
 import { blogPosts, headingId } from "@/lib/blog-posts";
 import { getCaseStudy, getService, profile } from "@/lib/content";
@@ -42,7 +42,6 @@ export default async function BlogPostPage({ params }: Props) {
 	const caseStudy = post.caseStudy ? getCaseStudy(post.caseStudy) : undefined;
 	const url = absoluteUrl(`/blog/${post.slug}`);
 	const related = [...blogPosts.filter((item) => item.slug !== post.slug && item.category === post.category), ...blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category)].slice(0, 3);
-	const serviceNoun = service?.inquiry === "shopify" ? "your Shopify store" : service?.inquiry === "laravel" ? "an application" : "your WordPress site";
 
 	return (
 		<>
@@ -86,7 +85,7 @@ export default async function BlogPostPage({ params }: Props) {
 								{ name: post.title, href: `/blog/${post.slug}` },
 							]}
 						/>
-						<span className="eyebrow">{post.category}</span>
+						<span className="label">{post.category}</span>
 						<h1 style={{ maxWidth: "22ch" }}>{post.title}</h1>
 						<p className="lead">{post.description}</p>
 						<p className="post-meta">
@@ -172,22 +171,22 @@ export default async function BlogPostPage({ params }: Props) {
 				</div>
 			</article>
 
-			<section className="section-tight">
+			<section className="section">
 				<div className="container">
 					{service ? (
-						<CtaBand title={`Need help with ${serviceNoun}?`} text={service.summary} label={service.cta} service={service.inquiry} location={`blog-${post.slug}`} />
+						<CtaBand title="What are you looking to build?" text={service.opening} label={service.cta} service={service.inquiry} location={`blog-${post.slug}`} />
 					) : (
 						<CtaBand title="Need help with your website?" text="I build, redesign and maintain WordPress sites and Shopify stores." label="Discuss my project" location={`blog-${post.slug}`} />
 					)}
 					{service && (
-						<p className="section-foot muted">
+						<p className="small" style={{ marginTop: 24 }}>
 							Related service: <Link href={`/services/${service.slug}`}>{service.name}</Link>
 						</p>
 					)}
 				</div>
 			</section>
 
-			<section className="section section-surface" aria-labelledby="related-heading">
+			<section className="section" aria-labelledby="related-heading">
 				<div className="container">
 					<div className="section-head">
 						<h2 id="related-heading">Related guides</h2>
@@ -195,11 +194,11 @@ export default async function BlogPostPage({ params }: Props) {
 							All articles
 						</Link>
 					</div>
-					<div className="post-grid">
+					<ol className="post-list">
 						{related.map((item) => (
-							<PostCard key={item.slug} post={item} />
+							<PostItem key={item.slug} post={item} />
 						))}
-					</div>
+					</ol>
 				</div>
 			</section>
 		</>

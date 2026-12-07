@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useSyncExternalStore } from "react";
 import { submitInquiry, type ContactState, type FieldName } from "@/app/actions/contact";
 import { trackEvent } from "@/lib/analytics";
-import { budgetRanges, inquiryServices, profile } from "@/lib/content";
+import { budgetRanges, inquiryAliases, inquiryServices, profile } from "@/lib/content";
 
 const initialState: ContactState = { status: "idle" };
 const serviceValues = inquiryServices.map((option) => option.value) as string[];
@@ -13,7 +13,8 @@ const useUrlService = () =>
 	useSyncExternalStore(
 		noSubscribe,
 		() => {
-			const value = new URLSearchParams(window.location.search).get("service") ?? "";
+			const raw = new URLSearchParams(window.location.search).get("service") ?? "";
+			const value = inquiryAliases[raw] ?? raw;
 			return serviceValues.includes(value) ? value : "";
 		},
 		() => "",
@@ -101,6 +102,8 @@ export default function ContactForm({ defaultService = "", location, headingId }
 						name="name"
 						type="text"
 						autoComplete="name"
+						autoCapitalize="words"
+						enterKeyHint="next"
 						required
 						maxLength={100}
 						defaultValue={values.name}
@@ -119,6 +122,9 @@ export default function ContactForm({ defaultService = "", location, headingId }
 						type="email"
 						autoComplete="email"
 						inputMode="email"
+						autoCapitalize="off"
+						spellCheck={false}
+						enterKeyHint="next"
 						required
 						maxLength={200}
 						defaultValue={values.email}
@@ -159,6 +165,8 @@ export default function ContactForm({ defaultService = "", location, headingId }
 						type="text"
 						inputMode="url"
 						autoComplete="url"
+						autoCapitalize="off"
+						spellCheck={false}
 						placeholder="yourbusiness.com"
 						maxLength={300}
 						defaultValue={values.website}

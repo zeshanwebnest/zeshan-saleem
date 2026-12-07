@@ -1,30 +1,19 @@
 import Link from "next/link";
-import { Breadcrumbs, CtaBand, ServiceRows } from "@/components/blocks";
+import { Breadcrumbs, CtaBand, ServiceDirectory } from "@/components/blocks";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-	title: "Website Development Services – Zeshan Saleem",
+	title: "Website, WordPress, Shopify & Web App Services – Zeshan Saleem",
 	description:
-		"WordPress development and redesign, custom Shopify storefronts, and Laravel applications and APIs. Compare the platforms by what your business needs.",
+		"Custom websites, WordPress sites, themes and plugins, Shopify storefronts and Laravel web applications by Zeshan Saleem. How to tell which one your project needs.",
 	path: "/services",
 });
 
 const choices = [
-	{
-		need: "You publish content, services and lead forms, and want full control of hosting and code",
-		answer: "WordPress",
-		href: "/services/wordpress-development",
-	},
-	{
-		need: "You sell products online and want checkout, payments and hosting handled by the platform",
-		answer: "Shopify",
-		href: "/services/shopify-development",
-	},
-	{
-		need: "You need a dashboard, portal or API with your own data and user roles",
-		answer: "Laravel",
-		href: "/services/laravel-development",
-	},
+	{ need: "Your business needs a site that explains what you do and brings in inquiries.", answer: "Custom website development", href: "/services/custom-website-development" },
+	{ need: "You already run WordPress and need a better site, a custom theme or a new feature.", answer: "WordPress websites, themes and plugins", href: "/services/wordpress-development" },
+	{ need: "You sell products and shoppers need a better way to find the right one.", answer: "Shopify storefront development", href: "/services/shopify-development" },
+	{ need: "People need to sign in and do work: manage records, approve steps, use an API.", answer: "Web application development", href: "/services/laravel-development" },
 ];
 
 export default function ServicesPage() {
@@ -33,53 +22,44 @@ export default function ServicesPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Services", href: "/services" }]} />
-					<h1>Website development services</h1>
-					<p className="lead">
-						I build on three platforms. Choose by what your business needs to do, not by the tool. If you are unsure, describe the project and I'll suggest
-						one.
-					</p>
+					<h1>Services</h1>
+					<p className="lead">Six things clients hire me for. Each links to a page that answers the main buying question and shows related work.</p>
 				</div>
 			</header>
 
-			<section className="section-tight" aria-labelledby="services-list-heading">
+			<section className="section" aria-labelledby="directory-heading" style={{ paddingTop: 0, borderTop: 0 }}>
 				<div className="container">
-					<h2 id="services-list-heading" className="visually-hidden">
-						Services
+					<h2 id="directory-heading" className="visually-hidden">
+						All services
 					</h2>
-					<ServiceRows />
+					<ServiceDirectory />
 				</div>
 			</section>
 
 			<section className="section" aria-labelledby="choose-heading">
-				<div className="container">
-					<h2 id="choose-heading">Which platform fits your project?</h2>
-					<div className="card-grid card-grid-3" style={{ marginTop: 32 }}>
-						{choices.map((choice) => (
-							<div key={choice.answer} className="card">
-								<p className="muted">{choice.need}</p>
-								<h3 className="mb-0">
-									<Link href={choice.href} className="arrow" style={{ textDecoration: "none" }}>
+				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+					<h2 id="choose-heading">Which one do you need?</h2>
+					<div className="chapter-body">
+						<ul className="divided-list">
+							{choices.map((choice) => (
+								<li key={choice.answer}>
+									{choice.need}{" "}
+									<Link href={choice.href} className="text-link arrow">
 										{choice.answer}
 									</Link>
-								</h3>
-							</div>
-						))}
+								</li>
+							))}
+						</ul>
+						<p>
+							Not sure? Describe the problem in the <Link href="/contact">project form</Link> and I'll suggest the right approach.
+						</p>
 					</div>
-					<p className="section-foot muted">
-						Many businesses use more than one. Read{" "}
-						<Link href="/blog/wordpress-vs-shopify-which-platform-to-choose">WordPress vs Shopify: which platform should your business choose?</Link>
-					</p>
 				</div>
 			</section>
 
-			<section className="section-tight">
+			<section className="section">
 				<div className="container">
-					<CtaBand
-						title="Not sure which service you need?"
-						text="Send a short brief and your current website, if you have one. I'll reply with the platform I'd recommend and why."
-						label="Discuss my project"
-						location="services-overview"
-					/>
+					<CtaBand title="What are you looking to build?" text="Send a short brief and your current website, if you have one." label="Discuss a project" location="services-overview" />
 				</div>
 			</section>
 		</>

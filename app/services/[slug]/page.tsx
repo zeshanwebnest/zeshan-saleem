@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs, CtaBand, JsonLd, ProjectCard } from "@/components/blocks";
-import { getCaseStudy, getService, services } from "@/lib/content";
+import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
+import { getCaseStudy, getService, services, type CaseStudy } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
 	const service = getService((await params).slug);
 	if (!service) notFound();
-	const example = getCaseStudy(service.exampleSlug)!;
-	const contactHref = `/contact?service=${service.inquiry}`;
+	const examples = service.examples.map((slug) => getCaseStudy(slug)).filter((item): item is CaseStudy => Boolean(item));
 	const others = services.filter((item) => item.slug !== service.slug);
+	const contactHref = (inquiry: string) => `/contact?service=${inquiry}`;
 
 	return (
 		<>
@@ -38,6 +38,7 @@ export default async function ServicePage({ params }: Props) {
 					url: absoluteUrl(`/services/${service.slug}`),
 					provider: { "@id": absoluteUrl("/#person") },
 					areaServed: ["Pakistan", "Worldwide"],
+					...(service.parts ? { hasOfferCatalog: { "@type": "OfferCatalog", name: service.h1, itemListElement: service.parts.map((part) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: part.name } })) } } : {}),
 				}}
 			/>
 			<header className="page-header">
@@ -51,61 +52,94 @@ export default async function ServicePage({ params }: Props) {
 					<h1>{service.h1}</h1>
 					<p className="lead">{service.opening}</p>
 					<div className="actions">
-						<Link href={contactHref} className="button button-primary" data-cta="contact" data-service={service.inquiry} data-location="service-top">
+						<Link href={contactHref(service.inquiry)} className="button button-primary" data-cta="contact" data-service={service.inquiry} data-location="service-top">
 							{service.cta}
 						</Link>
-						<Link href={`/case-studies/${example.slug}`} className="text-link arrow">
-							See the {example.name} project
-						</Link>
+						{service.parts && (
+							<span className="small">
+								Jump to:{" "}
+								{service.parts.map((part, index) => (
+									<span key={part.id}>
+										{index > 0 && " · "}
+										<a href={`#${part.id}`}>{part.shortName}</a>
+									</span>
+								))}
+							</span>
+						)}
 					</div>
 				</div>
 			</header>
 
-			<section className="section section-surface" aria-labelledby="problems-heading">
-				<div className="container">
-					<h2 id="problems-heading">Problems I can solve</h2>
-					<div className="card-grid" style={{ marginTop: 32 }}>
-						{service.problems.map((problem) => (
-							<div key={problem.title} className="card">
-								<h3>{problem.title}</h3>
-								<p className="muted">{problem.text}</p>
-							</div>
+			<section className="section" aria-labelledby="question-heading">
+				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+					<h2 id="question-heading">{service.question}</h2>
+					<div className="chapter-body">
+						{service.answer.map((paragraph) => (
+							<p key={paragraph}>{paragraph}</p>
 						))}
+						{service.included.length > 0 && (
+							<>
+								<h4 style={{ marginTop: 28 }}>What I can deliver</h4>
+								<ul className="divided-list">
+									{service.included.map((item) => (
+										<li key={item}>{item}</li>
+									))}
+								</ul>
+							</>
+						)}
 					</div>
 				</div>
 			</section>
 
-			<section className="section" aria-labelledby="example-heading">
+			{service.parts?.map((part) => {
+				const example = getCaseStudy(part.example);
+				return (
+					<section key={part.id} id={part.id} className="section" aria-labelledby={`${part.id}-heading`}>
+						<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+							<h2 id={`${part.id}-heading`}>{part.name}</h2>
+							<div className="chapter-body">
+								<p>{part.text}</p>
+								<ul className="divided-list">
+									{part.included.map((item) => (
+										<li key={item}>{item}</li>
+									))}
+								</ul>
+								{example && (
+									<p>
+										<strong>Related work:</strong> <Link href={`/case-studies/${example.slug}`}>{example.name}</Link>. {part.exampleNote}
+									</p>
+								)}
+								<Link href={contactHref(part.inquiry)} className="text-link arrow" data-cta="contact" data-service={part.inquiry} data-location={`service-${part.id}`}>
+									Discuss {part.name.charAt(0).toLowerCase() + part.name.slice(1)}
+								</Link>
+							</div>
+						</div>
+					</section>
+				);
+			})}
+
+			<section className="section" aria-labelledby="work-heading">
 				<div className="container">
 					<div className="section-head">
-						<h2 id="example-heading">Example project</h2>
-						<p>{service.exampleNote}</p>
+						<h2 id="work-heading">Related work</h2>
+						<Link href="/work" className="text-link arrow">
+							All work
+						</Link>
 					</div>
-					<div className="work-grid">
-						<ProjectCard project={example} featured />
-					</div>
+					<CaseList projects={examples} />
 				</div>
 			</section>
 
-			<section className="section section-surface" aria-labelledby="scope-heading">
-				<div className="container split">
-					<div>
-						<h2 id="scope-heading">What I can deliver</h2>
-						<ul className="check-list">
-							{service.deliverables.map((item) => (
-								<li key={item}>{item}</li>
-							))}
-						</ul>
-					</div>
-					<div>
-						<h2>What to send with your inquiry</h2>
-						<p className="muted">These details help me reply with specific next steps rather than general questions.</p>
-						<ul className="check-list">
+			<section className="section" aria-labelledby="send-heading">
+				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+					<h2 id="send-heading">What to send with your inquiry</h2>
+					<div className="chapter-body">
+						<ul className="plain-list">
 							{service.inquiryTips.map((item) => (
 								<li key={item}>{item}</li>
 							))}
 						</ul>
-						<p className="muted">
+						<p>
 							Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.
 						</p>
 					</div>
@@ -115,13 +149,13 @@ export default async function ServicePage({ params }: Props) {
 			<section className="section">
 				<div className="container">
 					<CtaBand
-						title={`Ready to talk about your ${service.inquiry === "laravel" ? "application" : service.inquiry === "shopify" ? "store" : "site"}?`}
-						text="Send a short brief. The service is already selected in the form, and you can change it."
+						title="What are you looking to build?"
+						text="The service will already be selected in the form, and you can change it."
 						label={service.cta}
 						service={service.inquiry}
 						location="service-bottom"
 					/>
-					<p className="section-foot muted">
+					<p className="small" style={{ marginTop: 24 }}>
 						Other services:{" "}
 						{others.map((item, index) => (
 							<span key={item.slug}>

@@ -66,16 +66,18 @@ export default function PricingPage() {
 				</div>
 			</header>
 
-			<section className="section section-surface" aria-labelledby="factors-heading">
-				<div className="container">
+			<section className="section" aria-labelledby="factors-heading">
+				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
 					<h2 id="factors-heading">What affects the price</h2>
-					<div className="card-grid card-grid-3" style={{ marginTop: 32 }}>
-						{factors.map((factor) => (
-							<div key={factor.title} className="card">
-								<h3>{factor.title}</h3>
-								<p className="muted">{factor.text}</p>
-							</div>
-						))}
+					<div className="chapter-body">
+						<ul className="divided-list">
+							{factors.map((factor) => (
+								<li key={factor.title}>
+									<strong>{factor.title}</strong>
+									{factor.text}
+								</li>
+							))}
+						</ul>
 					</div>
 				</div>
 			</section>
@@ -94,7 +96,7 @@ export default function PricingPage() {
 				</div>
 			</section>
 
-			<section className="section-tight">
+			<section className="section">
 				<div className="container">
 					<CtaBand title="Get a quote for your project" text="Name, reply email and a short brief are all I need to start." label="Request a quote" location="pricing-bottom" />
 				</div>

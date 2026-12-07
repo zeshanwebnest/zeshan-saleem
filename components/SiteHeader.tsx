@@ -6,10 +6,9 @@ import { useEffect, useState } from "react";
 
 const nav = [
 	{ href: "/work", label: "Work" },
-	{ href: "/case-studies", label: "Case studies" },
 	{ href: "/services", label: "Services" },
-	{ href: "/blog", label: "Blog" },
 	{ href: "/about", label: "About" },
+	{ href: "/blog", label: "Blog" },
 ];
 
 export default function SiteHeader() {
@@ -27,7 +26,7 @@ export default function SiteHeader() {
 		return () => document.removeEventListener("keydown", onKey);
 	}, [open]);
 
-	const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+	const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`) || (href === "/work" && pathname.startsWith("/case-studies"));
 
 	return (
 		<header className="site-header">

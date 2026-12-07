@@ -29,6 +29,34 @@ const crops = [
 		region: { left: 20, top: 670, width: 1400, height: 210 },
 		width: 1400,
 	},
+	{
+		// Electric Miles hero (full width, 16:10, ending above the next section)
+		source: "source-assets/captures/electricmiles-home-desktop-1440-2026-12-07.png",
+		out: "public/images/work/electric-miles/electric-miles-home.webp",
+		region: { left: 0, top: 0, width: 1440, height: 900 },
+		width: 1440,
+	},
+	{
+		// Electric Miles product suite section: the four products and their summaries
+		source: "source-assets/captures/electricmiles-home-desktop-1440-2026-12-07.png",
+		out: "public/images/work/electric-miles/electric-miles-product-suite.webp",
+		region: { left: 0, top: 930, width: 1440, height: 1290 },
+		width: 1440,
+	},
+	{
+		// Autofocuss Marketing hero (full width, 16:10, ending above the next section)
+		source: "source-assets/captures/autofocuss-home-desktop-1440-2026-12-07.png",
+		out: "public/images/work/autofocuss/autofocuss-home.webp",
+		region: { left: 0, top: 0, width: 1440, height: 900 },
+		width: 1440,
+	},
+	{
+		// Autofocuss Marketing sector focus areas
+		source: "source-assets/captures/autofocuss-home-desktop-1440-2026-12-07.png",
+		out: "public/images/work/autofocuss/autofocuss-focus-areas.webp",
+		region: { left: 0, top: 960, width: 1440, height: 800 },
+		width: 1440,
+	},
 ];
 
 for (const crop of crops) {

@@ -12,7 +12,7 @@ export default function NotFound() {
 			<div className="container measure">
 				<h1>This page could not be found</h1>
 				<p className="lead">It may have moved when the site was redesigned. These pages are a good place to continue:</p>
-				<ul className="check-list">
+				<ul className="plain-list">
 					<li>
 						<Link href="/work">Selected work</Link>
 					</li>

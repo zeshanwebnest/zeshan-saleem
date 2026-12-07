@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BlogFilter from "@/components/BlogFilter";
-import { BlogCover, PostCard } from "@/components/BlogParts";
+import { PostItem } from "@/components/BlogParts";
 import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
 import { blogCategories, blogPosts } from "@/lib/blog-posts";
 import { pageMetadata } from "@/lib/seo";
@@ -33,61 +33,50 @@ export default function BlogPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Blog", href: "/blog" }]} />
-					<span className="eyebrow">Blog</span>
-					<h1>
-						Guides for <em>website owners</em>
-					</h1>
+					<h1>Guides for website owners</h1>
 					<p className="lead">
 						Practical advice from my client work on WordPress, Shopify and Laravel: choosing a platform, planning a redesign, and keeping a site fast and safe.
 					</p>
 				</div>
 			</header>
 
-			<section className="section-tight" style={{ paddingTop: 0 }} aria-labelledby="featured-heading">
+			<section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-labelledby="featured-heading">
 				<div className="container">
 					<article className="post-featured">
-						<Link href={`/blog/${featured.slug}`} tabIndex={-1} aria-hidden="true" style={{ textDecoration: "none" }}>
-							<BlogCover post={featured} />
-						</Link>
-						<div>
-							<span className="eyebrow">Featured guide</span>
-							<h2 id="featured-heading">
-								<Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
-							</h2>
-							<p className="lead">{featured.description}</p>
-							<p className="post-meta">
-								{featured.category} · <time dateTime={featured.date}>{featured.dateLabel}</time> · {featured.readMinutes} min read
-							</p>
-							<Link href={`/blog/${featured.slug}`} className="button button-primary arrow">
-								Read the guide
-							</Link>
-						</div>
+						<span className="label">Start here · {featured.category}</span>
+						<h2 id="featured-heading">
+							<Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
+						</h2>
+						<p className="lead">{featured.description}</p>
+						<p className="post-meta">
+							<time dateTime={featured.date}>{featured.dateLabel}</time> · {featured.readMinutes} min read
+						</p>
 					</article>
 				</div>
 			</section>
 
-			<section className="section-tight" id="articles" aria-labelledby="all-heading">
+			<section className="section" id="articles" aria-labelledby="all-heading">
 				<div className="container">
-					<div className="section-head" style={{ marginBottom: 24 }}>
+					<div className="section-head">
 						<h2 id="all-heading">All articles</h2>
-						<p>{posts.length} guides, filter by topic.</p>
+						<p>{posts.length} guides</p>
 					</div>
 					<BlogFilter categories={blogCategories}>
-						<div className="post-grid">
+						<ol className="post-list">
 							{rest.map((post) => (
-								<PostCard key={post.slug} post={post} />
+								<PostItem key={post.slug} post={post} />
 							))}
-						</div>
+						</ol>
 					</BlogFilter>
 				</div>
 			</section>
 
-			<section className="section-tight">
+			<section className="section">
 				<div className="container">
 					<CtaBand
-						title="Rather have it done for you?"
+						title="What are you looking to build?"
 						text="If a guide describes your situation, send me a short brief and I'll reply with next steps."
-						label="Discuss my project"
+						label="Discuss a project"
 						location="blog-index"
 					/>
 				</div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profile, services } from "@/lib/content";
+import { profile, serviceDirectory } from "@/lib/content";
 
 export default function SiteFooter() {
 	return (
@@ -7,7 +7,7 @@ export default function SiteFooter() {
 			<div className="container footer-grid">
 				<div>
 					<p className="footer-brand">Zeshan Saleem</p>
-					<p className="muted">
+					<p>
 						{profile.role} in {profile.location}. Building client websites since {profile.since}.
 					</p>
 					<p>
@@ -19,9 +19,9 @@ export default function SiteFooter() {
 				<nav aria-label="Services">
 					<p className="footer-heading">Services</p>
 					<ul>
-						{services.map((service) => (
-							<li key={service.slug}>
-								<Link href={`/services/${service.slug}`}>{service.name}</Link>
+						{serviceDirectory.map((entry) => (
+							<li key={entry.name}>
+								<Link href={entry.href}>{entry.name}</Link>
 							</li>
 						))}
 					</ul>

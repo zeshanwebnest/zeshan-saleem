@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Breadcrumbs, CtaBand, ProjectCard } from "@/components/blocks";
+import { Breadcrumbs, CaseList, CtaBand } from "@/components/blocks";
 import { archive, archiveCategories, caseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-	title: "Selected WordPress, Shopify & Laravel Projects – Zeshan Saleem",
+	title: "Work: Websites, Shopify Stores & Web Apps – Zeshan Saleem",
 	description:
-		"Case studies and a website archive by Zeshan Saleem: the EVoptix custom Shopify storefront, Invest Loft listing features, and WordPress and Shopify sites.",
+		"Zeshan Saleem's work: the EVoptix Shopify storefront, multiple sites for Autofocuss Marketing, the Electric Miles website, and an archive of client sites.",
 	path: "/work",
 });
 
@@ -19,27 +19,24 @@ export default function WorkPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Work", href: "/work" }]} />
-					<h1>Selected work</h1>
+					<h1>Work</h1>
 					<p className="lead">
-						Three featured projects, each with a full <Link href="/case-studies">case study</Link>, followed by an archive of WordPress, Shopify and local business websites I have built or worked on.
+						Projects I can explain in detail, each with its own <Link href="/case-studies">case study</Link>, followed by an archive of other client sites I have built or
+						worked on.
 					</p>
 				</div>
 			</header>
 
-			<section className="section-tight" aria-labelledby="featured-heading">
+			<section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-labelledby="featured-heading">
 				<div className="container">
 					<h2 id="featured-heading" className="visually-hidden">
-						Featured projects
+						Case studies
 					</h2>
-					<div className="work-grid">
-						{caseStudies.map((project, index) => (
-							<ProjectCard key={project.slug} project={project} featured={index === 0} priority={index === 0} />
-						))}
-					</div>
+					<CaseList projects={caseStudies} />
 				</div>
 			</section>
 
-			<section className="section" aria-labelledby="archive-heading">
+			<section id="archive" className="section" aria-labelledby="archive-heading">
 				<div className="container">
 					<div className="section-head">
 						<h2 id="archive-heading">Website archive</h2>
@@ -59,7 +56,7 @@ export default function WorkPage() {
 						return (
 							<section key={category} id={slug(category)} aria-labelledby={`${slug(category)}-heading`}>
 								<h3 id={`${slug(category)}-heading`}>
-									{category} <span className="muted">({sites.length})</span>
+									{category} <span className="small">({sites.length})</span>
 								</h3>
 								<ul className="archive-grid">
 									{sites.map((site) => (
@@ -86,14 +83,9 @@ export default function WorkPage() {
 				</div>
 			</section>
 
-			<section className="section-tight" style={{ paddingTop: 0 }}>
+			<section className="section">
 				<div className="container">
-					<CtaBand
-						title="Have a similar project?"
-						text="Tell me what you want to build or improve, and share your current site if you have one."
-						label="Discuss my project"
-						location="work"
-					/>
+					<CtaBand title="What are you looking to build?" text="Tell me what you want to build or improve, and share your current site if you have one." label="Discuss a project" location="work" />
 				</div>
 			</section>
 		</>

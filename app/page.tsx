@@ -1,15 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import ResponsiveShot from "@/components/ResponsiveShot";
-import { BrowserFrame, ContactSection, JsonLd, personSchema, ProjectCard, ServiceRows } from "@/components/blocks";
-import { caseStudies, credentials, getCaseStudy, profile } from "@/lib/content";
+import { ContactSection, JsonLd, personSchema, ProjectRows, ServiceDirectory } from "@/components/blocks";
+import { featuredProjects, getCaseStudy, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteName } from "@/lib/site";
 
 export const metadata = pageMetadata({
-	title: "Zeshan Saleem – WordPress & Shopify Developer in Lahore",
+	title: "Zeshan Saleem – Custom Websites, Shopify Stores & Web Apps, Lahore",
 	description:
-		"Zeshan Saleem builds WordPress websites, custom Shopify stores and Laravel applications. Software engineer in Lahore, building client websites since 2021.",
+		"Zeshan Saleem, a software engineer in Lahore, builds WordPress websites, themes and plugins, custom Shopify stores and web applications for businesses and agencies.",
 	path: "/",
 });
 
@@ -27,127 +26,86 @@ export default function Home() {
 				}}
 			/>
 
+			{/* 1. Hero: headline left, portrait right; on phones the CTA comes before the portrait */}
 			<section className="hero" aria-labelledby="hero-heading">
 				<div className="container hero-grid">
-					<div className="hero-copy">
-						<span className="eyebrow">Zeshan Saleem · Software Engineer in Lahore, Pakistan</span>
-						<h1 id="hero-heading">
-							WordPress websites and <em>custom Shopify stores.</em>
-						</h1>
+					<div>
+						<span className="hero-name">Zeshan Saleem · Software Engineer in Lahore</span>
+						<h1 id="hero-heading">Custom websites, storefronts and web applications</h1>
 						<p className="lead">
-							I'm Zeshan, a software engineer who has worked on client websites since {profile.since}. I build and redesign sites for businesses that need more
-							control over their content, products and integrations, and build Laravel applications when a site needs more.
+							I build WordPress websites, themes and plugins, develop custom Shopify stores, and create web applications for businesses and agency teams.
 						</p>
 						<div className="actions">
-							<a href="#contact" className="button button-primary arrow" data-cta="contact" data-location="hero">
-								Discuss my project
+							<a href="#contact" className="button button-primary" data-cta="contact" data-location="hero">
+								Discuss a project
 							</a>
-							<Link href="/work" className="button button-secondary">
+							<a href="#work" className="text-link arrow">
 								View selected work
-							</Link>
+							</a>
 						</div>
-						<dl className="stats" aria-label="Websites delivered, from my résumé">
-							<div>
-								<dt>Websites delivered</dt>
-								<dd>{profile.websitesDelivered}</dd>
-							</div>
-							<div>
-								<dt>WordPress sites</dt>
-								<dd>{profile.wordpressSites}</dd>
-							</div>
-							<div>
-								<dt>Shopify stores</dt>
-								<dd>{profile.shopifyStores}</dd>
-							</div>
-							<div>
-								<dt>Client work since</dt>
-								<dd>{profile.since}</dd>
-							</div>
-						</dl>
 					</div>
-					<figure className="hero-media">
-						<Link href="/case-studies/evoptix" aria-label="EVoptix case study">
-							<BrowserFrame domain="evoptix.com">
-								<ResponsiveShot
-									wide={evoptix.hero!.src}
-									narrow={evoptix.thumb!.src}
-									alt={evoptix.hero!.alt}
-									breakpoint={1024}
-									priority
-									sizes="(min-width: 1200px) 620px, (min-width: 1024px) 52vw, 92vw"
-								/>
-							</BrowserFrame>
-						</Link>
-						<figcaption>
-							<span className="tag">Shopify</span> EVoptix: a storefront I built from scratch, with product filters on the homepage.
-						</figcaption>
+					<figure className="hero-portrait">
+						<Image src={profile.photo} alt="Zeshan Saleem" width={420} height={525} priority sizes="(min-width: 1100px) 320px, (min-width: 768px) 280px, 360px" />
 					</figure>
 				</div>
 			</section>
 
-			<section className="section section-dark" aria-labelledby="work-heading">
+			{/* 2. Selected work: compact project index */}
+			<section id="work" className="section" aria-labelledby="work-heading">
 				<div className="container">
 					<div className="section-head">
+						<h2 id="work-heading">Selected work</h2>
+					</div>
+					<div className="work-index">
+						<figure className="work-feature">
+							<Link href="/case-studies/evoptix" tabIndex={-1} aria-hidden="true">
+								<Image src={evoptix.thumb!.src} alt="" placeholder="blur" sizes="(min-width: 1260px) 560px, 46vw" />
+							</Link>
+							<figcaption>EVoptix homepage: charger categories and product filters beside the catalogue.</figcaption>
+						</figure>
 						<div>
-							<span className="eyebrow">Selected work</span>
-							<h2 id="work-heading">Projects explained, not just listed</h2>
+							<ProjectRows projects={featuredProjects} leadSlug="evoptix" />
+							<p className="work-all">
+								<Link href="/work" className="text-link arrow">
+									View all work
+								</Link>
+							</p>
 						</div>
-						<p>What each client needed, what I built, and what visitors can see today.</p>
 					</div>
-					<div className="work-grid">
-						{caseStudies.map((project, index) => (
-							<ProjectCard key={project.slug} project={project} featured={index === 0} />
-						))}
-					</div>
-					<p className="section-foot">
-						<Link href="/work" className="text-link arrow">
-							Browse all work, including the WordPress and Shopify archive
-						</Link>
-					</p>
 				</div>
 			</section>
 
+			{/* 3. Services directory */}
 			<section className="section" aria-labelledby="services-heading">
 				<div className="container">
 					<div className="section-head">
-						<div>
-							<span className="eyebrow">Services</span>
-							<h2 id="services-heading">What I can build for you</h2>
-						</div>
-						<p>Three services, each with a page that explains the problems it solves and an example project.</p>
+						<h2 id="services-heading">Services</h2>
+						<p>
+							<Link href="/services">How to choose the right one</Link>
+						</p>
 					</div>
-					<ServiceRows />
+					<ServiceDirectory />
 				</div>
 			</section>
 
-			<section className="section section-surface" aria-labelledby="about-heading">
-				<div className="container about-grid">
-					<figure className="portrait">
-						<Image src={profile.photo} alt="Zeshan Saleem" width={420} height={525} sizes="(min-width: 900px) 360px, 80vw" />
-					</figure>
+			{/* 4. About preview */}
+			<section className="section" aria-labelledby="about-heading">
+				<div className="container about-preview">
+					<h2 id="about-heading">About</h2>
 					<div>
-						<span className="eyebrow">About</span>
-						<h2 id="about-heading">About Zeshan</h2>
 						<p className="lead">
-							I'm Zeshan, a software engineer based in Lahore. I've worked on client websites since {profile.since}, from maintaining WordPress platforms to
-							building Shopify storefronts and Laravel applications.
+							I started working on WordPress websites in {profile.since}. Since then my work has grown to include custom themes and plugins, Shopify storefronts and
+							Laravel applications. Some clients bring me a single website to build; with Autofocuss Marketing I've worked across multiple websites as part of an
+							ongoing agency relationship.
 						</p>
-						<ul className="credential-cards">
-							{credentials.map((item) => (
-								<li key={item.name}>
-									<span className="credential-name">{item.name}</span>
-									<span className="credential-issuer">{item.issuer}</span>
-									<span className="credential-date">{item.date}</span>
-								</li>
-							))}
-						</ul>
 						<Link href="/about" className="text-link arrow">
-							Experience and credentials
+							More about my background
 						</Link>
 					</div>
 				</div>
 			</section>
 
+			{/* 5. Inquiry */}
 			<ContactSection location="home" />
 		</>
 	);
