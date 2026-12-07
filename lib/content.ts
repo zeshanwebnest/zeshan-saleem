@@ -496,75 +496,108 @@ export const featuredProjects = caseStudies.filter((item) => item.featured);
 /* Experience, education and credentials (résumé, Dec 2026)            */
 /* ------------------------------------------------------------------ */
 
-export interface Role {
-	role: string;
+export interface Experience {
+	id: string;
 	company: string;
-	arrangement: string;
+	role: string;
 	period: string;
-	summary: string;
+	/** How the role is worked: main role, part-time, hybrid, remote, on-site */
+	badges: string[];
+	location: string;
+	points: string[];
+	tools: string[];
 }
 
-export const currentRoles: Role[] = [
+/** Development roles from the résumé (Dec 2026), most recent first. The full chronology is in the CV. */
+export const experience: Experience[] = [
 	{
-		role: "Web Software Engineer",
+		id: "sxopehit",
 		company: "Sxopehit",
-		arrangement: "Main role · Pakistan",
-		period: "Feb 2025 – present",
-		summary: "Software engineering, IT management, technical solutions and problem solving for the company's web platforms and client work.",
+		role: "Web Software Engineer",
+		period: "Feb 2025 – Present",
+		badges: ["Main role"],
+		location: "Lahore, Pakistan",
+		points: [
+			"Software engineering, IT management, technical solutions and problem solving for the company's web platforms and client work.",
+			"WordPress, Shopify and PHP/Laravel development, website maintenance and performance optimisation.",
+		],
+		tools: ["WordPress", "Shopify", "PHP", "Laravel"],
 	},
 	{
-		role: "Web Developer (Laravel / PHP)",
+		id: "stellar",
 		company: "Stellar Technologies",
-		arrangement: "Part-time · Hybrid",
-		period: "Mar 2025 – present",
-		summary: "Project-based web applications, APIs and dashboards built to client requirements, through delivery, testing and fixes.",
+		role: "Web Developer (Laravel / PHP)",
+		period: "Mar 2025 – Present",
+		badges: ["Part-time", "Hybrid"],
+		location: "Pakistan",
+		points: ["Project-based development for custom software: web applications, APIs and dashboards built to client requirements, through delivery, testing and fixes."],
+		tools: ["Laravel", "PHP", "REST APIs", "MySQL"],
 	},
 	{
+		id: "autofocuss",
+		company: "Autofocuss Marketing",
 		role: "Full-Stack WordPress & Web Developer",
-		company: "Autofocuss Marketing (India)",
-		arrangement: "Remote",
-		period: "Jun 2023 – present",
-		summary: "Responsive websites with WordPress, PHP and Webflow; custom themes and plugins; hosting, migrations and domains; automation workflows and payment integrations.",
+		period: "Jun 2023 – Present",
+		badges: ["Remote"],
+		location: "India (remote)",
+		points: [
+			"Develop and maintain multiple websites for the agency with WordPress, PHP and Webflow.",
+			"Custom themes and plugins; hosting setups, website migrations and domain issues.",
+			"Automation workflows and payment integrations.",
+		],
+		tools: ["WordPress", "PHP", "Webflow"],
 	},
 	{
-		role: "Lead Generation Specialist",
-		company: "Go Task-Free",
-		arrangement: "Remote",
-		period: "Nov 2026 – present",
-		summary: "Lead research for US businesses, GoHighLevel and LeadBuddy CRM setup, and LinkedIn and email outreach.",
+		id: "pak-champ",
+		company: "Pak Champ Soft",
+		role: "WordPress, PHP, Shopify / Laravel Developer",
+		period: "May 2025 – Nov 2026",
+		badges: ["On-site"],
+		location: "Pakistan",
+		points: [
+			"Dynamic WordPress and PHP websites.",
+			"Shopify stores: setup, theme customisation and app integration.",
+			"Laravel web applications, with performance and UX optimisation.",
+		],
+		tools: ["WordPress", "PHP", "Shopify", "Laravel"],
+	},
+	{
+		id: "dynamasstech",
+		company: "Dynamasstech",
+		role: "CMS Developer & Associate Team Lead",
+		period: "Aug 2025 – Dec 2025",
+		badges: [],
+		location: "Lahore, Pakistan",
+		points: ["Senior CMS developer and associate team lead, responsible for website development and management across client projects."],
+		tools: ["WordPress", "CMS"],
+	},
+	{
+		id: "invest-loft",
+		company: "Invest Loft",
+		role: "WordPress & Web Developer",
+		period: "Jul 2023 – Nov 2026",
+		badges: ["Part-time", "Remote"],
+		location: "Pakistan (remote)",
+		points: [
+			"Custom backend features for business listings and transactions on a platform for buying and selling profitable websites.",
+			"Performance and UX optimisation; domains, hosting and migrations.",
+		],
+		tools: ["WordPress", "PHP", "MySQL"],
+	},
+	{
+		id: "c-zone",
+		company: "C-Zone",
+		role: "WordPress Developer",
+		period: "Sep 2021 – Sep 2022",
+		badges: [],
+		location: "Rahim Yar Khan, Pakistan",
+		points: ["WordPress development and customisation, website testing and website management."],
+		tools: ["WordPress"],
 	},
 ];
 
-export const previousRoles: Role[] = [
-	{
-		role: "CMS Developer & Associate Team Lead",
-		company: "Dynamasstech",
-		arrangement: "Lahore",
-		period: "Aug 2025 – Dec 2025",
-		summary: "Website development and management across client projects.",
-	},
-	{
-		role: "WordPress, PHP, Shopify / Laravel Developer",
-		company: "Pak Champ Soft Pvt Ltd",
-		arrangement: "On-site",
-		period: "May 2025 – Nov 2026",
-		summary: "WordPress and PHP websites, Shopify store setup, theme customisation and app integration, and Laravel web applications.",
-	},
-	{
-		role: "WordPress & Web Developer",
-		company: "Invest Loft",
-		arrangement: "Part-time · Remote",
-		period: "Jul 2023 – Nov 2026",
-		summary: "Custom backend features for business listings and transactions, performance and UX work, domains, hosting and migrations.",
-	},
-	{
-		role: "WordPress Developer",
-		company: "C-Zone",
-		arrangement: "Rahim Yar Khan",
-		period: "Sep 2021 – Sep 2022",
-		summary: "WordPress development and customisation, website testing and website management.",
-	},
-];
+/** Companies and clients from the résumé and owner-confirmed projects. Names only: no logos are used without permission. */
+export const companies = ["Sxopehit", "Stellar Technologies", "Autofocuss Marketing", "Pak Champ Soft", "Dynamasstech", "Invest Loft", "C-Zone", "EVoptix", "Electric Miles"];
 
 export const education = {
 	degree: "BS Software Engineering",

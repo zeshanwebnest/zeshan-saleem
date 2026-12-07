@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ContactSection, JsonLd, personSchema, ProjectRows, ServiceDirectory } from "@/components/blocks";
-import { featuredProjects, getCaseStudy, profile } from "@/lib/content";
+import { ContactSection, JsonLd, personSchema } from "@/components/blocks";
+import ExperienceTabs from "@/components/home/ExperienceTabs";
+import WorkShowcase, { type ShowcaseProject } from "@/components/home/WorkShowcase";
+import { blogPosts } from "@/lib/blog-posts";
+import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceDirectory, skillGroups } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteName } from "@/lib/site";
 
@@ -12,8 +15,41 @@ export const metadata = pageMetadata({
 	path: "/",
 });
 
+const heroTools = ["WordPress", "Shopify", "Laravel", "PHP", "JavaScript", "MySQL"];
+
+// Static figures from the résumé (December 2026). Deliberately not animated.
+const stats = [
+	{ value: `${new Date("2026-12-07").getFullYear() - profile.since}+`, label: "Years building websites", note: `since ${profile.since}` },
+	{ value: String(profile.websitesDelivered), label: "Websites delivered", note: "across all roles" },
+	{ value: String(profile.wordpressSites), label: "WordPress sites", note: "of the 69" },
+	{ value: String(profile.shopifyStores), label: "Shopify stores", note: "of the 69" },
+];
+
+const categoryOf = (slug: string) => {
+	const project = getCaseStudy(slug)!;
+	return project.platform || "Custom website";
+};
+
 export default function Home() {
-	const evoptix = getCaseStudy("evoptix")!;
+	const showcase: ShowcaseProject[] = caseStudies.map((project) => ({
+		slug: project.slug,
+		name: project.name,
+		category: categoryOf(project.slug),
+		summary: project.contribution,
+		image: project.hero ? { src: project.hero.src, alt: project.hero.alt } : undefined,
+		domain: project.domain,
+		live: Boolean(project.liveUrl),
+		liveUrl: project.liveUrl,
+		rows: [
+			{ label: "Client", value: project.name },
+			{ label: "My role", value: project.role },
+			...(project.platform ? [{ label: "Platform", value: project.platform }] : []),
+			...(project.year ? [{ label: "When", value: project.year }] : []),
+			{ label: "Service", value: getService(project.service)?.name ?? "" },
+		],
+	}));
+	const latestPosts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
 	return (
 		<>
 			<JsonLd
@@ -26,87 +62,220 @@ export default function Home() {
 				}}
 			/>
 
-			{/* 1. Hero: headline left, portrait right; on phones the CTA comes before the portrait */}
-			<section className="hero" aria-labelledby="hero-heading">
-				<div className="container hero-grid">
-					<div>
-						<span className="hero-name">Zeshan Saleem · Software Engineer in Lahore</span>
-						<h1 id="hero-heading">Custom websites, storefronts and web applications</h1>
+			<div className="container panels">
+				{/* Hero */}
+				<section className="panel hero-panel" aria-labelledby="hero-heading">
+					<figure className="hero-photo">
+						<Image src={profile.photo} alt="Zeshan Saleem" width={420} height={525} priority sizes="(min-width: 960px) 340px, 70vw" />
+					</figure>
+					<div className="hero-copy">
+						<span className="status">
+							<span className="status-dot" aria-hidden="true" />
+							Open to new projects
+						</span>
+						<p className="hero-name">Zeshan Saleem · Software Engineer in Lahore</p>
+						<h1 id="hero-heading">
+							Custom websites, <span className="accent">storefronts</span> and web applications
+						</h1>
 						<p className="lead">
-							I build WordPress websites, themes and plugins, develop custom Shopify stores, and create web applications for businesses and agency teams.
+							I build <strong>WordPress websites, themes and plugins</strong>, develop <strong>custom Shopify stores</strong>, and create{" "}
+							<strong>Laravel web applications</strong> for businesses and agency teams.
 						</p>
+						<ul className="chips chips-lg" aria-label="Main tools">
+							{heroTools.map((tool) => (
+								<li key={tool}>{tool}</li>
+							))}
+						</ul>
 						<div className="actions">
-							<a href="#contact" className="button button-primary" data-cta="contact" data-location="hero">
+							<a href="#contact" className="button" data-cta="contact" data-location="hero">
 								Discuss a project
 							</a>
-							<a href="#work" className="text-link arrow">
-								View selected work
+							<a href={profile.resumeUrl} className="link-quiet" target="_blank" rel="noopener">
+								↓ Download my CV
 							</a>
 						</div>
 					</div>
-					<figure className="hero-portrait">
-						<Image src={profile.photo} alt="Zeshan Saleem" width={420} height={525} priority sizes="(min-width: 1100px) 320px, (min-width: 768px) 280px, 360px" />
-					</figure>
-				</div>
-			</section>
+				</section>
 
-			{/* 2. Selected work: compact project index */}
-			<section id="work" className="section" aria-labelledby="work-heading">
-				<div className="container">
-					<div className="section-head">
-						<h2 id="work-heading">Selected work</h2>
-					</div>
-					<div className="work-index">
-						<figure className="work-feature">
-							<Link href="/case-studies/evoptix" tabIndex={-1} aria-hidden="true">
-								<Image src={evoptix.thumb!.src} alt="" placeholder="blur" sizes="(min-width: 1260px) 560px, 46vw" />
-							</Link>
-							<figcaption>EVoptix homepage: charger categories and product filters beside the catalogue.</figcaption>
-						</figure>
-						<div>
-							<ProjectRows projects={featuredProjects} leadSlug="evoptix" />
-							<p className="work-all">
-								<Link href="/work" className="text-link arrow">
-									View all work
-								</Link>
-							</p>
-						</div>
-					</div>
-				</div>
-			</section>
+				{/* Stats */}
+				<section className="panel stats-panel" aria-label="Experience in numbers">
+					<dl className="stats">
+						{stats.map((stat) => (
+							<div key={stat.label}>
+								<dt>{stat.label}</dt>
+								<dd className="stat-value">{stat.value}</dd>
+								<dd className="stat-note">{stat.note}</dd>
+							</div>
+						))}
+					</dl>
+					<p className="stats-source">Figures from my résumé, December 2026.</p>
+				</section>
 
-			{/* 3. Services directory */}
-			<section className="section" aria-labelledby="services-heading">
-				<div className="container">
-					<div className="section-head">
-						<h2 id="services-heading">Services</h2>
+				{/* Companies */}
+				<section className="panel" aria-labelledby="companies-heading">
+					<span className="kicker">Cooperation</span>
+					<h2 id="companies-heading">
+						Companies and clients <span className="dim">I’ve worked with</span>
+					</h2>
+					<ul className="company-list">
+						{companies.map((company) => (
+							<li key={company}>{company}</li>
+						))}
+					</ul>
+					<p className="panel-foot">
+						Email: <a href={`mailto:${profile.email}`} data-location="home-companies">{profile.email}</a>
+					</p>
+				</section>
+
+				{/* Services */}
+				<section id="services" className="panel" aria-labelledby="services-heading">
+					<div className="panel-head center">
+						<span className="kicker">Services</span>
+						<h2 id="services-heading">
+							What you can <span className="dim">hire me for</span>
+						</h2>
+					</div>
+					<ul className="service-grid">
+						{serviceDirectory.map((entry, index) => {
+							const project = getCaseStudy(entry.project);
+							return (
+								<li key={entry.name} className="service-card">
+									<span className="service-num" aria-hidden="true">
+										{String(index + 1).padStart(2, "0")}
+									</span>
+									<h3>
+										<Link href={entry.href}>{entry.name}</Link>
+									</h3>
+									<p>{entry.description}</p>
+									{project && (
+										<p className="service-related">
+											Related work: <Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+										</p>
+									)}
+								</li>
+							);
+						})}
+					</ul>
+					<div className="panel-cta">
 						<p>
-							<Link href="/services">How to choose the right one</Link>
+							Not sure which one you need? <strong>Describe the problem</strong> and I’ll suggest an approach.
 						</p>
-					</div>
-					<ServiceDirectory />
-				</div>
-			</section>
-
-			{/* 4. About preview */}
-			<section className="section" aria-labelledby="about-heading">
-				<div className="container about-preview">
-					<h2 id="about-heading">About</h2>
-					<div>
-						<p className="lead">
-							I started working on WordPress websites in {profile.since}. Since then my work has grown to include custom themes and plugins, Shopify storefronts and
-							Laravel applications. Some clients bring me a single website to build; with Autofocuss Marketing I've worked across multiple websites as part of an
-							ongoing agency relationship.
-						</p>
-						<Link href="/about" className="text-link arrow">
-							More about my background
+						<Link href="/services" className="button">
+							Explore my services ↗
 						</Link>
 					</div>
-				</div>
-			</section>
+				</section>
 
-			{/* 5. Inquiry */}
-			<ContactSection location="home" />
+				{/* Experience */}
+				<section id="experience" className="panel" aria-labelledby="experience-heading">
+					<span className="kicker">Experience</span>
+					<h2 id="experience-heading">
+						Building websites <span className="dim">since {profile.since}</span>
+					</h2>
+					<p className="panel-intro">
+						Several of these roles run at the same time, so each is labelled with how I work it. The full chronology is in my{" "}
+						<a href={profile.resumeUrl} target="_blank" rel="noopener">
+							CV
+						</a>
+						.
+					</p>
+					<ExperienceTabs items={experience} />
+				</section>
+
+				{/* Education */}
+				<section id="education" className="panel" aria-labelledby="education-heading">
+					<span className="kicker">Background</span>
+					<h2 id="education-heading">Education and credentials</h2>
+					<ol className="edu-list">
+						<li>
+							<span className="edu-when">{education.period}</span>
+							<div>
+								<p className="edu-title">{education.degree}</p>
+								<p className="edu-place">
+									{education.school} · {education.detail}
+								</p>
+								<p className="edu-note">{education.project}</p>
+							</div>
+						</li>
+						{credentials
+							.filter((item) => item.name !== education.degree)
+							.map((item) => (
+								<li key={item.name}>
+									<span className="edu-when">{item.issuer}</span>
+									<div>
+										<p className="edu-title">{item.name}</p>
+										<p className="edu-place">{item.date}</p>
+									</div>
+								</li>
+							))}
+					</ol>
+				</section>
+
+				{/* Recent work */}
+				<section id="work" className="panel" aria-labelledby="work-heading">
+					<div className="panel-head split">
+						<div>
+							<span className="kicker">Projects</span>
+							<h2 id="work-heading">My recent work</h2>
+						</div>
+						<Link href="/work" className="link-quiet">
+							View all work →
+						</Link>
+					</div>
+					<WorkShowcase projects={showcase} />
+				</section>
+
+				{/* Skills */}
+				<section id="skills" className="panel" aria-labelledby="skills-heading">
+					<div className="panel-head center">
+						<span className="kicker">Technologies</span>
+						<h2 id="skills-heading">My skills</h2>
+					</div>
+					<div className="skills">
+						{skillGroups.map((group) => (
+							<div key={group.name} className="skill-group">
+								<h3>{group.name}</h3>
+								<ul className="chips">
+									{group.items.map((item) => (
+										<li key={item}>{item}</li>
+									))}
+								</ul>
+							</div>
+						))}
+					</div>
+				</section>
+
+				{/* Guides */}
+				<section className="panel" aria-labelledby="guides-heading">
+					<div className="panel-head split">
+						<div>
+							<span className="kicker">Blog</span>
+							<h2 id="guides-heading">
+								Guides <span className="dim">for website owners</span>
+							</h2>
+						</div>
+						<Link href="/blog" className="link-quiet">
+							All articles →
+						</Link>
+					</div>
+					<ul className="guide-grid">
+						{latestPosts.map((post) => (
+							<li key={post.slug} className="guide-card">
+								<p className="guide-meta">
+									{post.category} · {post.readMinutes} min read
+								</p>
+								<h3>
+									<Link href={`/blog/${post.slug}`}>{post.title}</Link>
+								</h3>
+								<p>{post.description}</p>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				{/* Contact */}
+				<ContactSection location="home" className="panel contact-panel" />
+			</div>
 		</>
 	);
 }

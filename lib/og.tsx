@@ -14,17 +14,17 @@ export function renderOgImage({ title, kicker = "Zeshan Saleem · Software Engin
 					display: "flex",
 					flexDirection: "column",
 					justifyContent: "space-between",
-					background: "#F8F7F3",
+					background: "#121614",
 					padding: "72px 80px",
-					color: "#202522",
-					borderLeft: "24px solid #204D40",
+					color: "#E6ECE9",
+					borderLeft: "24px solid #3DDC97",
 				}}
 			>
-				<div style={{ display: "flex", fontSize: 30, color: "#505852" }}>{kicker}</div>
+				<div style={{ display: "flex", fontSize: 30, color: "#A5B0AB" }}>{kicker}</div>
 				<div style={{ display: "flex", fontSize: title.length > 60 ? 58 : 72, lineHeight: 1.08, letterSpacing: -1.5, maxWidth: 1000 }}>{title}</div>
 				<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28 }}>
-					<div style={{ display: "flex", color: "#204D40" }}>zeshansaleem.com</div>
-					<div style={{ display: "flex", color: "#505852" }}>Websites · Shopify · Web applications</div>
+					<div style={{ display: "flex", color: "#3DDC97" }}>zeshansaleem.com</div>
+					<div style={{ display: "flex", color: "#A5B0AB" }}>Websites · Shopify · Web applications</div>
 				</div>
 			</div>
 		),

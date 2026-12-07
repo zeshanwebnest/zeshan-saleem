@@ -170,12 +170,27 @@ export function CtaBand({ title, text, label, service, location }: { title: stri
 
 /* ---------- Contact section (home and contact page) ---------- */
 
-export function ContactSection({ location, id = "contact", headingLevel = "h2", defaultService }: { location: string; id?: string; headingLevel?: "h1" | "h2"; defaultService?: string }) {
+export function ContactSection({
+	location,
+	id = "contact",
+	headingLevel = "h2",
+	defaultService,
+	className = "section",
+}: {
+	location: string;
+	id?: string;
+	headingLevel?: "h1" | "h2";
+	defaultService?: string;
+	/** "section" for a full-width band, or "panel ..." when it sits inside the homepage panels */
+	className?: string;
+}) {
 	const Heading = headingLevel;
+	const inPanel = className.includes("panel");
 	return (
-		<section id={id} className="section" aria-labelledby={`${id}-heading`}>
-			<div className="container contact-grid">
+		<section id={id} className={className} aria-labelledby={`${id}-heading`}>
+			<div className={inPanel ? "contact-grid" : "container contact-grid"}>
 				<div>
+					{inPanel && <span className="kicker">Contact</span>}
 					<Heading id={`${id}-heading`}>What are you looking to build?</Heading>
 					<p className="lead">Tell me about the website, store or application you have in mind. Your name, an email I can reply to and a short brief are enough to start.</p>
 					<ul className="contact-details">

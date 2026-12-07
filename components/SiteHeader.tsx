@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const nav = [
-	{ href: "/work", label: "Work" },
 	{ href: "/services", label: "Services" },
+	{ href: "/work", label: "Work" },
+	{ href: "/#experience", label: "Experience" },
 	{ href: "/about", label: "About" },
 	{ href: "/blog", label: "Blog" },
 ];
@@ -33,7 +34,8 @@ export default function SiteHeader() {
 			<a className="skip-link" href="#main">
 				Skip to content
 			</a>
-			<div className="container header-inner">
+			<div className="container">
+				<div className="header-inner">
 				<Link href="/" className="brand" aria-label="Zeshan Saleem, home">
 					Zeshan Saleem
 				</Link>
@@ -61,6 +63,7 @@ export default function SiteHeader() {
 						Discuss a project
 					</Link>
 				</nav>
+			</div>
 			</div>
 		</header>
 	);
