@@ -60,7 +60,9 @@ export default function Contact1() {
 							<div className="position-relative">
 								<div className="position-relative z-2">
 									<h3>Leave a message</h3>
-									<form action="#">
+									<form action="https://formsubmit.co/zeshanwebnest@gmail.com" method="POST">
+										<input type="hidden" name="_subject" value="New message from zeshansaleem.com" />
+										<input type="hidden" name="_template" value="table" />
 										<div className="row mt-3">
 											<div className="col-md-6 ">
 												<label className="mb-1 mt-3 text-dark" htmlFor="name">Your name <span className="text-primary-1">*</span></label>
