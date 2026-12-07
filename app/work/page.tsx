@@ -1,41 +1,100 @@
-"use client";
-import Layout from "@/components/layout/Layout";
-import dynamic from "next/dynamic";
-import Contact1 from "@/components/sections/Contact1";
-import { projects } from "@/util/portfolio-data";
+import Image from "next/image";
+import { Breadcrumbs, CtaBand, ProjectCard } from "@/components/blocks";
+import { archive, archiveCategories, caseStudies } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-const PortfolioFilter = dynamic(() => import("@/components/elements/PortfolioFilter"), {
-    ssr: false,
+export const metadata = pageMetadata({
+	title: "Selected WordPress, Shopify & Laravel Projects – Zeshan Saleem",
+	description:
+		"Case studies and a website archive by Zeshan Saleem: the EVoptix custom Shopify storefront, Invest Loft listing features, and WordPress and Shopify sites.",
+	path: "/work",
 });
 
-export default function Work() {
-    return (
-        <>
-            <Layout headerStyle={1} footerStyle={1}>
-                <div>
-                    <section className="section-work pt-120 pb-150">
-                        <div className="container">
-                            <div className="row">
-                                <div className="col-lg-8 mx-lg-auto">
-                                    <div className="text-center">
-                                        <span className="btn btn-gradient d-inline-block text-uppercase">Portfolio</span>
-                                        <h3 className="ds-3 mt-3 mb-4 text-dark">
-                                            <span className="text-300">Selected</span> Websites Built and Managed <span className="text-300">by Zeshan Saleem</span>
-                                        </h3>
-                                        <p className="text-300 fs-5">
-                                            {projects.length} websites across WordPress, Shopify, local business and custom Laravel projects.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="mt-8">
-                            <PortfolioFilter />
-                        </div>
-                    </section>
-                    <Contact1 />
-                </div>
-            </Layout>
-        </>
-    );
+const slug = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-");
+
+export default function WorkPage() {
+	return (
+		<>
+			<header className="page-header">
+				<div className="container">
+					<Breadcrumbs items={[{ name: "Work", href: "/work" }]} />
+					<h1>Selected work</h1>
+					<p className="lead">
+						Three projects explained in detail, followed by an archive of WordPress, Shopify and local business websites I have built or worked on.
+					</p>
+				</div>
+			</header>
+
+			<section className="section-tight" aria-labelledby="featured-heading">
+				<div className="container">
+					<h2 id="featured-heading" className="visually-hidden">
+						Featured projects
+					</h2>
+					<div className="work-grid">
+						{caseStudies.map((project, index) => (
+							<ProjectCard key={project.slug} project={project} featured={index === 0} priority={index === 0} />
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section className="section" aria-labelledby="archive-heading">
+				<div className="container">
+					<div className="section-head">
+						<h2 id="archive-heading">Website archive</h2>
+						<p>
+							Client sites I have built or worked on. Owners may have changed some of these sites since my involvement.
+						</p>
+					</div>
+					<ul className="archive-nav" aria-label="Archive categories">
+						{archiveCategories.map((category) => (
+							<li key={category}>
+								<a href={`#${slug(category)}`}>{category}</a>
+							</li>
+						))}
+					</ul>
+					{archiveCategories.map((category) => {
+						const sites = archive.filter((site) => site.category === category);
+						return (
+							<section key={category} id={slug(category)} aria-labelledby={`${slug(category)}-heading`}>
+								<h3 id={`${slug(category)}-heading`}>
+									{category} <span className="muted">({sites.length})</span>
+								</h3>
+								<ul className="archive-grid">
+									{sites.map((site) => (
+										<li key={site.domain} className="archive-item">
+											{site.image ? (
+												<Image src={site.image} alt={`${site.domain} homepage`} width={800} height={500} sizes="(min-width: 1200px) 270px, (min-width: 600px) 45vw, 92vw" loading="lazy" />
+											) : (
+												<div className="no-shot" aria-hidden="true">
+													No screenshot yet
+												</div>
+											)}
+											<p>
+												<a href={site.url} target="_blank" rel="noopener" className="external">
+													{site.domain}
+													<span className="visually-hidden"> (opens in a new tab)</span>
+												</a>
+											</p>
+										</li>
+									))}
+								</ul>
+							</section>
+						);
+					})}
+				</div>
+			</section>
+
+			<section className="section-tight" style={{ paddingTop: 0 }}>
+				<div className="container">
+					<CtaBand
+						title="Have a similar project?"
+						text="Tell me what you want to build or improve, and share your current site if you have one."
+						label="Discuss my project"
+						location="work"
+					/>
+				</div>
+			</section>
+		</>
+	);
 }

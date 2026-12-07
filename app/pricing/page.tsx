@@ -1,158 +1,104 @@
-import Layout from "@/components/layout/Layout";
-import Contact1 from "@/components/sections/Contact1";
-import Static1 from "@/components/sections/Static1";
 import Link from "next/link";
+import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
+import { profile } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-const faqs = [
-    {
-        id: "collapseSevent",
-        question: "What is the main focus of your portfolio?",
-        answer: "This portfolio focuses on WordPress and Shopify development: building, customizing and managing websites for businesses, plus custom backend work with PHP and Laravel.",
-    },
-    {
-        id: "collapseEight",
-        question: "Will you include a blog or other written content?",
-        answer: "Yes. I can set up and manage a blog on WordPress or Shopify, including the layout, categories and ongoing content updates. Writing the articles can be scoped separately.",
-    },
-    {
-        id: "collapseNine",
-        question: "How much do your services cost?",
-        answer: "The plans above are a starting point. Pricing depends on the platform and the scope of the project, so for custom development or larger WordPress and Shopify builds, get in touch for a quote.",
-    },
-    {
-        id: "collapseTen",
-        question: "How long does it take to see results?",
-        answer: "A typical WordPress or Shopify website takes a few weeks from kickoff to launch, depending on the number of pages, how ready your content is and how many revisions you need. I will give you a timeline after reviewing your requirements.",
-    },
-    {
-        id: "collapseEleven",
-        question: "Do you offer ongoing support?",
-        answer: "Every plan includes one month of support after launch. I also work with clients on ongoing website management, updates and maintenance.",
-    },
-    {
-        id: "collapseTwelve",
-        question: "Do you work with businesses in my industry?",
-        answer: "I have worked across several industries, including ecommerce, local services, real estate and marketing agencies. Get in touch and I can tell you whether your project is a good fit.",
-    },
+export const metadata = pageMetadata({
+	title: "Website Project Pricing & Quotes – Zeshan Saleem",
+	description:
+		"How Zeshan Saleem scopes and quotes WordPress, Shopify and Laravel projects, what affects the price, and how to request a quote for your website.",
+	path: "/pricing",
+});
+
+const factors = [
+	{ title: "Platform and starting point", text: "A redesign of an existing WordPress site, a new Shopify theme built from scratch and a Laravel application are scoped differently." },
+	{ title: "Number of page templates", text: "Unique layouts take longer than pages that reuse a template. A design or wireframe you already have shortens the work." },
+	{ title: "Custom features", text: "Product filters, listings, transactions, dashboards and APIs are quoted by feature." },
+	{ title: "Integrations", text: "Payment gateways, CRMs, tracking and third-party apps each add setup and testing time." },
+	{ title: "Content and migration", text: "Moving content, products or a site between hosts or platforms is scoped separately from new design work." },
+	{ title: "Support after launch", text: "Fixes after launch, ongoing updates and website management can be agreed as part of the quote." },
 ];
 
-export default function Pricing() {
-    return (
-        <>
-            <Layout headerStyle={1} footerStyle={1}>
-                <div>
-                    <section className="section-pricing-1 pt-130 pb-150">
-                        <div className="container">
-                            <div className="row">
-                                <div className="col-lg-8 mx-lg-auto mb-8">
-                                    <div className="text-center">
-                                        <Link href="#" className="btn btn-gradient d-inline-block text-uppercase">
-                                            My Pricing
-                                        </Link>
-                                        <h3 className="ds-3 mt-3 mb-4 text-dark">
-                                            Affordable <span className="text-300">Solutions for Every</span> Budget
-                                        </h3>
-                                        <p className="text-300 fs-5 mb-0">
-                                            Flexible Plans Tailored to Meet Your Unique Needs, Ensuring High-Quality Services <br />
-                                            Without Breaking the Bank
-                                        </p>
-                                    </div>
-                                    <div className="row mt-8 d-flex">
-                                        <div className="col-md-6">
-                                            <div className="card-pricing-1 p-6 rounded-4 h-100 d-flex flex-column">
-                                                <span className="text-uppercase fs-7">Basic</span> <br />
-                                                <h3 className="ds-3 fw-medium text-primary-1 mb-5">
-                                                    $99<span className="text-300 fs-4"> per website</span>
-                                                </h3>
-                                                <ul className="ps-3 border-top border-600 pt-5 mb-auto">
-                                                    <li>
-                                                        <p className="text-300">Require your wireframe</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Develop with WordPress, Shopify, PHP, Laravel or React JS</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Remote/Online collaboration</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Available on business days, no weekends</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">1 month of support</p>
-                                                    </li>
-                                                </ul>
-                                                <Link href="/#contact" className="btn btn-primary mt-5 w-100 justify-content-center">
-                                                    Order Now
-                                                    <i className="ri-arrow-right-up-line" />
-                                                </Link>
-                                            </div>
-                                        </div>
-                                        <div className="col-md-6">
-                                            <div className="card-pricing-1 p-6 rounded-4 h-100 d-flex flex-column mt-md-0 mt-6">
-                                                <span className="text-uppercase fs-7">Business</span> <br />
-                                                <h3 className="ds-3 fw-medium text-primary-1 mb-5">
-                                                    $120<span className="text-300 fs-4"> per website</span>
-                                                </h3>
-                                                <ul className="ps-3 border-top border-600 pt-5 mb-auto">
-                                                    <li>
-                                                        <p className="text-300">No wireframe needed</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Develop with WordPress, Shopify, PHP, Laravel or React JS</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Remote/Online collaboration</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Available on business days, no weekends</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">1 month of support</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Your project is always a priority</p>
-                                                    </li>
-                                                    <li>
-                                                        <p className="text-300">Customer care gifts included</p>
-                                                    </li>
-                                                </ul>
-                                                <Link href="/#contact" className="btn btn-primary mt-5 w-100 justify-content-center">
-                                                    Order Now
-                                                    <i className="ri-arrow-right-up-line" />
-                                                </Link>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="row mt-8">
-                                <div className="col-lg-6  mx-md-auto text-center">
-                                    <h2 className="text-300 mb-8">Common Questions</h2>
-                                    <div className="accordion">
-                                        {faqs.map((faq) => (
-                                            <div key={faq.id} className="mb-3 card border-2 rounded-4">
-                                                <div className="card-header p-0 border-0">
-                                                    <Link className="p-3 collapsed text-900 fw-bold d-flex align-items-center" data-bs-toggle="collapse" href={`/#${faq.id}`}>
-                                                        <p className="fs-5 mb-0 text-dark">{faq.question}</p>
-                                                        <span className="ms-auto arrow me-2 icon-shape">
-                                                            <i className="ri-add-line" />
-                                                        </span>
-                                                    </Link>
-                                                </div>
-                                                <div id={faq.id} className="collapse" data-bs-parent=".accordion">
-                                                    <p className="px-4 pt-0 text-start card-body">{faq.answer}</p>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <Static1 />
-                    <Contact1 />
-                </div>
-            </Layout>
-        </>
-    );
+const faqs = [
+	{
+		question: "How do I get a quote?",
+		answer: "Send a short brief through the project form with your current website, if you have one. I'll reply with questions or a scoped quote.",
+	},
+	{
+		question: "How long does a project take?",
+		answer: "It depends on the number of pages, how ready your content is and the number of revisions. You'll get a timeline with the quote.",
+	},
+	{
+		question: "Do you work with clients outside Pakistan?",
+		answer: "Yes. I'm based in Lahore and work with local clients and remote clients abroad.",
+	},
+	{
+		question: "Can you work on a site someone else built?",
+		answer: "Yes. Redesigns, theme customisation and fixes on existing WordPress sites and Shopify stores are a regular part of my work.",
+	},
+];
+
+export default function PricingPage() {
+	return (
+		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "FAQPage",
+					mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+				}}
+			/>
+			<header className="page-header">
+				<div className="container">
+					<Breadcrumbs items={[{ name: "Pricing", href: "/pricing" }]} />
+					<h1>Pricing and quotes</h1>
+					<p className="lead">
+						Every project is quoted on its scope. Here is what affects the price, so you know what to include in your brief.
+					</p>
+					<div className="actions">
+						<Link href="/contact" className="button button-primary" data-cta="contact" data-location="pricing-top">
+							Request a quote
+						</Link>
+						<a href={`mailto:${profile.email}`} className="text-link" data-location="pricing-top">
+							Or email {profile.email}
+						</a>
+					</div>
+				</div>
+			</header>
+
+			<section className="section section-surface" aria-labelledby="factors-heading">
+				<div className="container">
+					<h2 id="factors-heading">What affects the price</h2>
+					<div className="card-grid card-grid-3" style={{ marginTop: 32 }}>
+						{factors.map((factor) => (
+							<div key={factor.title} className="card">
+								<h3>{factor.title}</h3>
+								<p className="muted">{factor.text}</p>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section className="section" aria-labelledby="faq-heading">
+				<div className="container">
+					<h2 id="faq-heading">Questions about quotes</h2>
+					<div className="faq">
+						{faqs.map((faq) => (
+							<details key={faq.question}>
+								<summary>{faq.question}</summary>
+								<p>{faq.answer}</p>
+							</details>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section className="section-tight">
+				<div className="container">
+					<CtaBand title="Get a quote for your project" text="Name, reply email and a short brief are all I need to start." label="Request a quote" location="pricing-bottom" />
+				</div>
+			</section>
+		</>
+	);
 }

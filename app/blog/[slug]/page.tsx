@@ -1,72 +1,99 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Layout from "@/components/layout/Layout";
-import Contact1 from "@/components/sections/Contact1";
-import { blogPosts } from "@/util/blog-posts";
+import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
+import { blogPosts } from "@/lib/blog-posts";
+import { getService } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-    return blogPosts.map((post) => ({ slug: post.slug }));
+	return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { slug } = await params;
-    const post = blogPosts.find((item) => item.slug === slug);
-    if (!post) return {};
+const getPost = (slug: string) => blogPosts.find((item) => item.slug === slug);
 
-    return {
-        title: `${post.title} | Zeshan Saleem`,
-        description: post.description,
-        keywords: post.keywords,
-        alternates: { canonical: `/blog/${post.slug}` },
-        openGraph: { title: post.title, description: post.description, type: "article", publishedTime: post.date },
-    };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const post = getPost((await params).slug);
+	if (!post) return {};
+	return {
+		...pageMetadata({ title: post.title.length > 55 ? post.title : `${post.title} | Zeshan Saleem`, description: post.description, path: `/blog/${post.slug}`, type: "article", publishedTime: post.date }),
+		keywords: post.keywords,
+	};
 }
 
 export default async function BlogPostPage({ params }: Props) {
-    const { slug } = await params;
-    const post = blogPosts.find((item) => item.slug === slug);
-    if (!post) notFound();
+	const post = getPost((await params).slug);
+	if (!post) notFound();
+	const service = post.service ? getService(post.service) : undefined;
 
-    return (
-        <>
-            <Layout headerStyle={1} footerStyle={1}>
-                <article className="section-blog-post pt-120 pb-120">
-                    <div className="container">
-                        <div className="row">
-                            <div className="col-lg-8 mx-lg-auto">
-                                <Link href="/blog" className="text-primary-1 fw-semibold">
-                                    <i className="ri-arrow-left-line" /> All articles
-                                </Link>
-                                <div className="bg-linear-2 d-flex align-items-center justify-content-center rounded-4 mt-4" style={{ aspectRatio: "21 / 9" }}>
-                                    <i className={`${post.icon} text-white`} style={{ fontSize: 88 }} />
-                                </div>
-                                <h1 className="ds-3 mt-5 mb-3 text-dark">{post.title}</h1>
-                                <p className="text-400 mb-5">{post.dateLabel} · {post.readMinutes} min read · By Zeshan Saleem</p>
-                                <p className="fs-5 text-300 lh-lg">{post.intro}</p>
-                                {post.sections.map((section) => (
-                                    <section key={section.heading} className="mt-6">
-                                        <h2 className="fw-semibold mb-3 text-dark">{section.heading}</h2>
-                                        {section.paragraphs.map((paragraph) => (
-                                            <p key={paragraph} className="text-300 fs-6 lh-lg mb-3">{paragraph}</p>
-                                        ))}
-                                    </section>
-                                ))}
-                                <div className="resume-card p-4 mt-7">
-                                    <h3 className="fs-4 fw-semibold mb-2">Need help with your website?</h3>
-                                    <p className="text-300 mb-3">I build, customize and maintain WordPress and Shopify websites. Get in touch to discuss your project.</p>
-                                    <Link href="/#contact" className="btn btn-gradient">
-                                        Get in touch <i className="ri-arrow-right-up-line" />
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-                <Contact1 />
-            </Layout>
-        </>
-    );
+	return (
+		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "BlogPosting",
+					headline: post.title,
+					description: post.description,
+					datePublished: post.date,
+					url: absoluteUrl(`/blog/${post.slug}`),
+					mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+					author: { "@id": absoluteUrl("/#person"), "@type": "Person", name: "Zeshan Saleem", url: absoluteUrl("/about") },
+				}}
+			/>
+			<article>
+				<header className="page-header">
+					<div className="container">
+						<Breadcrumbs
+							items={[
+								{ name: "Blog", href: "/blog" },
+								{ name: post.title, href: `/blog/${post.slug}` },
+							]}
+						/>
+						<h1 className="measure" style={{ fontSize: "clamp(2.25rem, 1.6rem + 3vw, 3.75rem)" }}>
+							{post.title}
+						</h1>
+						<p className="post-meta">
+							<time dateTime={post.date}>{post.dateLabel}</time> · {post.readMinutes} min read · By <Link href="/about">Zeshan Saleem</Link>
+						</p>
+					</div>
+				</header>
+				<div className="container prose" style={{ paddingBottom: 48 }}>
+					<p className="lead">{post.intro}</p>
+					{post.sections.map((section) => (
+						<section key={section.heading}>
+							<h2>{section.heading}</h2>
+							{section.paragraphs.map((paragraph) => (
+								<p key={paragraph}>{paragraph}</p>
+							))}
+						</section>
+					))}
+				</div>
+			</article>
+			<section className="section-tight">
+				<div className="container">
+					{service ? (
+						<CtaBand
+							title={`Need help with ${service.inquiry === "shopify" ? "your Shopify store" : service.inquiry === "laravel" ? "an application" : "your WordPress site"}?`}
+							text={service.summary}
+							label={service.cta}
+							service={service.inquiry}
+							location={`blog-${post.slug}`}
+						/>
+					) : (
+						<CtaBand title="Need help with your website?" text="I build, redesign and maintain WordPress sites and Shopify stores." label="Discuss my project" location={`blog-${post.slug}`} />
+					)}
+					{service && (
+						<p className="section-foot muted">
+							Related service: <Link href={`/services/${service.slug}`}>{service.name}</Link>
+						</p>
+					)}
+				</div>
+			</section>
+		</>
+	);
 }

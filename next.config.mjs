@@ -1,21 +1,37 @@
 /** @type {import('next').NextConfig} */
+
+// Template demo pages from the original theme were publicly indexable. They now redirect permanently.
+const retiredRoutes = [
+	{ source: "/index-2", destination: "/" },
+	{ source: "/index-3", destination: "/" },
+	{ source: "/work-single", destination: "/work" },
+];
+
+// The old Vercel address (zeshan-saleem.vercel.app, still printed on the CV) serves a duplicate of the site.
+// Set REDIRECT_VERCEL_ALIAS=1 in the production environment once you have confirmed in the Vercel dashboard
+// that this alias belongs to this project. Preview deployments use other hostnames and are not affected.
+const aliasRedirects =
+	process.env.REDIRECT_VERCEL_ALIAS === "1"
+		? [
+				{
+					source: "/:path*",
+					has: [{ type: "host", value: "zeshan-saleem.vercel.app" }],
+					destination: "https://www.zeshansaleem.com/:path*",
+					permanent: true,
+				},
+			]
+		: [];
+
 const nextConfig = {
-    // Allow the LAN address to load dev resources (HMR, _next/* assets) when testing from other devices
-    allowedDevOrigins: ["192.168.100.70"],
-    // Webpack config for wowjs UMD module support
-    webpack: (config, { isServer }) => {
-        // Fix for wowjs UMD module
-        if (!isServer) {
-            // Ensure wowjs is not treated as external
-            config.externals = config.externals || [];
-            if (Array.isArray(config.externals)) {
-                config.externals = config.externals.filter((external) => typeof external !== "function" || !external.toString().includes("wowjs"));
-            }
-        }
-        return config;
-    },
-    // Silence Turbopack warning when using webpack config
-    // Vercel will use webpack when webpack config is present
+	// Allow the LAN address to load dev resources when testing from other devices
+	allowedDevOrigins: ["192.168.100.70"],
+	poweredByHeader: false,
+	images: {
+		formats: ["image/avif", "image/webp"],
+	},
+	async redirects() {
+		return [...aliasRedirects, ...retiredRoutes.map((route) => ({ ...route, permanent: true }))];
+	},
 };
 
 export default nextConfig;
