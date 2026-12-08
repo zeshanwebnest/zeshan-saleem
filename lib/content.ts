@@ -461,11 +461,12 @@ export const caseStudies: CaseStudy[] = [
 		intro:
 			"Advantage Advokatbyrå is a law firm in Stockholm advising companies and private clients. I built the whole website on WordPress and I look after its maintenance. It receives more than 7,000 visits a month.",
 		need: "A Stockholm law firm needed a website that explains many areas of law to both companies and private clients, and makes it easy for a visitor to ask for legal advice.",
-		built: ["The whole website, built on WordPress", "Ongoing maintenance of the site"],
+		built: ["The whole website, built on WordPress in Swedish and English", "Practice-area pages, team profiles, process and FAQ sections", "The consultation form on the homepage", "Ongoing maintenance of the live site"],
 		visible: [
 			{ title: "Consultation form on the homepage", text: "Visitors can describe their legal matter and request advice straight from the first screen." },
-			{ title: "Practice-area pages", text: "Areas of law, from business law to employment and property, each with a summary and its own page." },
-			{ title: "Language menu", text: "A language selector in the header next to the main navigation." },
+			{ title: "Practice-area pages", text: "Twelve areas of law on the homepage, from business and employment law to property, contracts and dispute resolution, each with its own page." },
+			{ title: "Swedish and English", text: "The site is available in Swedish and English, with a language menu in the header." },
+			{ title: "Team and process", text: "Profiles of the firm's lawyers, its four-step process for legal matters and an FAQ section." },
 		],
 		visibleSource: "Seen on the live advantage.se homepage on 8 December 2026.",
 		liveUrl: "https://advantage.se/",
@@ -555,14 +556,33 @@ export interface Experience {
 	location: string;
 	points: string[];
 	tools: string[];
-	/** "YYYY-MM"; end omitted while the role is current */
-	start: string;
+	/** "YYYY-MM"; end omitted while the role is current. Omit start when dates are not confirmed (kept out of the timeline). */
+	start?: string;
 	end?: string;
 	related: { label: string; href: string }[];
 }
 
 /** Development roles from the résumé (Dec 2026), most recent first. The full chronology is in the CV. */
 export const experience: Experience[] = [
+	{
+		id: "advantage",
+		company: "Advantage Advokatbyrå",
+		role: "WordPress Developer: website build & maintenance",
+		period: "Website build & ongoing maintenance",
+		badges: ["Client project", "Ongoing"],
+		location: "Stockholm, Sweden",
+		points: [
+			"Built the whole website for this Stockholm law firm on WordPress, in Swedish and English.",
+			"Practice-area pages for twelve areas of law, from business and employment law to property, contracts and dispute resolution.",
+			"A consultation form on the homepage, team profiles, the firm's four-step process and an FAQ section.",
+			"Ongoing maintenance of the live site, which receives more than 7,000 visits a month.",
+		],
+		tools: ["WordPress", "PHP", "Multilingual (sv / en)"],
+		related: [
+			{ label: "Advantage case study", href: "/case-studies/advantage" },
+			{ label: "Custom WordPress websites and redesigns", href: "/services/wordpress-development#websites" },
+		],
+	},
 	{
 		id: "sxopehit",
 		company: "Sxopehit",

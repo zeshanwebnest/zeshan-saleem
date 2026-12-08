@@ -136,7 +136,8 @@ export default function ExperienceTabs({ items, degree }: { items: Experience[];
 						))}
 					</div>
 					<ol className="tl-rows">
-						{items.map((item, index) => (
+						{items.map((item, index) =>
+							!item.start ? null : (
 							<li key={item.id} className={active === index ? "is-active" : undefined}>
 								<span className="tl-name">{item.company}</span>
 								<span className="tl-track">
@@ -146,13 +147,14 @@ export default function ExperienceTabs({ items, degree }: { items: Experience[];
 										tabIndex={-1}
 										aria-hidden="true"
 										className="tl-bar"
-										style={span(item.start, item.end)}
+										style={span(item.start!, item.end)}
 										onClick={() => setActive(index)}
 									/>
 								</span>
 								<span className="visually-hidden">{item.period}</span>
 							</li>
-						))}
+							),
+						)}
 						<li className="tl-edu">
 							<span className="tl-name">{degree.label}</span>
 							<span className="tl-track">

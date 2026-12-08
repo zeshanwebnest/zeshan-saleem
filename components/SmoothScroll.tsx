@@ -16,8 +16,8 @@ export default function SmoothScroll() {
 			const lenis = new Lenis({
 				autoRaf: true,
 				// Shorter glide so scrolling feels responsive, not floaty
-				lerp: 0.16,
-				wheelMultiplier: 1.15,
+				lerp: 0.24,
+				wheelMultiplier: 1.35,
 				// Offset in-page jumps so headings are not hidden under the sticky header
 				anchors: { offset: -88 },
 				// Let form fields and scrollable areas keep their own scrolling
