@@ -37,7 +37,8 @@ export default function ServicesPage() {
 			</section>
 
 			<section className="section" aria-labelledby="choose-heading">
-				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+				<div className="container">
+				<div className="chapter">
 					<h2 id="choose-heading">Which one do you need?</h2>
 					<div className="chapter-body">
 						<ul className="divided-list">
@@ -54,6 +55,7 @@ export default function ServicesPage() {
 							Not sure? Describe the problem in the <Link href="/contact">project form</Link> and I'll suggest the right approach.
 						</p>
 					</div>
+				</div>
 				</div>
 			</section>
 

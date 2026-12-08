@@ -67,7 +67,8 @@ export default function PricingPage() {
 			</header>
 
 			<section className="section" aria-labelledby="factors-heading">
-				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+				<div className="container">
+				<div className="chapter">
 					<h2 id="factors-heading">What affects the price</h2>
 					<div className="chapter-body">
 						<ul className="divided-list">
@@ -79,6 +80,7 @@ export default function PricingPage() {
 							))}
 						</ul>
 					</div>
+				</div>
 				</div>
 			</section>
 

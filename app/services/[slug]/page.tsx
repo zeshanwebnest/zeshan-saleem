@@ -71,7 +71,8 @@ export default async function ServicePage({ params }: Props) {
 			</header>
 
 			<section className="section" aria-labelledby="question-heading">
-				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+				<div className="container">
+				<div className="chapter">
 					<h2 id="question-heading">{service.question}</h2>
 					<div className="chapter-body">
 						{service.answer.map((paragraph) => (
@@ -89,13 +90,15 @@ export default async function ServicePage({ params }: Props) {
 						)}
 					</div>
 				</div>
+				</div>
 			</section>
 
 			{service.parts?.map((part) => {
 				const example = getCaseStudy(part.example);
 				return (
 					<section key={part.id} id={part.id} className="section" aria-labelledby={`${part.id}-heading`}>
-						<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+						<div className="container">
+				<div className="chapter">
 							<h2 id={`${part.id}-heading`}>{part.name}</h2>
 							<div className="chapter-body">
 								<p>{part.text}</p>
@@ -114,6 +117,7 @@ export default async function ServicePage({ params }: Props) {
 								</Link>
 							</div>
 						</div>
+				</div>
 					</section>
 				);
 			})}
@@ -131,7 +135,8 @@ export default async function ServicePage({ params }: Props) {
 			</section>
 
 			<section className="section" aria-labelledby="send-heading">
-				<div className="container chapter" style={{ padding: 0, borderTop: 0 }}>
+				<div className="container">
+				<div className="chapter">
 					<h2 id="send-heading">What to send with your inquiry</h2>
 					<div className="chapter-body">
 						<ul className="plain-list">
@@ -143,6 +148,7 @@ export default async function ServicePage({ params }: Props) {
 							Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.
 						</p>
 					</div>
+				</div>
 				</div>
 			</section>
 
