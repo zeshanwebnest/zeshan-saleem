@@ -2,7 +2,8 @@ import Link from "next/link";
 import BlogFilter from "@/components/BlogFilter";
 import { PostItem } from "@/components/BlogParts";
 import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
-import { blogCategories, blogPosts } from "@/lib/blog-posts";
+import Image from "next/image";
+import { blogCategories, blogImages, blogPosts } from "@/lib/blog-posts";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -43,6 +44,12 @@ export default function BlogPage() {
 			<section className="section" style={{ paddingTop: 0, borderTop: 0 }} aria-labelledby="featured-heading">
 				<div className="container">
 					<article className="post-featured">
+						{blogImages[featured.slug] && (
+							<Link href={`/blog/${featured.slug}`} className="post-featured-image" tabIndex={-1} aria-hidden="true">
+								<Image src={blogImages[featured.slug].src} alt="" width={1600} height={1000} priority sizes="(min-width: 1000px) 560px, 92vw" />
+							</Link>
+						)}
+						<div>
 						<span className="label">Start here · {featured.category}</span>
 						<h2 id="featured-heading">
 							<Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
@@ -51,6 +58,7 @@ export default function BlogPage() {
 						<p className="post-meta">
 							<time dateTime={featured.date}>{featured.dateLabel}</time> · {featured.readMinutes} min read
 						</p>
+						</div>
 					</article>
 				</div>
 			</section>

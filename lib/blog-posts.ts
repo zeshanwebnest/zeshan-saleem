@@ -562,3 +562,55 @@ export const headingId = (heading: string) =>
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, "-")
 		.replace(/^-|-$/g, "")
+
+/**
+ * Featured images: real screenshots of sites from my own client work (built by scripts/build-blog-images.mjs),
+ * except where no genuine image exists yet (typographic cover, flagged in the handoff).
+ */
+export const blogImages: Record<string, { src: string; alt: string; caption: string }> = {
+	"wordpress-vs-shopify-which-platform-to-choose": {
+		src: "/images/blog/wordpress-vs-shopify-which-platform-to-choose.webp",
+		alt: "Two client homepages side by side: a WordPress site for a landscaping company and a Shopify store for a clothing brand",
+		caption: "A WordPress site (titanlandscapeimprovement.com) and a Shopify store (theworldofhsy.com) from my client work.",
+	},
+	"shopify-store-customization-guide": {
+		src: "/images/blog/shopify-store-customization-guide.webp",
+		alt: "Homepage of the HSY Shopify store with its collection navigation and a full-width campaign image",
+		caption: "theworldofhsy.com, a Shopify store from my client work.",
+	},
+	"wordpress-website-maintenance-checklist": {
+		src: "/images/blog/wordpress-website-maintenance-checklist.webp",
+		alt: "Homepage of the Windsor Handy WordPress site with its navigation, headline and contact buttons",
+		caption: "windsorhandy.com, a WordPress site from my client work.",
+	},
+	"domain-and-hosting-basics-for-wordpress": {
+		src: "/images/blog/domain-and-hosting-basics-for-wordpress.webp",
+		alt: "Homepage of autofocuss.com",
+		caption: "autofocuss.com. The agency's .in and .co.uk domains now redirect here: one site, several domains.",
+	},
+	"how-to-test-a-website-before-launch": {
+		src: "/images/blog/how-to-test-a-website-before-launch.webp",
+		alt: "The Electric Miles homepage shown at desktop width beside the same page on a phone",
+		caption: "The Electric Miles website at desktop width and on a phone.",
+	},
+	"custom-shopify-theme-vs-ready-made-theme": {
+		src: "/images/blog/custom-shopify-theme-vs-ready-made-theme.webp",
+		alt: "EVoptix homepage with the charger finder and product filters above the first row of chargers",
+		caption: "The EVoptix storefront, built on a custom Shopify theme.",
+	},
+	"wordpress-redesign-vs-rebuild-vs-migration": {
+		src: "/images/blog/wordpress-redesign-vs-rebuild-vs-migration.webp",
+		alt: "Homepage of the Clear Ear Services WordPress site with a booking button over a full-width photo",
+		caption: "clearearservices.co.uk, a WordPress site from my client work.",
+	},
+	"shopify-homepage-product-filters": {
+		src: "/images/blog/shopify-homepage-product-filters.webp",
+		alt: "EVoptix homepage: charger category buttons and a filter sidebar beside the product grid",
+		caption: "Homepage filters on the EVoptix storefront.",
+	},
+	"planning-a-laravel-dashboard": {
+		src: "/images/blog/planning-a-laravel-dashboard.webp",
+		alt: "Title card: Planning a Laravel dashboard",
+		caption: "",
+	},
+};

@@ -1,11 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactSection, JsonLd, personSchema } from "@/components/blocks";
-import ExperienceTabs from "@/components/home/ExperienceTabs";
-import { ProjectArt } from "@/components/ProjectArt";
-import WorkShowcase, { type ShowcaseProject } from "@/components/home/WorkShowcase";
-import { blogPosts } from "@/lib/blog-posts";
-import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceDirectory, skillGroups } from "@/lib/content";
+import { blogImages, blogPosts } from "@/lib/blog-posts";
+import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceDirectory } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteName } from "@/lib/site";
 
@@ -16,41 +13,20 @@ export const metadata = pageMetadata({
 	path: "/",
 });
 
-const heroTools = ["WordPress", "Shopify", "Laravel", "PHP", "JavaScript", "MySQL"];
-
-// Static figures from the résumé (December 2026). Deliberately not animated.
-const stats = [
-	{ value: `${new Date("2026-12-07").getFullYear() - profile.since}+`, label: "Years building websites", note: `since ${profile.since}` },
-	{ value: String(profile.websitesDelivered), label: "Websites delivered", note: "across all roles" },
-	{ value: String(profile.wordpressSites), label: "WordPress sites", note: "of the 69" },
-	{ value: String(profile.shopifyStores), label: "Shopify stores", note: "of the 69" },
+// How a project runs, in the same words as the pricing page
+const steps = [
+	{ title: "Send a brief", text: "Tell me what you want to build or fix, and share your current site if you have one." },
+	{ title: "Get a scoped reply", text: "I reply with questions or a quote based on the pages, features and integrations involved." },
+	{ title: "Build and test", text: "I build the work and test it on desktop and phones before anything goes live." },
+	{ title: "Launch and support", text: "After launch, fixes and further changes are handled as agreed in the quote." },
 ];
 
-const categoryOf = (slug: string) => {
-	const project = getCaseStudy(slug)!;
-	return project.platform || "Custom website";
-};
-
 export default function Home() {
-	const showcase: ShowcaseProject[] = caseStudies.map((project) => ({
-		slug: project.slug,
-		name: project.name,
-		category: categoryOf(project.slug),
-		summary: project.contribution,
-		image: project.hero ? { src: project.hero.src, alt: project.hero.alt } : undefined,
-		art: project.hero ? undefined : <ProjectArt slug={project.slug} />,
-		domain: project.domain,
-		live: Boolean(project.liveUrl),
-		liveUrl: project.liveUrl,
-		// The same four rows for every project, so each slide has the same shape
-		rows: [
-			{ label: "Client", value: project.name },
-			{ label: "My role", value: project.roleShort },
-			{ label: "Type", value: categoryOf(project.slug) },
-			{ label: "Service", value: getService(project.service)?.name ?? "" },
-		],
-	}));
-	const latestPosts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+	const featured = caseStudies.filter((project) => project.featured);
+	const others = caseStudies.filter((project) => !project.featured);
+	// One guide per topic, so the three cards show different subjects and images
+	const homepageGuides = ["custom-shopify-theme-vs-ready-made-theme", "wordpress-redesign-vs-rebuild-vs-migration", "how-to-test-a-website-before-launch"];
+	const latestPosts = homepageGuides.map((slug) => blogPosts.find((post) => post.slug === slug)).filter((post) => post !== undefined);
 
 	return (
 		<>
@@ -64,220 +40,232 @@ export default function Home() {
 				}}
 			/>
 
-			<div className="container panels">
-				{/* Hero */}
-				<section className="panel hero-panel" aria-labelledby="hero-heading">
-					<figure className="hero-photo">
-						<Image src={profile.photo} alt="Zeshan Saleem" width={420} height={525} priority sizes="(min-width: 960px) 340px, 70vw" />
-					</figure>
-					<div className="hero-copy">
-						<span className="status">
-							<span className="status-dot" aria-hidden="true" />
-							Open to new projects
-						</span>
-						<p className="hero-name">Zeshan Saleem · Software Engineer in Lahore</p>
-						<h1 id="hero-heading">
-							Custom websites, <span className="accent">storefronts</span> and web applications
-						</h1>
+			{/* Hero */}
+			<section className="hero" aria-labelledby="hero-heading">
+				<div className="container hero-grid">
+					<div>
+						<p className="eyebrow">Zeshan Saleem — Software engineer in Lahore</p>
+						<h1 id="hero-heading">Custom websites, storefronts and web applications</h1>
 						<p className="lead">
-							I build <strong>WordPress websites, themes and plugins</strong>, develop <strong>custom Shopify stores</strong>, and create{" "}
-							<strong>Laravel web applications</strong> for businesses and agency teams.
+							I build WordPress websites, themes and plugins, develop custom Shopify stores, and create Laravel web applications for businesses and agency teams.
 						</p>
-						<ul className="chips chips-lg" aria-label="Main tools">
-							{heroTools.map((tool) => (
-								<li key={tool}>{tool}</li>
-							))}
-						</ul>
 						<div className="actions">
 							<a href="#contact" className="button" data-cta="contact" data-location="hero">
 								Discuss a project
 							</a>
-							<a href={profile.resumeUrl} className="link-quiet" target="_blank" rel="noopener">
-								↓ Download my CV
+							<a href="#work" className="text-link">
+								See my work
 							</a>
 						</div>
+						<p className="proof">
+							{profile.websitesDelivered} websites delivered since {profile.since}, including {profile.wordpressSites} on WordPress and {profile.shopifyStores} on
+							Shopify.
+						</p>
 					</div>
-				</section>
+					<figure className="hero-photo">
+						<Image src={profile.photo} alt="Zeshan Saleem" width={420} height={525} priority sizes="(min-width: 900px) 360px, 80vw" />
+					</figure>
+				</div>
+				<div className="container">
+					<p className="worked-with">
+						<span>Worked with</span>
+						{companies.join(" · ")}
+					</p>
+				</div>
+			</section>
 
-				{/* Stats */}
-				<section className="panel stats-panel" aria-label="Experience in numbers">
-					<dl className="stats">
-						{stats.map((stat) => (
-							<div key={stat.label}>
-								<dt>{stat.label}</dt>
-								<dd className="stat-value">{stat.value}</dd>
-								<dd className="stat-note">{stat.note}</dd>
-							</div>
-						))}
-					</dl>
-					<p className="stats-source">Figures from my résumé, December 2026.</p>
-				</section>
-
-				{/* Companies */}
-				<section className="panel" aria-labelledby="companies-heading">
-					<span className="kicker">Cooperation</span>
-					<h2 id="companies-heading">
-						Companies and clients <span className="dim">I’ve worked with</span>
-					</h2>
-					<ul className="company-list">
-						{companies.map((company) => (
-							<li key={company}>{company}</li>
+			{/* Selected work */}
+			<section id="work" className="section" aria-labelledby="work-heading">
+				<div className="container">
+					<div className="section-head">
+						<h2 id="work-heading">Selected work</h2>
+						<Link href="/work" className="text-link">
+							All work
+						</Link>
+					</div>
+					<div className="feature-list">
+						{featured.map((project) => {
+							const service = getService(project.service);
+							const image = project.hero ?? project.thumb;
+							return (
+								<article key={project.slug} className="feature">
+									<Link href={`/case-studies/${project.slug}`} className="feature-image" tabIndex={-1} aria-hidden="true">
+										{image && <Image src={image.src} alt="" placeholder="blur" sizes="(min-width: 1000px) 640px, 92vw" />}
+									</Link>
+									<div className="feature-text">
+										<p className="meta">{[project.platform || service?.name, project.year].filter(Boolean).join(" · ")}</p>
+										<h3>
+											<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+										</h3>
+										<p>{project.contribution}</p>
+										<p className="feature-need">{project.need}</p>
+										<div className="feature-links">
+											<Link href={`/case-studies/${project.slug}`} className="text-link">
+												Read the case study
+											</Link>
+											{project.liveUrl && (
+												<a href={project.liveUrl} className="quiet-link" target="_blank" rel="noopener">
+													{project.liveLabel} ↗<span className="visually-hidden"> (opens in a new tab)</span>
+												</a>
+											)}
+										</div>
+									</div>
+								</article>
+							);
+						})}
+					</div>
+					<ul className="more-work">
+						{others.map((project) => (
+							<li key={project.slug}>
+								<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+								<span>{project.contribution}</span>
+							</li>
 						))}
 					</ul>
-					<p className="panel-foot">
-						Email: <a href={`mailto:${profile.email}`} data-location="home-companies">{profile.email}</a>
-					</p>
-				</section>
+				</div>
+			</section>
 
-				{/* Services */}
-				<section id="services" className="panel" aria-labelledby="services-heading">
-					<div className="panel-head center">
-						<span className="kicker">Services</span>
-						<h2 id="services-heading">
-							What you can <span className="dim">hire me for</span>
-						</h2>
+			{/* Services */}
+			<section id="services" className="section" aria-labelledby="services-heading">
+				<div className="container">
+					<div className="section-head">
+						<h2 id="services-heading">Services</h2>
+						<Link href="/services" className="text-link">
+							Which one do I need?
+						</Link>
 					</div>
-					<ul className="service-grid">
-						{serviceDirectory.map((entry, index) => {
+					<ul className="service-list">
+						{serviceDirectory.map((entry) => {
 							const project = getCaseStudy(entry.project);
 							return (
-								<li key={entry.name} className="service-card">
-									<span className="service-num" aria-hidden="true">
-										{String(index + 1).padStart(2, "0")}
-									</span>
+								<li key={entry.name}>
 									<h3>
 										<Link href={entry.href}>{entry.name}</Link>
 									</h3>
 									<p>{entry.description}</p>
 									{project && (
-										<p className="service-related">
-											Related work: <Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+										<p className="meta">
+											Example: <Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
 										</p>
 									)}
 								</li>
 							);
 						})}
 					</ul>
-					<div className="panel-cta">
-						<p>
-							Not sure which one you need? <strong>Describe the problem</strong> and I’ll suggest an approach.
-						</p>
-						<Link href="/services" className="button">
-							Explore my services ↗
+				</div>
+			</section>
+
+			{/* How I work */}
+			<section className="section" aria-labelledby="process-heading">
+				<div className="container">
+					<div className="section-head">
+						<h2 id="process-heading">How a project works</h2>
+						<Link href="/pricing" className="text-link">
+							Pricing and quotes
 						</Link>
 					</div>
-				</section>
+					<ol className="steps">
+						{steps.map((step, index) => (
+							<li key={step.title}>
+								<span className="step-number">{index + 1}</span>
+								<h3>{step.title}</h3>
+								<p>{step.text}</p>
+							</li>
+						))}
+					</ol>
+				</div>
+			</section>
 
-				{/* Experience */}
-				<section id="experience" className="panel" aria-labelledby="experience-heading">
-					<span className="kicker">Experience</span>
-					<h2 id="experience-heading">
-						Building websites <span className="dim">since {profile.since}</span>
-					</h2>
-					<p className="panel-intro">
-						Several of these roles run at the same time, so each is labelled with how I work it. The full chronology is in my{" "}
-						<a href={profile.resumeUrl} target="_blank" rel="noopener">
-							CV
-						</a>
-						.
-					</p>
-					<ExperienceTabs items={experience} degree={{ label: "BS degree (IUB)", start: "2020-10", end: "2024-06" }} />
-				</section>
-
-				{/* Education */}
-				<section id="education" className="panel" aria-labelledby="education-heading">
-					<span className="kicker">Background</span>
-					<h2 id="education-heading">Education and credentials</h2>
-					<ol className="edu-list">
-						<li>
-							<span className="edu-when">{education.period}</span>
-							<div>
-								<p className="edu-title">{education.degree}</p>
-								<p className="edu-place">
-									{education.school} · {education.detail}
-								</p>
-								<p className="edu-note">{education.project}</p>
-							</div>
-						</li>
-						{credentials
-							.filter((item) => item.name !== education.degree)
-							.map((item) => (
-								<li key={item.name}>
-									<span className="edu-when">{item.issuer}</span>
+			{/* Experience and background */}
+			<section id="experience" className="section" aria-labelledby="experience-heading">
+				<div className="container two-col">
+					<div>
+						<div className="section-head">
+							<h2 id="experience-heading">Experience</h2>
+						</div>
+						<ol className="role-list">
+							{experience.map((role) => (
+								<li key={role.id}>
+									<span className="role-period">{role.period}</span>
 									<div>
-										<p className="edu-title">{item.name}</p>
-										<p className="edu-place">{item.date}</p>
+										<p className="role-title">
+											{role.role}, <span>{role.company}</span>
+										</p>
+										{role.badges.length > 0 && <p className="meta">{role.badges.join(" · ")}</p>}
 									</div>
 								</li>
 							))}
-					</ol>
-				</section>
-
-				{/* Recent work */}
-				<section id="work" className="panel" aria-labelledby="work-heading">
-					<div className="panel-head split">
-						<div>
-							<span className="kicker">Projects</span>
-							<h2 id="work-heading">My recent work</h2>
+						</ol>
+						<p className="note">
+							Several roles overlap, so each is labelled with how I work it. The full chronology is in my{" "}
+							<a href={profile.resumeUrl} target="_blank" rel="noopener">
+								CV (PDF)
+							</a>
+							.
+						</p>
+					</div>
+					<aside aria-labelledby="background-heading">
+						<div className="section-head">
+							<h2 id="background-heading">Background</h2>
 						</div>
-						<Link href="/work" className="link-quiet">
-							View all work →
-						</Link>
-					</div>
-					<WorkShowcase projects={showcase} />
-				</section>
-
-				{/* Skills */}
-				<section id="skills" className="panel" aria-labelledby="skills-heading">
-					<div className="panel-head center">
-						<span className="kicker">Technologies</span>
-						<h2 id="skills-heading">My skills</h2>
-					</div>
-					<div className="skills">
-						{skillGroups.map((group) => (
-							<div key={group.name} className="skill-group">
-								<h3>{group.name}</h3>
-								<ul className="chips">
-									{group.items.map((item) => (
-										<li key={item}>{item}</li>
-									))}
-								</ul>
+						<dl className="background-list">
+							<div>
+								<dt>{education.degree}</dt>
+								<dd>
+									{education.school}, {education.period}
+								</dd>
 							</div>
-						))}
-					</div>
-				</section>
+							{credentials
+								.filter((item) => item.name !== education.degree)
+								.map((item) => (
+									<div key={item.name}>
+										<dt>{item.name}</dt>
+										<dd>
+											{item.issuer} · {item.date}
+										</dd>
+									</div>
+								))}
+						</dl>
+						<Link href="/about" className="text-link">
+							More about my background
+						</Link>
+					</aside>
+				</div>
+			</section>
 
-				{/* Guides */}
-				<section className="panel" aria-labelledby="guides-heading">
-					<div className="panel-head split">
-						<div>
-							<span className="kicker">Blog</span>
-							<h2 id="guides-heading">
-								Guides <span className="dim">for website owners</span>
-							</h2>
-						</div>
-						<Link href="/blog" className="link-quiet">
-							All articles →
+			{/* Guides */}
+			<section className="section" aria-labelledby="guides-heading">
+				<div className="container">
+					<div className="section-head">
+						<h2 id="guides-heading">From the blog</h2>
+						<Link href="/blog" className="text-link">
+							All articles
 						</Link>
 					</div>
-					<ul className="guide-grid">
-						{latestPosts.map((post) => (
-							<li key={post.slug} className="guide-card">
-								<p className="guide-meta">
-									{post.category} · {post.readMinutes} min read
-								</p>
-								<h3>
-									<Link href={`/blog/${post.slug}`}>{post.title}</Link>
-								</h3>
-								<p>{post.description}</p>
-							</li>
-						))}
+					<ul className="post-cards">
+						{latestPosts.map((post) => {
+							const image = blogImages[post.slug];
+							return (
+								<li key={post.slug} className="post-card">
+									{image && (
+										<div className="post-card-image">
+											<Image src={image.src} alt="" width={1600} height={1000} sizes="(min-width: 900px) 360px, 92vw" />
+										</div>
+									)}
+									<p className="meta">
+										{post.category} · {post.readMinutes} min read
+									</p>
+									<h3>
+										<Link href={`/blog/${post.slug}`}>{post.title}</Link>
+									</h3>
+								</li>
+							);
+						})}
 					</ul>
-				</section>
+				</div>
+			</section>
 
-				{/* Contact */}
-				<ContactSection location="home" className="panel contact-panel" />
-			</div>
+			<ContactSection location="home" />
 		</>
 	);
 }

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import { hasProjectArt, ProjectArt } from "@/components/ProjectArt";
 import { getCaseStudy, profile, serviceDirectory, getService, type CaseStudy } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
@@ -100,10 +99,6 @@ export function CaseList({ projects, headingLevel = "h3" }: { projects: CaseStud
 					<li key={project.slug} className="case-item">
 						{project.thumb ? (
 							<Image src={project.thumb.src} alt="" sizes="(min-width: 760px) 300px, 92vw" placeholder="blur" />
-						) : hasProjectArt(project.slug) ? (
-							<div className="art-thumb">
-								<ProjectArt slug={project.slug} />
-							</div>
 						) : (
 							<TypeCover project={project} />
 						)}

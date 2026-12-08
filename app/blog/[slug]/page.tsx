@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostItem } from "@/components/BlogParts";
 import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
-import { blogPosts, headingId } from "@/lib/blog-posts";
+import { blogImages, blogPosts, headingId } from "@/lib/blog-posts";
 import { getCaseStudy, getService, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -57,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
 							dateModified: post.date,
 							url,
 							mainEntityOfPage: url,
-							image: absoluteUrl(`/blog/${post.slug}/opengraph-image`),
+							image: absoluteUrl(blogImages[post.slug]?.src ?? `/blog/${post.slug}/opengraph-image`),
 							articleSection: post.category,
 							keywords: post.keywords.join(", "),
 							wordCount: post.readMinutes * 220,
@@ -94,6 +94,14 @@ export default async function BlogPostPage({ params }: Props) {
 					</div>
 				</header>
 
+				{blogImages[post.slug] && (
+					<div className="container">
+						<figure className="article-image">
+							<Image src={blogImages[post.slug].src} alt={blogImages[post.slug].alt} width={1600} height={1000} priority sizes="(min-width: 1180px) 1100px, 94vw" />
+							{blogImages[post.slug].caption && <figcaption>{blogImages[post.slug].caption}</figcaption>}
+						</figure>
+					</div>
+				)}
 				<div className="container article-layout" style={{ paddingBottom: 64 }}>
 					<nav className="toc" aria-label="In this article">
 						<p>In this article</p>
