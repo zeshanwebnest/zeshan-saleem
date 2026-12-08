@@ -57,6 +57,20 @@ const crops = [
 		region: { left: 0, top: 960, width: 1440, height: 800 },
 		width: 1440,
 	},
+	{
+		// Advantage hero: firm introduction beside the consultation form (full width, 16:10)
+		source: "source-assets/captures/advantage-home-desktop-1440-2026-12-08.png",
+		out: "public/images/work/advantage/advantage-home.webp",
+		region: { left: 80, top: 0, width: 1280, height: 800 },
+		width: 1280,
+	},
+	{
+		// Advantage practice areas: the grid of legal services, each linking to its own page
+		source: "source-assets/captures/advantage-home-desktop-1440-2026-12-08.png",
+		out: "public/images/work/advantage/advantage-practice-areas.webp",
+		region: { left: 0, top: 1290, width: 1440, height: 1000 },
+		width: 1440,
+	},
 ];
 
 for (const crop of crops) {

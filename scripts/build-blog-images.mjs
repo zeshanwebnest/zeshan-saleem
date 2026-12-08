@@ -9,7 +9,7 @@ const sharp = require("sharp"); // installed with Next.js
 
 const W = 1600;
 const H = 1000;
-const BG = "#1b1e1d";
+const BG = "#232329";
 const OUT = "public/images/blog";
 
 const label = (text, width) =>
@@ -62,7 +62,7 @@ async function typeCover(title, kicker, out) {
 	// Plain typographic cover for posts with no genuine image yet
 	const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
 		<rect width="100%" height="100%" fill="${BG}"/>
-		<text x="120" y="420" font-family="Inter, Arial, sans-serif" font-size="34" fill="#7fbf9d">${kicker}</text>
+		<text x="120" y="420" font-family="Inter, Arial, sans-serif" font-size="34" fill="#a3e635">${kicker}</text>
 		${title.map((line, i) => `<text x="120" y="${520 + i * 96}" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="84" fill="#eef1ef" letter-spacing="-2">${line}</text>`).join("")}
 	</svg>`;
 	await sharp(Buffer.from(svg)).webp({ quality: 90 }).toFile(`${OUT}/${out}.webp`);

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, CtaBand, JsonLd, personSchema } from "@/components/blocks";
-import { credentials, education, profile } from "@/lib/content";
+import ProjectScroller, { type ScrollerItem } from "@/components/ProjectScroller";
+import { ProjectArt } from "@/components/ProjectArt";
+import { caseStudies, credentials, education, getService, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -45,6 +47,16 @@ const roles = [
 	{ when: "Feb 2025 – present", what: "Web Software Engineer, Sxopehit", note: "My main role. Web platforms and client work." },
 	{ when: "Mar 2025 – present", what: "Web Developer (Laravel / PHP), Stellar Technologies", note: "Part-time, hybrid. Applications, APIs and dashboards." },
 ];
+
+// Every case study, in portfolio order, for the "What have I personally built?" slider
+const builtItems: ScrollerItem[] = caseStudies.map((project) => ({
+	slug: project.slug,
+	name: project.name,
+	text: project.contribution,
+	meta: [project.platform || getService(project.service)?.name, project.year].filter(Boolean).join(" · "),
+	image: project.thumb?.src,
+	art: project.thumb ? undefined : <ProjectArt slug={project.slug} />,
+}));
 
 export default function AboutPage() {
 	return (
@@ -100,35 +112,10 @@ export default function AboutPage() {
 					</div>
 				</section>
 
-				<section className="chapter" aria-labelledby="built-heading">
+				<section className="chapter chapter-full" aria-labelledby="built-heading">
 					<h2 id="built-heading">What have I personally built?</h2>
 					<div className="chapter-body">
-						<ul className="divided-list">
-							<li>
-								<strong>
-									<Link href="/case-studies/evoptix">EVoptix</Link>
-								</strong>
-								I built this Shopify storefront from scratch, without a ready-made theme, including the product filters on its homepage.
-							</li>
-							<li>
-								<strong>
-									<Link href="/case-studies/autofocuss-marketing">Autofocuss Marketing</Link>
-								</strong>
-								Since June 2023 I’ve developed and maintained multiple websites for this agency: WordPress builds, custom themes and plugins, migrations and integrations.
-							</li>
-							<li>
-								<strong>
-									<Link href="/case-studies/electric-miles">Electric Miles</Link>
-								</strong>
-								I built the Electric Miles website, which introduces its EV charging products to operators, installers and drivers.
-							</li>
-							<li>
-								<strong>
-									<Link href="/case-studies/invest-loft">Invest Loft</Link>
-								</strong>
-								From 2023 to 2026 I built custom backend features for business listings and transactions on this marketplace for websites.
-							</li>
-						</ul>
+						<ProjectScroller items={builtItems} label="Projects I built" />
 						<p>
 							Across my roles and client work I have delivered {profile.websitesDelivered} websites, including {profile.wordpressSites} WordPress sites and{" "}
 							{profile.shopifyStores} Shopify stores. The <Link href="/work#archive">website archive</Link> lists many of them.

@@ -10,6 +10,8 @@ import autofocussHome from "@/public/images/work/autofocuss/autofocuss-home.webp
 import autofocussFocus from "@/public/images/work/autofocuss/autofocuss-focus-areas.webp";
 import electricMilesHome from "@/public/images/work/electric-miles/electric-miles-home.webp";
 import electricMilesSuite from "@/public/images/work/electric-miles/electric-miles-product-suite.webp";
+import advantageHome from "@/public/images/work/advantage/advantage-home.webp";
+import advantageAreas from "@/public/images/work/advantage/advantage-practice-areas.webp";
 
 export const profile = {
 	name: "Zeshan Saleem",
@@ -78,7 +80,7 @@ export const serviceDirectory: DirectoryEntry[] = [
 		description: "Sites your team can edit, with a clear CMS structure, and migrations where they're needed.",
 		href: "/services/wordpress-development#websites",
 		inquiry: "wordpress-website",
-		project: "autofocuss-marketing",
+		project: "advantage",
 	},
 	{
 		name: "WordPress theme development",
@@ -193,8 +195,8 @@ export const services: Service[] = [
 				inquiry: "wordpress-website",
 				text: "New WordPress sites and redesigns of existing ones, with a content structure your team can edit without breaking the layout. When the site has to move, I handle the migration, domain and hosting so pages, forms and email keep working.",
 				included: ["Content structure and page templates", "Redesigns of existing WordPress sites", "WooCommerce and payment integrations", "Migrations, domains and hosting"],
-				example: "autofocuss-marketing",
-				exampleNote: "Multiple websites for Autofocuss Marketing as part of an ongoing agency relationship.",
+				example: "advantage",
+				exampleNote: "The whole website for a Stockholm law firm, which I also maintain.",
 			},
 			{
 				id: "themes",
@@ -217,7 +219,7 @@ export const services: Service[] = [
 				exampleNote: "Custom backend features for business listings and transactions on Invest Loft.",
 			},
 		],
-		examples: ["autofocuss-marketing", "invest-loft"],
+		examples: ["advantage", "autofocuss-marketing", "invest-loft"],
 		inquiryTips: ["Your current site URL", "What is not working today, or what you want to add", "Any pages or features that must stay as they are"],
 		cta: "Discuss my WordPress project",
 	},
@@ -272,7 +274,7 @@ export const getService = (slug: string) => services.find((service) => service.s
 /* Case studies                                                        */
 /* ------------------------------------------------------------------ */
 
-export type CaseStudySlug = "evoptix" | "autofocuss-marketing" | "electric-miles" | "invest-loft" | "scout-court";
+export type CaseStudySlug = "evoptix" | "autofocuss-marketing" | "electric-miles" | "advantage" | "invest-loft" | "scout-court";
 
 export interface CaseImage {
 	src: StaticImageData;
@@ -317,6 +319,8 @@ export interface CaseStudy {
 	/** Short role label for compact tables */
 	roleShort: string;
 	stack: string[];
+	/** Monthly traffic reported by the owner, shown in the project facts */
+	traffic?: string;
 	/** Other sites in the project records, with notes */
 	relatedSites?: { domain: string; url: string; note?: string }[];
 }
@@ -441,6 +445,44 @@ export const caseStudies: CaseStudy[] = [
 		role: "Website developer",
 		roleShort: "Website developer",
 		stack: [],
+	},
+	{
+		slug: "advantage",
+		name: "Advantage Advokatbyrå",
+		platform: "WordPress",
+		year: "",
+		service: "wordpress-development",
+		featured: true,
+		contribution: "I built the whole website for this Stockholm law firm and maintain it. It gets more than 7,000 visits a month.",
+		seoTitle: "Advantage Advokatbyrå WordPress Website | Zeshan Saleem",
+		seoDescription:
+			"Zeshan Saleem built and maintains the WordPress website of Advantage Advokatbyrå, a Stockholm law firm, with practice-area pages and a consultation form. 7,000+ visits a month.",
+		h1: "Advantage Advokatbyrå: a law firm website I built and maintain",
+		intro:
+			"Advantage Advokatbyrå is a law firm in Stockholm advising companies and private clients. I built the whole website on WordPress and I look after its maintenance. It receives more than 7,000 visits a month.",
+		need: "A Stockholm law firm needed a website that explains many areas of law to both companies and private clients, and makes it easy for a visitor to ask for legal advice.",
+		built: ["The whole website, built on WordPress", "Ongoing maintenance of the site"],
+		visible: [
+			{ title: "Consultation form on the homepage", text: "Visitors can describe their legal matter and request advice straight from the first screen." },
+			{ title: "Practice-area pages", text: "Areas of law, from business law to employment and property, each with a summary and its own page." },
+			{ title: "Language menu", text: "A language selector in the header next to the main navigation." },
+		],
+		visibleSource: "Seen on the live advantage.se homepage on 8 December 2026.",
+		liveUrl: "https://advantage.se/",
+		liveLabel: "advantage.se",
+		domain: "advantage.se",
+		hero: {
+			src: advantageHome,
+			alt: "Advantage Advokatbyrå homepage: firm introduction beside a form to request legal advice",
+			caption: "The advantage.se homepage. Captured 8 December 2026.",
+		},
+		thumb: { src: advantageHome, alt: "Advantage Advokatbyrå homepage" },
+		gallery: [{ src: advantageAreas, alt: "Advantage homepage section with a grid of legal services, each with a short description and a link", caption: "Practice areas on the homepage, each linking to its own page." }],
+		indexable: true,
+		role: "WordPress developer: full build and ongoing maintenance",
+		roleShort: "WordPress developer",
+		stack: ["WordPress", "PHP"],
+		traffic: "7,000+ visits a month",
 	},
 	{
 		slug: "invest-loft",
@@ -626,7 +668,7 @@ export const experience: Experience[] = [
 ];
 
 /** Companies and clients from the résumé and owner-confirmed projects. Names only: no logos are used without permission. */
-export const companies = ["Sxopehit", "Stellar Technologies", "Autofocuss Marketing", "Pak Champ Soft", "Dynamasstech", "Invest Loft", "C-Zone", "EVoptix", "Electric Miles"];
+export const companies = ["Sxopehit", "Stellar Technologies", "Autofocuss Marketing", "Pak Champ Soft", "Dynamasstech", "Invest Loft", "C-Zone", "EVoptix", "Electric Miles", "Advantage Advokatbyrå"];
 
 export const education = {
 	degree: "BS Software Engineering",
@@ -737,7 +779,6 @@ const rawArchive: [string, ArchiveCategory, string?][] = [
 	["trading-website-sooty-beta.vercel.app", "WordPress"],
 	["elegantnestinterior.com", "WordPress"],
 	["sxopehit.vercel.app", "WordPress"],
-	["advantage.se", "WordPress"],
 	["advokatdoldafel-premium-website.vercel.app", "WordPress"],
 	["pureclinic.ittechsole.com", "WordPress"],
 	["copperessentials.com", "WordPress"],

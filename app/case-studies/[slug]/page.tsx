@@ -169,6 +169,12 @@ export default async function CaseStudyPage({ params }: Props) {
 							)}
 							<dt>Role</dt>
 							<dd>{project.role}</dd>
+							{project.traffic && (
+								<>
+									<dt>Traffic</dt>
+									<dd>{project.traffic}</dd>
+								</>
+							)}
 							<dt>Service</dt>
 							<dd>
 								<Link href={`/services/${service.slug}`}>{service.name}</Link>

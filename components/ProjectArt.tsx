@@ -6,11 +6,11 @@ import { useId } from "react";
  * Drawn as inline SVG (16:10) so they stay sharp at any size and need no image files.
  */
 
-const BG = "#0f1412";
-const LINE = "#2a332f";
-const ACCENT = "#3ddc97";
+const BG = "#232329";
+const LINE = "#3a3a46";
+const ACCENT = "#a3e635";
 const TEXT = "#e6ece9";
-const MUTED = "#8d9893";
+const MUTED = "#9a9aa8";
 
 function Frame({ children, label }: { children: React.ReactNode; label: string }) {
 	// Unique per instance: several illustrations can appear on one page
@@ -20,13 +20,13 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
 			<rect width="1600" height="1000" fill={BG} />
 			<defs>
 				<pattern id={gridId} width="40" height="40" patternUnits="userSpaceOnUse">
-					<path d="M40 0H0V40" fill="none" stroke="#18201c" strokeWidth="1.5" />
+					<path d="M40 0H0V40" fill="none" stroke="#2a2a33" strokeWidth="1.5" />
 				</pattern>
 			</defs>
 			<rect width="1600" height="1000" fill={`url(#${gridId})`} />
 			{children}
 			<g>
-				<rect x="1330" y="900" width="210" height="48" rx="24" fill="#18201c" stroke={LINE} strokeWidth="2" />
+				<rect x="1330" y="900" width="210" height="48" rx="24" fill="#2a2a33" stroke={LINE} strokeWidth="2" />
 				<text x="1435" y="932" textAnchor="middle" fill={MUTED} fontFamily="ui-monospace, monospace" fontSize="22">
 					Illustration
 				</text>
@@ -39,16 +39,16 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
 export function InvestLoftArt() {
 	const card = (x: number, y: number, rise: string, delay = 0) => (
 		<g transform={`translate(${x} ${y})`} key={`${x}-${y}-${delay}`}>
-			<rect width="520" height="250" rx="22" fill="#151c19" stroke={LINE} strokeWidth="2" />
-			<rect x="0" y="0" width="520" height="44" rx="22" fill="#1b2420" />
-			<rect x="0" y="22" width="520" height="22" fill="#1b2420" />
-			<circle cx="30" cy="22" r="7" fill="#2f3a35" />
-			<circle cx="54" cy="22" r="7" fill="#2f3a35" />
-			<circle cx="78" cy="22" r="7" fill="#2f3a35" />
-			<rect x="36" y="78" width="200" height="18" rx="9" fill="#2b3531" />
-			<rect x="36" y="112" width="140" height="14" rx="7" fill="#232c28" />
+			<rect width="520" height="250" rx="22" fill="#2a2a33" stroke={LINE} strokeWidth="2" />
+			<rect x="0" y="0" width="520" height="44" rx="22" fill="#313140" />
+			<rect x="0" y="22" width="520" height="22" fill="#313140" />
+			<circle cx="30" cy="22" r="7" fill="#4a4a57" />
+			<circle cx="54" cy="22" r="7" fill="#4a4a57" />
+			<circle cx="78" cy="22" r="7" fill="#4a4a57" />
+			<rect x="36" y="78" width="200" height="18" rx="9" fill="#45455a" />
+			<rect x="36" y="112" width="140" height="14" rx="7" fill="#3a3a4a" />
 			<polyline points={rise} fill="none" stroke={ACCENT} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-			<rect x="36" y="190" width="120" height="36" rx="18" fill="rgba(61,220,151,0.14)" stroke="rgba(61,220,151,0.5)" strokeWidth="2" />
+			<rect x="36" y="190" width="120" height="36" rx="18" fill="rgba(163,230,53,0.14)" stroke="rgba(163,230,53,0.5)" strokeWidth="2" />
 			<text x="96" y="215" textAnchor="middle" fill={ACCENT} fontFamily="ui-monospace, monospace" fontSize="20" fontWeight="700">
 				FOR SALE
 			</text>

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import ArchiveMarquee, { ROW_SIZE } from "@/components/ArchiveMarquee";
 import { Breadcrumbs, CaseList, CtaBand } from "@/components/blocks";
 import { archive, archiveCategories, caseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -51,32 +51,16 @@ export default function WorkPage() {
 							</li>
 						))}
 					</ul>
-					{archiveCategories.map((category) => {
+					{archiveCategories.map((category, index) => {
 						const sites = archive.filter((site) => site.category === category);
+						// Rows alternate left/right across the whole archive, not just within a category
+						const rowsBefore = archiveCategories.slice(0, index).reduce((total, previous) => total + Math.ceil(archive.filter((site) => site.category === previous).length / ROW_SIZE), 0);
 						return (
 							<section key={category} id={slug(category)} aria-labelledby={`${slug(category)}-heading`}>
 								<h3 id={`${slug(category)}-heading`}>
 									{category} <span className="small">({sites.length})</span>
 								</h3>
-								<ul className="archive-grid">
-									{sites.map((site) => (
-										<li key={site.domain} className="archive-item">
-											{site.image ? (
-												<Image src={site.image} alt={`${site.domain} homepage`} width={800} height={500} sizes="(min-width: 1200px) 270px, (min-width: 600px) 45vw, 92vw" loading="lazy" />
-											) : (
-												<div className="no-shot" aria-hidden="true">
-													{site.domain.replace(/^www\./, "").split(".")[0].replace(/-/g, " ")}
-												</div>
-											)}
-											<p>
-												<a href={site.url} target="_blank" rel="noopener" className="external">
-													{site.domain}
-													<span className="visually-hidden"> (opens in a new tab)</span>
-												</a>
-											</p>
-										</li>
-									))}
-								</ul>
+								<ArchiveMarquee sites={sites} startReversed={rowsBefore % 2 === 1} />
 							</section>
 						);
 					})}
