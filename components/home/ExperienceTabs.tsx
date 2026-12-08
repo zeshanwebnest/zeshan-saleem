@@ -101,18 +101,26 @@ export default function ExperienceTabs({ items, degree }: { items: Experience[];
 								<li key={point}>{point}</li>
 							))}
 						</ul>
-						<ul className="chips" aria-label="Tools">
-							{item.tools.map((tool) => (
-								<li key={tool}>{tool}</li>
-							))}
-						</ul>
+						{item.tools.length > 0 && (
+							<ul className="chips" aria-label="Tools">
+								{item.tools.map((tool) => (
+									<li key={tool}>{tool}</li>
+								))}
+							</ul>
+						)}
 						{item.related.length > 0 && (
 							<div className="xp-related">
 								<p className="xp-related-label">Related work</p>
 								<ul>
 									{item.related.map((link) => (
 										<li key={link.href}>
-											<Link href={link.href}>{link.label} →</Link>
+											{link.href.startsWith("http") ? (
+												<a href={link.href} target="_blank" rel="noopener">
+													{link.label} ↗<span className="visually-hidden"> (opens in a new tab)</span>
+												</a>
+											) : (
+												<Link href={link.href}>{link.label} →</Link>
+											)}
 										</li>
 									))}
 								</ul>

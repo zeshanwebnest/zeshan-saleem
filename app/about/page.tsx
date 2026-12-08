@@ -42,6 +42,7 @@ const kinds = [
 // Selected roles; the full chronology is in the résumé
 const roles = [
 	{ when: "Ongoing", what: "WordPress developer, Advantage Advokatbyrå (Stockholm)", note: "Client project. I built the whole Swedish and English website and maintain it; it gets 7,000+ visits a month." },
+	{ when: "Ongoing", what: "Web developer, Premier Solution Hub", note: "Project-based work, taken on project by project." },
 	{ when: "Sep 2021 – Sep 2022", what: "WordPress Developer, C-Zone (Rahim Yar Khan)", note: "WordPress development and customisation, testing and site management." },
 	{ when: "Jun 2023 – present", what: "Full-stack WordPress and web developer, Autofocuss Marketing", note: "Remote, ongoing. Multiple websites for the agency." },
 	{ when: "Jul 2023 – Nov 2026", what: "WordPress and web developer, Invest Loft", note: "Part-time, remote. Listing and transaction features." },

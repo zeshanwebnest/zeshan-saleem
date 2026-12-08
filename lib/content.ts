@@ -584,6 +584,23 @@ export const experience: Experience[] = [
 		],
 	},
 	{
+		id: "premier-solution-hub",
+		company: "Premier Solution Hub",
+		role: "Web Developer (project-based)",
+		period: "Project-based · Ongoing",
+		badges: ["Project-based", "Ongoing"],
+		location: "premiersolutionhub.com",
+		points: [
+			"Project-based web development work with Premier Solution Hub, taken on project by project.",
+			"Premier Solution Hub provides 24/7 dispatch and customer support for US transportation operators (limo, taxi and charter bus), alongside website, digital marketing and SEO services.",
+		],
+		tools: [],
+		related: [
+			{ label: "Custom website development", href: "/services/custom-website-development" },
+			{ label: "Visit premiersolutionhub.com", href: "https://premiersolutionhub.com/" },
+		],
+	},
+	{
 		id: "sxopehit",
 		company: "Sxopehit",
 		role: "Web Software Engineer",
@@ -688,7 +705,7 @@ export const experience: Experience[] = [
 ];
 
 /** Companies and clients from the résumé and owner-confirmed projects. Names only: no logos are used without permission. */
-export const companies = ["Sxopehit", "Stellar Technologies", "Autofocuss Marketing", "Pak Champ Soft", "Dynamasstech", "Invest Loft", "C-Zone", "EVoptix", "Electric Miles", "Advantage Advokatbyrå"];
+export const companies = ["Sxopehit", "Stellar Technologies", "Autofocuss Marketing", "Pak Champ Soft", "Dynamasstech", "Invest Loft", "C-Zone", "EVoptix", "Electric Miles", "Advantage Advokatbyrå", "Premier Solution Hub"];
 
 export const education = {
 	degree: "BS Software Engineering",
