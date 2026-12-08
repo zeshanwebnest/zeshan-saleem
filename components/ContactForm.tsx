@@ -20,6 +20,21 @@ const useUrlService = () =>
 		() => "",
 	);
 
+/** mailto: link carrying everything the visitor typed, so a failed send never loses the inquiry */
+function fallbackMailto(values: ContactState["values"] = {}) {
+	const service = inquiryServices.find((option) => option.value === values.service)?.label;
+	const lines = [
+		values.brief ?? "",
+		"",
+		values.name ? `Name: ${values.name}` : "",
+		values.website ? `Website: ${values.website}` : "",
+		service ? `Service: ${service}` : "",
+		values.budget ? `Budget: ${values.budget}` : "",
+	].filter((line, index) => index < 2 || line);
+	const subject = `Project inquiry${service ? `: ${service}` : ""}${values.name ? ` from ${values.name}` : ""}`;
+	return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 interface Props {
 	/** Preselected service, e.g. from a service page. A ?service= value in the URL takes precedence. */
 	defaultService?: string;
@@ -85,6 +100,9 @@ export default function ContactForm({ defaultService = "", location, headingId }
 								{" "}
 								<a href={`mailto:${profile.email}`} data-location="form-error">
 									{profile.email}
+								</a>
+								<a href={fallbackMailto(state.values)} className="button button-small form-fallback" data-location="form-fallback">
+									Send this message by email instead
 								</a>
 							</>
 						)}

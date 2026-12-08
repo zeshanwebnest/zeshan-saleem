@@ -2846,3 +2846,9 @@ main:focus {
 	color: var(--highlight);
 	font-weight: 600;
 }
+
+/* Shown only when sending fails: opens the visitor's email app with their message prefilled */
+.form-alert .form-fallback {
+	display: inline-flex;
+	margin-top: 12px;
+}

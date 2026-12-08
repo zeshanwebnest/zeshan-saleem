@@ -74,7 +74,7 @@ async function sendWithFormSubmit(inquiry: Inquiry, subject: string): Promise<bo
  * Sends an inquiry to the owner's inbox. Returns true only when the provider accepted the message.
  *
  * Order of providers:
- * 1. Resend, when RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL are set.
+ * 1. Resend, when RESEND_API_KEY is set (CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL are optional overrides).
  * 2. Testing: `next dev`, or any build with CONTACT_OUTBOX=1, writes the inquiry to .outbox/ instead of sending.
  * 3. FormSubmit in production builds (to CONTACT_FORMSUBMIT_EMAIL, or the owner's address). Set CONTACT_FORMSUBMIT=off to disable.
  * If nothing accepts the message, the visitor sees an error with the email address, never a false confirmation.
@@ -82,8 +82,10 @@ async function sendWithFormSubmit(inquiry: Inquiry, subject: string): Promise<bo
 export async function deliverInquiry(inquiry: Inquiry): Promise<boolean> {
 	const { subject, textBody, htmlBody } = format(inquiry);
 	const apiKey = process.env.RESEND_API_KEY;
-	const to = process.env.CONTACT_TO_EMAIL;
-	const from = process.env.CONTACT_FROM_EMAIL;
+	// Defaults: deliver to the portfolio owner, sent from Resend's shared sender (works without verifying a domain,
+	// as long as the Resend account is registered with the same email address)
+	const to = process.env.CONTACT_TO_EMAIL || profile.email;
+	const from = process.env.CONTACT_FROM_EMAIL || "Portfolio inquiries <onboarding@resend.dev>";
 
 	// Test hook for checking the failure path end to end. Never set it on a live deployment.
 	if (process.env.CONTACT_FORCE_FAILURE === "1") return false;
