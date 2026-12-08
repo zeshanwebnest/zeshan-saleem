@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ArchiveMarquee, { ROW_SIZE } from "@/components/ArchiveMarquee";
+import ArchiveTabs from "@/components/ArchiveTabs";
 import { Breadcrumbs, CaseList, CtaBand } from "@/components/blocks";
 import { archive, archiveCategories, caseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -11,7 +11,6 @@ export const metadata = pageMetadata({
 	path: "/work",
 });
 
-const slug = (category: string) => category.toLowerCase().replace(/[^a-z]+/g, "-");
 
 export default function WorkPage() {
 	return (
@@ -44,26 +43,7 @@ export default function WorkPage() {
 							Client sites I have built or worked on. Owners may have changed some of these sites since my involvement.
 						</p>
 					</div>
-					<ul className="archive-nav" aria-label="Archive categories">
-						{archiveCategories.map((category) => (
-							<li key={category}>
-								<a href={`#${slug(category)}`}>{category}</a>
-							</li>
-						))}
-					</ul>
-					{archiveCategories.map((category, index) => {
-						const sites = archive.filter((site) => site.category === category);
-						// Rows alternate left/right across the whole archive, not just within a category
-						const rowsBefore = archiveCategories.slice(0, index).reduce((total, previous) => total + Math.ceil(archive.filter((site) => site.category === previous).length / ROW_SIZE), 0);
-						return (
-							<section key={category} id={slug(category)} aria-labelledby={`${slug(category)}-heading`}>
-								<h3 id={`${slug(category)}-heading`}>
-									{category} <span className="small">({sites.length})</span>
-								</h3>
-								<ArchiveMarquee sites={sites} startReversed={rowsBefore % 2 === 1} />
-							</section>
-						);
-					})}
+					<ArchiveTabs groups={archiveCategories.map((category) => ({ category, sites: archive.filter((site) => site.category === category) }))} />
 				</div>
 			</section>
 

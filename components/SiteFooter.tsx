@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 import { profile, serviceDirectory } from "@/lib/content";
 
 export default function SiteFooter() {
@@ -6,7 +7,10 @@ export default function SiteFooter() {
 		<footer className="site-footer">
 			<div className="container footer-grid">
 				<div>
-					<p className="footer-brand">Zeshan Saleem</p>
+					<p className="footer-brand">
+						<BrandMark size={26} />
+						Zeshan Saleem
+					</p>
 					<p>
 						{profile.role} in {profile.location}. Building client websites since {profile.since}.
 					</p>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -37,6 +38,7 @@ export default function SiteHeader() {
 			<div className="container">
 				<div className="header-inner">
 				<Link href="/" className="brand" aria-label="Zeshan Saleem, home">
+					<BrandMark />
 					Zeshan Saleem
 				</Link>
 				<button

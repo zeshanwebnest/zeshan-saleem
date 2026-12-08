@@ -426,10 +426,15 @@ main:focus {
 	white-space: nowrap;
 }
 
-.brand::before {
-	content: "~/";
-	color: var(--accent);
-	margin-right: 2px;
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.brand-mark {
+	flex: none;
+	display: block;
 }
 
 .brand:hover {
@@ -1237,28 +1242,42 @@ main:focus {
 	color: var(--accent-ink);
 }
 
-/* All slides occupy the same cell, so the stage always has the tallest slide's height */
-.showcase-stage {
-	display: grid;
+/* Slides sit side by side in one row and the track slides left/right.
+   Flex rows stretch to the tallest slide, so the slider height never changes. */
+.showcase-viewport {
+	overflow: hidden;
 	border: 1px solid var(--line);
 	border-radius: 12px;
 	background: var(--panel-2);
+	touch-action: pan-y;
+}
+
+.showcase-track {
+	display: flex;
+	transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.2, 1);
+	will-change: transform;
 }
 
 .showcase-slide {
-	grid-area: 1 / 1;
+	flex: 0 0 100%;
+	min-width: 0;
 	display: grid;
 	gap: 24px;
 	align-content: start;
 	padding: 20px;
-	visibility: hidden;
-	opacity: 0;
-	transition: opacity 0.2s ease;
+	opacity: 0.35;
+	transition: opacity 0.45s ease;
 }
 
 .showcase-slide.is-active {
-	visibility: visible;
 	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.showcase-track,
+	.showcase-slide {
+		transition: none;
+	}
 }
 
 .showcase-media {
@@ -1380,12 +1399,13 @@ main:focus {
 	color: var(--quiet);
 }
 
+/* Desktop: image 5 parts, details 7 parts, as in the reference layout */
 @media (min-width: 960px) {
 	.showcase-slide {
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-		gap: 40px;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 48px;
 		align-items: center;
-		padding: 32px;
+		padding: 40px;
 	}
 }
 
@@ -2470,9 +2490,10 @@ main:focus {
 	color: var(--text);
 }
 
-.footer-brand::before {
-	content: "~/";
-	color: var(--accent);
+.footer-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
 }
 
 .footer-heading {
@@ -2851,4 +2872,16 @@ main:focus {
 .form-alert .form-fallback {
 	display: inline-flex;
 	margin-top: 12px;
+}
+
+/* Archive tabs: the count sits quietly beside each category name */
+.archive-nav .tab-count {
+	opacity: 0.7;
+	font-weight: 400;
+}
+
+.archive-nav button[aria-selected="true"] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-ink);
 }

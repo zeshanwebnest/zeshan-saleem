@@ -2,7 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 export interface ShowcaseProject {
 	slug: string;
@@ -19,19 +19,19 @@ export interface ShowcaseProject {
 }
 
 /**
- * Filterable project showcase: one project at a time with a "Project info" table,
- * previous/next buttons and a position counter.
- * All slides share one grid cell, so the stage is always as tall as the tallest project and never jumps;
- * inactive slides are invisible and inert. Every project stays in the HTML as a crawlable link.
+ * Project slider: slides move left and right (like a carousel), with category filters,
+ * previous/next buttons, a position counter and touch swipe.
+ * The slides sit in one row, so the slider is always as tall as the tallest project and never jumps.
+ * Off-screen slides are inert; every project stays in the HTML as a crawlable link.
  */
 export default function WorkShowcase({ projects }: { projects: ShowcaseProject[] }) {
 	const categories = useMemo(() => ["All", ...Array.from(new Set(projects.map((project) => project.category)))], [projects]);
 	const [filter, setFilter] = useState("All");
 	const [index, setIndex] = useState(0);
+	const swipeStart = useRef<number | null>(null);
 	const visible = filter === "All" ? projects : projects.filter((project) => project.category === filter);
 	const current = Math.min(index, visible.length - 1);
 	const go = (step: number) => setIndex((current + step + visible.length) % visible.length);
-	const activeSlug = visible[current]?.slug;
 
 	return (
 		<div className="showcase">
@@ -52,50 +52,66 @@ export default function WorkShowcase({ projects }: { projects: ShowcaseProject[]
 				))}
 			</ul>
 
-			<div className="showcase-stage" aria-live="polite">
-				{projects.map((project) => {
-					const shown = project.slug === activeSlug;
-					return (
-						<article
-							key={project.slug}
-							className={`showcase-slide${shown ? " is-active" : ""}`}
-							aria-hidden={!shown}
-							inert={!shown}
-							aria-label={`${project.name}, project ${visible.indexOf(project) + 1} of ${visible.length}`}
-						>
-							<Link href={`/case-studies/${project.slug}`} className="showcase-media" tabIndex={-1} aria-hidden="true">
-								{project.image ? <Image src={project.image.src} alt="" sizes="(min-width: 960px) 540px, 92vw" placeholder="blur" /> : project.art}
-							</Link>
-							<div className="showcase-body">
-								<h3>
-									<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
-									<span className={`badge${project.live ? " badge-live" : ""}`}>{project.live ? "Live" : "Site offline"}</span>
-								</h3>
-								<p className="showcase-summary">{project.summary}</p>
-								<p className="info-label">Project info</p>
-								<dl className="info-table">
-									{project.rows.map((row) => (
-										<div key={row.label}>
-											<dt>{row.label}</dt>
-											<dd>{row.value}</dd>
-										</div>
-									))}
-								</dl>
-								<div className="showcase-links">
-									<Link href={`/case-studies/${project.slug}`} className="button button-small">
-										Read the case study
-									</Link>
-									{project.liveUrl && (
-										<a href={project.liveUrl} className="link-quiet external" target="_blank" rel="noopener">
-											Visit {project.domain}
-											<span className="visually-hidden"> (opens in a new tab)</span>
-										</a>
-									)}
+			<div
+				className="showcase-viewport"
+				aria-roledescription="carousel"
+				aria-label="Recent projects"
+				onPointerDown={(event) => {
+					if (event.pointerType !== "mouse") swipeStart.current = event.clientX;
+				}}
+				onPointerUp={(event) => {
+					if (swipeStart.current === null) return;
+					const distance = event.clientX - swipeStart.current;
+					swipeStart.current = null;
+					if (Math.abs(distance) > 50) go(distance < 0 ? 1 : -1);
+				}}
+			>
+				<div className="showcase-track" style={{ transform: `translateX(-${current * 100}%)` }} aria-live="polite">
+					{visible.map((project, position) => {
+						const shown = position === current;
+						return (
+							<article
+								key={project.slug}
+								className={`showcase-slide${shown ? " is-active" : ""}`}
+								aria-roledescription="slide"
+								aria-label={`${project.name}, ${position + 1} of ${visible.length}`}
+								aria-hidden={!shown}
+								inert={!shown}
+							>
+								<Link href={`/case-studies/${project.slug}`} className="showcase-media" tabIndex={-1} aria-hidden="true">
+									{project.image ? <Image src={project.image.src} alt="" sizes="(min-width: 960px) 460px, 92vw" placeholder="blur" /> : project.art}
+								</Link>
+								<div className="showcase-body">
+									<h3>
+										<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+										<span className={`badge${project.live ? " badge-live" : ""}`}>{project.live ? "Live" : "Site offline"}</span>
+									</h3>
+									<p className="showcase-summary">{project.summary}</p>
+									<p className="info-label">Project info</p>
+									<dl className="info-table">
+										{project.rows.map((row) => (
+											<div key={row.label}>
+												<dt>{row.label}</dt>
+												<dd>{row.value}</dd>
+											</div>
+										))}
+									</dl>
+									<div className="showcase-links">
+										<Link href={`/case-studies/${project.slug}`} className="button button-small">
+											Read the case study
+										</Link>
+										{project.liveUrl && (
+											<a href={project.liveUrl} className="link-quiet external" target="_blank" rel="noopener">
+												Visit {project.domain}
+												<span className="visually-hidden"> (opens in a new tab)</span>
+											</a>
+										)}
+									</div>
 								</div>
-							</div>
-						</article>
-					);
-				})}
+							</article>
+						);
+					})}
+				</div>
 			</div>
 
 			{visible.length > 1 && (
