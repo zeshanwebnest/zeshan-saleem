@@ -705,7 +705,19 @@ export const experience: Experience[] = [
 ];
 
 /** Companies and clients from the résumé and owner-confirmed projects. Names only: no logos are used without permission. */
-export const companies = ["Sxopehit", "Stellar Technologies", "Autofocuss Marketing", "Pak Champ Soft", "Dynamasstech", "Invest Loft", "C-Zone", "EVoptix", "Electric Miles", "Advantage Advokatbyrå", "Premier Solution Hub"];
+export const companies = [
+	"Advantage Advokatbyrå",
+	"Sxopehit",
+	"Stellar Technologies",
+	"Autofocuss Marketing",
+	"EVoptix",
+	"Electric Miles",
+	"Premier Solution Hub",
+	"Pak Champ Soft",
+	"Dynamasstech",
+	"Invest Loft",
+	"C-Zone",
+];
 
 export const education = {
 	degree: "BS Software Engineering",
