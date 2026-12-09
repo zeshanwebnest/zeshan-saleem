@@ -142,6 +142,7 @@ export interface Service {
 	examples: CaseStudySlug[];
 	/** What to send with an inquiry so the first reply can be specific */
 	inquiryTips: string[];
+	faqs: { question: string; answer: string }[];
 	cta: string;
 }
 
@@ -152,7 +153,7 @@ export const services: Service[] = [
 		name: "Custom website development",
 		seoTitle: "Custom Website Development in Lahore | Zeshan Saleem",
 		seoDescription:
-			"Custom business websites built around your content, users and functionality by Zeshan Saleem, a software engineer in Lahore. See the Electric Miles website.",
+			"Custom business websites built around your content, users and functionality by Zeshan Saleem, a Lahore web developer. See the Electric Miles website.",
 		h1: "Custom website development",
 		opening:
 			"I build business websites around what your site actually has to do: explain your products to the right people, take the right kind of inquiry, and connect to the tools your team already uses.",
@@ -170,6 +171,12 @@ export const services: Service[] = [
 		],
 		examples: ["electric-miles", "autofocuss-marketing"],
 		inquiryTips: ["Your current site, if you have one", "Who the site is for and what they should do on it", "Tools or systems the site must connect to"],
+		faqs: [
+			{ question: "What is the difference between a custom website and a template website?", answer: "A template website fits your content into pages someone else designed. A custom website starts from your content, your visitors and the actions you want them to take, so the structure, forms and integrations match your business instead of the template." },
+			{ question: "Which platform will my custom website use?", answer: "It depends on who edits the site. WordPress suits teams that update content often. A custom PHP build suits sites that need functionality a CMS would only get in the way of. I recommend one after hearing what the site has to do." },
+			{ question: "Can you redesign my existing website instead of starting again?", answer: "Often yes. If your content and platform still work, a redesign or a new theme is faster than a rebuild. I look at the current site first and tell you which route makes sense." },
+			{ question: "Do you work with clients outside Pakistan?", answer: "Yes. I am based in Lahore and work with clients remotely, including a law firm in Stockholm and an agency in the UK. Written briefs, shared screens and short calls are enough to run a project." },
+		],
 		cta: "Discuss a custom website",
 	},
 	{
@@ -178,7 +185,7 @@ export const services: Service[] = [
 		name: "WordPress websites, themes and plugins",
 		seoTitle: "Custom WordPress Websites, Themes & Plugins | Zeshan Saleem",
 		seoDescription:
-			"Custom WordPress websites and redesigns, theme development and plugin development by Zeshan Saleem, a software engineer in Lahore working with WordPress since 2021.",
+			"Custom WordPress websites, redesigns, themes and plugins by Zeshan Saleem, a Lahore WordPress developer working with WordPress since 2021. See real projects.",
 		h1: "Custom WordPress websites, themes and plugins",
 		opening:
 			"I've worked with WordPress since 2021: building and redesigning sites, writing custom themes, and adding functionality with plugins. Tell me which of the three you need, or describe the problem and I'll suggest one.",
@@ -221,6 +228,13 @@ export const services: Service[] = [
 		],
 		examples: ["advantage", "autofocuss-marketing", "invest-loft"],
 		inquiryTips: ["Your current site URL", "What is not working today, or what you want to add", "Any pages or features that must stay as they are"],
+		faqs: [
+			{ question: "Do I need a new WordPress site, a custom theme or a plugin?", answer: "A new site or redesign when the structure and design must change. A custom theme when the site works but is hard to edit or limited in layout. A plugin when the site looks right but cannot do something your business needs." },
+			{ question: "Can you work on my existing WordPress website?", answer: "Yes. I update themes, fix problems, add features and migrate sites to new hosting. I check the current site, plugins and hosting before agreeing what to change." },
+			{ question: "Do you build WooCommerce stores?", answer: "WooCommerce and payment integrations are part of my WordPress work. If selling products is the main job of the site, I will also tell you honestly whether Shopify would be a better fit." },
+			{ question: "Will my team be able to edit the site after launch?", answer: "That is a design goal of every custom theme: page templates and reusable sections that editors can combine, with controls that only expose what should change." },
+			{ question: "Do you handle hosting, domains and migrations?", answer: "Yes. I move sites between hosts and domains so pages, forms and email keep working, and I can advise on hosting before you buy." },
+		],
 		cta: "Discuss my WordPress project",
 	},
 	{
@@ -229,7 +243,7 @@ export const services: Service[] = [
 		name: "Shopify storefront development",
 		seoTitle: "Custom Shopify Storefront Development | Zeshan Saleem",
 		seoDescription:
-			"Custom Shopify themes, product discovery and store integrations by Zeshan Saleem, including the EVoptix storefront with homepage product filters.",
+			"Custom Shopify themes, product filters and store integrations by Zeshan Saleem, a Shopify developer. See the EVoptix storefront built from scratch.",
 		h1: "Shopify storefront development",
 		opening:
 			"I build custom Shopify themes around how your customers choose products. For EVoptix, I built a storefront from scratch, without a ready-made theme, and brought product filters onto the homepage.",
@@ -245,6 +259,12 @@ export const services: Service[] = [
 		],
 		examples: ["evoptix"],
 		inquiryTips: ["Your store URL, or a store you like", "Roughly how many products and collections you have", "Apps or tools the store must connect to"],
+		faqs: [
+			{ question: "Should I build a custom Shopify theme or customise my current one?", answer: "Customise your current theme when shoppers browse a collection and open a product without much comparison. Build a custom theme when customers must compare details or answer questions before choosing." },
+			{ question: "Can product filters appear on the Shopify homepage?", answer: "Yes. On the EVoptix storefront I built homepage product filters as a custom theme section so shoppers narrow the range straight from the first screen." },
+			{ question: "Can you connect Shopify to tracking and other apps?", answer: "Yes. I integrate analytics, tracking and automation tools and test them before the store goes live." },
+			{ question: "Do I need to supply my own products and photos?", answer: "Yes. I build the storefront and its product discovery. Product data, photography and copy come from your team, and I tell you early which product data the filters need." },
+		],
 		cta: "Discuss my Shopify store",
 	},
 	{
@@ -253,7 +273,7 @@ export const services: Service[] = [
 		name: "Web application development",
 		seoTitle: "Laravel Web Application & API Development | Zeshan Saleem",
 		seoDescription:
-			"Laravel and PHP web applications, dashboards and APIs built to your requirements by Zeshan Saleem, a software engineer in Lahore, Pakistan.",
+			"Laravel and PHP web applications, admin dashboards, client portals and APIs built to your requirements by Zeshan Saleem, a Laravel developer in Lahore.",
 		h1: "Web application development",
 		opening:
 			"When a website isn't enough, I build Laravel and PHP applications to your requirements: dashboards, portals and APIs, carried through delivery, testing and fixes.",
@@ -264,6 +284,12 @@ export const services: Service[] = [
 		included: ["Laravel and PHP web applications", "Admin dashboards and client portals", "REST APIs and integrations", "MySQL database design", "Testing and fixes after delivery"],
 		examples: ["scout-court"],
 		inquiryTips: ["Who will use the application and what they need to do", "The data it stores and where that data comes from today", "Systems it must connect to, and any deadline"],
+		faqs: [
+			{ question: "When do I need a web application instead of a website?", answer: "When people sign in to do work: manage records, approve steps, see data that belongs to them, or let another system read and write data through an API." },
+			{ question: "Why Laravel?", answer: "Laravel is a mature PHP framework with built-in tools for authentication, permissions, databases, queues and APIs, so the application can be built around your exact workflow." },
+			{ question: "What should I prepare before asking for a quote?", answer: "A list of users and roles, examples of the data you use today, the systems the application must connect to and the smallest version your team could start using. The guide on planning a Laravel dashboard covers this in detail." },
+			{ question: "Do you test and fix the application after delivery?", answer: "Yes. Projects are carried through delivery, testing and fixes, and staged releases make each step easier to check." },
+		],
 		cta: "Discuss my web application",
 	},
 ];
@@ -374,9 +400,9 @@ export const caseStudies: CaseStudy[] = [
 		service: "wordpress-development",
 		featured: true,
 		contribution: "An ongoing agency relationship: I've developed and maintained multiple websites for Autofocuss since June 2023.",
-		seoTitle: "Autofocuss Marketing: Ongoing Agency Web Development | Zeshan Saleem",
+		seoTitle: "Autofocuss Marketing: Agency Web Development | Zeshan Saleem",
 		seoDescription:
-			"Since 2023 Zeshan Saleem has developed and maintained multiple websites for Autofocuss Marketing: WordPress builds, custom themes and plugins, migrations and integrations.",
+			"Since 2023 Zeshan Saleem has built and maintained websites for Autofocuss Marketing: WordPress builds, custom themes, plugins, migrations and integrations.",
 		h1: "Autofocuss Marketing: multiple websites through an ongoing agency relationship",
 		intro:
 			"Autofocuss Marketing is a growth agency. Since June 2023 I've worked with them remotely as a full-stack WordPress and web developer, across multiple websites rather than a single project.",
@@ -418,7 +444,7 @@ export const caseStudies: CaseStudy[] = [
 		service: "custom-website-development",
 		featured: true,
 		contribution: "I built the Electric Miles website, which introduces its EV charging products to operators, installers and drivers.",
-		seoTitle: "Electric Miles Website | Zeshan Saleem",
+		seoTitle: "Electric Miles EV Charging Website | Zeshan Saleem",
 		seoDescription:
 			"Zeshan Saleem built the Electric Miles website, which presents an EV charging product suite to operators, installers, asset owners and drivers.",
 		h1: "Electric Miles: a website for an EV charging product suite",
@@ -456,7 +482,7 @@ export const caseStudies: CaseStudy[] = [
 		contribution: "I built the whole website for this Stockholm law firm and maintain it. It gets more than 7,000 visits a month.",
 		seoTitle: "Advantage Advokatbyrå WordPress Website | Zeshan Saleem",
 		seoDescription:
-			"Zeshan Saleem built and maintains the WordPress website of Advantage Advokatbyrå, a Stockholm law firm, with practice-area pages and a consultation form. 7,000+ visits a month.",
+			"Zeshan Saleem built and maintains the WordPress website of Advantage Advokatbyrå, a Stockholm law firm, with practice-area pages and 7,000+ monthly visits.",
 		h1: "Advantage Advokatbyrå: a law firm website I built and maintain",
 		intro:
 			"Advantage Advokatbyrå is a law firm in Stockholm advising companies and private clients. I built the whole website on WordPress and I look after its maintenance. It receives more than 7,000 visits a month.",
@@ -522,7 +548,7 @@ export const caseStudies: CaseStudy[] = [
 		featured: false,
 		contribution: "A Laravel web application for a basketball community, with member accounts and sign-in.",
 		seoTitle: "Scout Court Laravel Web Application | Zeshan Saleem",
-		seoDescription: "Scout Court, a Laravel web application for a basketball community, by Zeshan Saleem (2025).",
+		seoDescription: "Scout Court, a Laravel web application for a basketball community, built by Zeshan Saleem in 2025. Case study with scope and the technologies used.",
 		h1: "Scout Court: a Laravel web application",
 		intro: "Scout Court is a Laravel web application for a basketball community, which I worked on in 2025.",
 		need: "",

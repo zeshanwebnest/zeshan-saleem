@@ -5,14 +5,14 @@ import ExperienceTabs from "@/components/home/ExperienceTabs";
 import { ProjectArt } from "@/components/ProjectArt";
 import WorkShowcase, { type ShowcaseProject } from "@/components/home/WorkShowcase";
 import { blogImages, blogPosts } from "@/lib/blog-posts";
-import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceDirectory, skillGroups } from "@/lib/content";
+import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceDirectory, services, skillGroups } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteName } from "@/lib/site";
 
 export const metadata = pageMetadata({
-	title: "Zeshan Saleem – Custom Websites, Shopify Stores & Web Apps, Lahore",
+	title: "Zeshan Saleem | WordPress, Shopify & Laravel Developer",
 	description:
-		"Zeshan Saleem, a software engineer in Lahore, builds WordPress websites, themes and plugins, custom Shopify stores and web applications for businesses and agencies.",
+		"Zeshan Saleem is a web developer in Lahore building custom WordPress sites, themes and plugins, Shopify storefronts and Laravel apps for clients worldwide.",
 	path: "/",
 });
 
@@ -62,6 +62,22 @@ export default function Home() {
 					"@graph": [
 						{ "@type": "WebSite", "@id": absoluteUrl("/#website"), url: absoluteUrl("/"), name: siteName, publisher: { "@id": absoluteUrl("/#person") } },
 						personSchema,
+						{
+							"@type": "ProfessionalService",
+							"@id": absoluteUrl("/#service"),
+							name: "Zeshan Saleem, web development",
+							url: absoluteUrl("/"),
+							image: absoluteUrl(profile.photo),
+							founder: { "@id": absoluteUrl("/#person") },
+							address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+							areaServed: ["Pakistan", "Worldwide"],
+							serviceType: ["WordPress development", "Shopify development", "Laravel development", "Custom website development"],
+							hasOfferCatalog: {
+								"@type": "OfferCatalog",
+								name: "Web development services",
+								itemListElement: services.map((item) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: item.name, url: absoluteUrl(`/services/${item.slug}`) } })),
+							},
+						},
 					],
 				}}
 			/>
@@ -136,7 +152,7 @@ export default function Home() {
 					<div className="panel-head center">
 						<span className="kicker">Services</span>
 						<h2 id="services-heading">
-							What you can <span className="dim">hire me for</span>
+							WordPress, Shopify and Laravel <span className="dim">development services</span>
 						</h2>
 					</div>
 					<ul className="service-grid">

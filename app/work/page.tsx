@@ -1,11 +1,12 @@
 import Link from "next/link";
 import ArchiveTabs from "@/components/ArchiveTabs";
-import { Breadcrumbs, CaseList, CtaBand } from "@/components/blocks";
+import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
+import { absoluteUrl } from "@/lib/site";
 import { archive, archiveCategories, caseStudies } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-	title: "Work: Websites, Shopify Stores & Web Apps – Zeshan Saleem",
+	title: "Work: WordPress, Shopify & Web App Projects",
 	description:
 		"Zeshan Saleem's work: the EVoptix Shopify storefront, multiple sites for Autofocuss Marketing, the Electric Miles website, and an archive of client sites.",
 	path: "/work",
@@ -15,6 +16,18 @@ export const metadata = pageMetadata({
 export default function WorkPage() {
 	return (
 		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "CollectionPage",
+					name: "Work by Zeshan Saleem",
+					url: absoluteUrl("/work"),
+					mainEntity: {
+						"@type": "ItemList",
+						itemListElement: caseStudies.filter((item) => item.indexable).map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: absoluteUrl(`/case-studies/${item.slug}`) })),
+					},
+				}}
+			/>
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Work", href: "/work" }]} />

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostItem } from "@/components/BlogParts";
 import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
-import { blogImages, blogPosts, headingId } from "@/lib/blog-posts";
+import { blogImages, blogPosts, headingId, blogSeoTitles } from "@/lib/blog-posts";
 import { getCaseStudy, getService, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	if (!post) return {};
 	return {
 		...pageMetadata({
-			title: post.title.length > 55 ? post.title : `${post.title} | Zeshan Saleem`,
+			title: blogSeoTitles[post.slug] ?? post.title,
 			description: post.description,
 			path: `/blog/${post.slug}`,
 			type: "article",

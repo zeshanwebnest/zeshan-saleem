@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { getCaseStudy, getService, services, type CaseStudy } from "@/lib/content";
+import { blogPosts } from "@/lib/blog-posts";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -26,6 +27,7 @@ export default async function ServicePage({ params }: Props) {
 	const examples = service.examples.map((slug) => getCaseStudy(slug)).filter((item): item is CaseStudy => Boolean(item));
 	const others = services.filter((item) => item.slug !== service.slug);
 	const contactHref = (inquiry: string) => `/contact?service=${inquiry}`;
+	const guides = blogPosts.filter((post) => post.service === service.slug).slice(0, 3);
 
 	return (
 		<>
@@ -39,6 +41,13 @@ export default async function ServicePage({ params }: Props) {
 					provider: { "@id": absoluteUrl("/#person") },
 					areaServed: ["Pakistan", "Worldwide"],
 					...(service.parts ? { hasOfferCatalog: { "@type": "OfferCatalog", name: service.h1, itemListElement: service.parts.map((part) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: part.name } })) } } : {}),
+				}}
+			/>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "FAQPage",
+					mainEntity: service.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
 				}}
 			/>
 			<header className="page-header">
@@ -133,6 +142,61 @@ export default async function ServicePage({ params }: Props) {
 					<CaseList projects={examples} />
 				</div>
 			</section>
+
+			<section className="section" aria-labelledby="process-heading">
+				<div className="container">
+					<div className="chapter">
+						<h2 id="process-heading">How a {service.name.toLowerCase()} project runs</h2>
+						<div className="chapter-body">
+							<ol className="plain-list">
+								<li><strong>Brief.</strong> You send the goal, your current site and any deadline through the project form.</li>
+								<li><strong>Plan.</strong> I reply with questions, a suggested approach and how the work would be scoped.</li>
+								<li><strong>Build.</strong> I work in stages you can review, starting with the pages or features that matter most.</li>
+								<li><strong>Test.</strong> Devices, forms, integrations and the technical SEO basics are checked before launch.</li>
+								<li><strong>Launch and support.</strong> I handle the launch, then fix issues and can keep supporting the site.</li>
+							</ol>
+							<p>
+								I work from Lahore, Pakistan, with clients worldwide. Read <Link href="/about">more about me</Link> or see <Link href="/case-studies">all case studies</Link>.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section className="section" aria-labelledby="faq-heading">
+				<div className="container">
+					<div className="chapter">
+						<h2 id="faq-heading">Frequently asked questions</h2>
+						<div className="chapter-body">
+							{service.faqs.map((faq) => (
+								<div key={faq.question} style={{ marginBottom: 22 }}>
+									<h3 style={{ fontSize: "1.05rem", marginBottom: 6 }}>{faq.question}</h3>
+									<p>{faq.answer}</p>
+								</div>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			{guides.length > 0 && (
+				<section className="section" aria-labelledby="guides-heading">
+					<div className="container">
+						<div className="chapter">
+							<h2 id="guides-heading">Guides on this topic</h2>
+							<div className="chapter-body">
+								<ul className="divided-list">
+									{guides.map((post) => (
+										<li key={post.slug}>
+											<Link href={`/blog/${post.slug}`} className="text-link arrow">{post.title}</Link>
+										</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					</div>
+				</section>
+			)}
 
 			<section className="section" aria-labelledby="send-heading">
 				<div className="container">

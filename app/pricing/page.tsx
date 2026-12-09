@@ -33,6 +33,18 @@ const faqs = [
 		answer: "Yes. I'm based in Lahore and work with local clients and remote clients abroad.",
 	},
 	{
+		question: "What should I include in my brief?",
+		answer: "Your current website if you have one, what you want the site or application to do, who will use it, any pages or features that must stay as they are and your deadline. The more specific the brief, the more accurate the quote.",
+	},
+	{
+		question: "Do you offer fixed-price quotes or hourly work?",
+		answer: "That depends on the project. Well-defined builds are usually scoped as a whole, while ongoing improvements and support can be agreed separately. I explain which option fits when I reply to your brief.",
+	},
+	{
+		question: "Do you also provide support after launch?",
+		answer: "Yes. Fixes after launch, updates and ongoing website management can be agreed as part of the quote.",
+	},
+	{
 		question: "Can you work on a site someone else built?",
 		answer: "Yes. Redesigns, theme customisation and fixes on existing WordPress sites and Shopify stores are a regular part of my work.",
 	},

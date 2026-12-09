@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-	title: "Case Studies: Shopify, WordPress & Web Projects – Zeshan Saleem",
+	title: "Case Studies: Shopify, WordPress & Web Apps",
 	description:
-		"Case studies by Zeshan Saleem: the EVoptix Shopify storefront, websites for Autofocuss Marketing, the Electric Miles website, Invest Loft and Scout Court.",
+		"Case studies by Zeshan Saleem: the EVoptix Shopify storefront, Autofocuss Marketing websites, Electric Miles, Advantage Advokatbyrå and Invest Loft.",
 	path: "/case-studies",
 });
 
@@ -37,6 +37,23 @@ export default function CaseStudiesPage() {
 				<div className="container">
 					<h2 className="visually-hidden">All case studies</h2>
 					<CaseList projects={caseStudies} />
+				</div>
+			</section>
+			<section className="section" aria-labelledby="about-cases-heading">
+				<div className="container">
+					<div className="chapter">
+						<h2 id="about-cases-heading">How to read these case studies</h2>
+						<div className="chapter-body">
+							<p>
+								Each case study separates what the client needed, what I personally built and what visitors can see on the live site. Where I only maintain or extend a site, the page says so.
+								The projects cover <Link href="/services/shopify-development">Shopify storefront development</Link>, <Link href="/services/wordpress-development">WordPress websites, themes and plugins</Link>,{" "}
+								<Link href="/services/custom-website-development">custom websites</Link> and <Link href="/services/laravel-development">Laravel web applications</Link>.
+							</p>
+							<p>
+								For practical advice on the same topics, read the <Link href="/blog">guides for website owners</Link>, or see <Link href="/pricing">how quotes work</Link> before you send a brief.
+							</p>
+						</div>
+					</div>
 				</div>
 			</section>
 			<section className="section">

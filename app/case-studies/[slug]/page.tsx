@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd, TypeCover } from "@/components/blocks";
 import { hasProjectArt, ProjectArt } from "@/components/ProjectArt";
+import { blogPosts } from "@/lib/blog-posts";
 import { caseStudies, getCaseStudy, getService } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -30,6 +31,13 @@ export default async function CaseStudyPage({ params }: Props) {
 	const service = getService(project.service)!;
 	const others = caseStudies.filter((item) => item.slug !== project.slug && item.featured).slice(0, 2);
 	const url = absoluteUrl(`/case-studies/${project.slug}`);
+	const guides = blogPosts.filter((post) => post.caseStudy === project.slug || post.service === project.service).slice(0, 3);
+	const faqs = [
+		{ question: `What was Zeshan Saleem's role on ${project.name}?`, answer: `${project.role}. ${project.contribution}` },
+		project.need ? { question: `What did ${project.name} need?`, answer: project.need } : null,
+		{ question: `What was built for ${project.name}?`, answer: project.built.join(". ").replace(/\.\.+/g, ".") + "." },
+		project.stack.length > 0 ? { question: `Which tools were used on ${project.name}?`, answer: project.stack.join(", ") + "." } : null,
+	].filter((item): item is { question: string; answer: string } => item !== null);
 
 	return (
 		<>
@@ -47,6 +55,13 @@ export default async function CaseStudyPage({ params }: Props) {
 				}}
 			/>
 
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "FAQPage",
+					mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+				}}
+			/>
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs
@@ -200,6 +215,37 @@ export default async function CaseStudyPage({ params }: Props) {
 							</>
 						)}
 					</aside>
+				</div>
+			</section>
+
+			<section className="section" aria-labelledby="qa-heading">
+				<div className="container">
+					<div className="chapter">
+						<h2 id="qa-heading">Questions about this project</h2>
+						<div className="chapter-body">
+							{faqs.map((faq) => (
+								<div key={faq.question} style={{ marginBottom: 22 }}>
+									<h3 style={{ fontSize: "1.05rem", marginBottom: 6 }}>{faq.question}</h3>
+									<p>{faq.answer}</p>
+								</div>
+							))}
+							<p>
+								Related service: <Link href={`/services/${service.slug}`}>{service.name}</Link>.
+							</p>
+							{guides.length > 0 && (
+								<>
+									<h4>Related guides</h4>
+									<ul className="divided-list">
+										{guides.map((post) => (
+											<li key={post.slug}>
+												<Link href={`/blog/${post.slug}`} className="text-link arrow">{post.title}</Link>
+											</li>
+										))}
+									</ul>
+								</>
+							)}
+						</div>
+					</div>
 				</div>
 			</section>
 

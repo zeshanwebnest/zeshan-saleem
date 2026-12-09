@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { Breadcrumbs, CtaBand, ServiceDirectory } from "@/components/blocks";
+import { Breadcrumbs, CtaBand, JsonLd, ServiceDirectory } from "@/components/blocks";
+import { services } from "@/lib/content";
+import { absoluteUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-	title: "Website, WordPress, Shopify & Web App Services – Zeshan Saleem",
+	title: "Web Development Services: WordPress, Shopify, Laravel",
 	description:
-		"Custom websites, WordPress sites, themes and plugins, Shopify storefronts and Laravel web applications by Zeshan Saleem. How to tell which one your project needs.",
+		"Custom websites, WordPress sites, themes and plugins, Shopify storefronts and Laravel web apps by Zeshan Saleem. Find out which service your project needs.",
 	path: "/services",
 });
 
@@ -19,11 +21,23 @@ const choices = [
 export default function ServicesPage() {
 	return (
 		<>
+			<JsonLd
+				data={{
+					"@context": "https://schema.org",
+					"@type": "CollectionPage",
+					name: "Web development services",
+					url: absoluteUrl("/services"),
+					mainEntity: {
+						"@type": "ItemList",
+						itemListElement: services.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: absoluteUrl(`/services/${item.slug}`) })),
+					},
+				}}
+			/>
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Services", href: "/services" }]} />
 					<h1>Services</h1>
-					<p className="lead">Six things clients hire me for. Each links to a page that answers the main buying question and shows related work.</p>
+					<p className="lead">I am a web developer in Lahore, Pakistan, working with clients worldwide. These are the services clients hire me for: custom websites, WordPress websites, themes and plugins, Shopify storefronts and Laravel web applications. Each links to a page that answers the main buying question and shows related work.</p>
 				</div>
 			</header>
 
@@ -56,6 +70,29 @@ export default function ServicesPage() {
 						</p>
 					</div>
 				</div>
+				</div>
+			</section>
+
+			<section className="section" aria-labelledby="how-heading">
+				<div className="container">
+					<div className="chapter">
+						<h2 id="how-heading">How I work with clients</h2>
+						<div className="chapter-body">
+							<p>
+								Every project starts with a short brief and ends with a tested launch. I work remotely with businesses and agencies, including a law firm in Stockholm and a marketing agency
+								in the UK, so time zones and written briefs are part of the normal routine.
+							</p>
+							<ul className="divided-list">
+								<li><strong>You describe the goal.</strong> A few sentences and your current website are enough to begin.</li>
+								<li><strong>I suggest the approach.</strong> I recommend the platform and scope, and say plainly when a simpler option fits better.</li>
+								<li><strong>I build in stages.</strong> You review working pages and features instead of waiting for one big delivery.</li>
+								<li><strong>I test and launch.</strong> Devices, forms, integrations and SEO basics are checked before the site goes live.</li>
+							</ul>
+							<p>
+								See <Link href="/case-studies">case studies</Link> of finished work, read the <Link href="/blog">guides</Link> for website owners, or check <Link href="/pricing">how quotes work</Link>.
+							</p>
+						</div>
+					</div>
 				</div>
 			</section>
 

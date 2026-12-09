@@ -44,7 +44,7 @@ const rawPosts: BlogPost[] = [
 		slug: "wordpress-vs-shopify-which-platform-to-choose",
 		service: "wordpress-development",
 		title: "WordPress vs Shopify: Which Platform Should Your Business Choose?",
-		description: "Compare WordPress and Shopify on cost, control, ecommerce features and maintenance, and find out which platform suits your business.",
+		description: "Compare WordPress and Shopify on cost, control, ecommerce features and maintenance, and find out which platform suits your business before you commit to either.",
 		keywords: ["WordPress vs Shopify", "best platform for small business website", "WordPress or Shopify", "ecommerce platform comparison"],
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
@@ -78,7 +78,7 @@ const rawPosts: BlogPost[] = [
 		slug: "shopify-store-customization-guide",
 		service: "shopify-development",
 		title: "A Practical Guide to Shopify Store Customization",
-		description: "Learn which Shopify customizations matter most for small and medium stores, from brand styling and product pages to safe code changes.",
+		description: "Learn which Shopify customizations matter most for small and medium stores, from brand styling and product pages to safe theme code changes you can test first.",
 		keywords: ["Shopify customization", "Shopify store customization", "customize Shopify theme", "Shopify product page optimization"],
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
@@ -146,7 +146,7 @@ const rawPosts: BlogPost[] = [
 		slug: "domain-and-hosting-basics-for-wordpress",
 		service: "wordpress-development",
 		title: "Domain and Hosting Basics for WordPress Websites",
-		description: "What domains and hosting do, how to avoid expired domains, and what to check when you move a WordPress site to new hosting.",
+		description: "What domains and hosting do, how to avoid an expired domain, and what to check before you move a WordPress website to new hosting, explained in plain language.",
 		keywords: ["domain and hosting", "WordPress hosting", "domain renewal", "move WordPress site to new host"],
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
@@ -180,7 +180,7 @@ const rawPosts: BlogPost[] = [
 		slug: "how-to-test-a-website-before-launch",
 		service: "wordpress-development",
 		title: "How to Test a Website Before Launch: A Quality Assurance Checklist",
-		description: "A practical quality assurance checklist for testing a WordPress or Shopify website on devices, forms, checkout and SEO before you launch.",
+		description: "A practical QA checklist for testing a WordPress or Shopify website on devices, forms, checkout and SEO before you launch, with what to fix first.",
 		keywords: ["website testing checklist", "website quality assurance", "test website before launch", "QA checklist for WordPress"],
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
@@ -429,6 +429,172 @@ const newPosts: BlogPost[] = [
 			},
 		],
 	},
+	{
+		slug: "how-to-hire-a-wordpress-developer",
+		service: "wordpress-development",
+		title: "How to Hire a WordPress Developer: What to Check Before You Commit",
+		description: "How to hire a WordPress developer: what to ask, what to look for in past work, how to write a brief and which warning signs to watch for before you agree.",
+		keywords: ["hire WordPress developer", "freelance WordPress developer", "WordPress developer Pakistan", "WordPress developer Lahore", "how to hire a WordPress developer"],
+		date: "2026-12-09",
+		dateLabel: "9 December 2026",
+		readMinutes: 0,
+		intro: "Hiring a WordPress developer is easier when you know what you need and what to ask. This guide covers how to describe the job, how to judge past work and which questions give you honest answers before you agree to anything.",
+		sections: [
+			{
+				heading: "Decide what kind of WordPress work you need",
+				paragraphs: ["WordPress work falls into a few different jobs, and developers are often stronger at some than others. Knowing which one you need makes your search and your brief clearer."],
+				bullets: [
+					"A new website or a redesign of an existing one.",
+					"A custom theme, when the site works but is hard to edit or limited in layout.",
+					"A plugin, when the site looks right but cannot do something your business needs.",
+					"Fixes, updates, migration to new hosting or ongoing maintenance.",
+				],
+			},
+			{
+				heading: "Look at real, live work",
+				paragraphs: [
+					"Ask for links to sites the developer built, not only screenshots. Open them on your phone, click through the forms and check how fast pages load. A good case study explains what the client needed, what the developer personally built and what the result was.",
+					"You can see how I describe my own work on the case studies page, including which parts I built and which I only maintained.",
+				],
+			},
+			{
+				heading: "Questions that show how a developer works",
+				paragraphs: ["Ask these before you agree on a quote. The answers matter more than the price."],
+				bullets: [
+					"Will you build a custom theme or customise an existing one, and why?",
+					"How will my team edit pages after launch without breaking the layout?",
+					"Where will the site be hosted, and who owns the domain, hosting account and code?",
+					"How do you test before launch, and how do you handle bugs afterwards?",
+					"Which plugins will you use, and what happens if one is abandoned?",
+				],
+			},
+			{
+				heading: "Write a brief that gets accurate quotes",
+				paragraphs: [
+					"A short brief with your current site, the goal of the new one, the pages or features you need and your deadline lets a developer reply with questions instead of guesses. Vague briefs produce vague quotes.",
+				],
+			},
+			{
+				heading: "Warning signs",
+				paragraphs: ["Be careful when you see any of these:"],
+				bullets: [
+					"No live examples, or examples the developer cannot explain.",
+					"A fixed price and timeline offered without asking a single question about your site.",
+					"The developer keeps the hosting account or admin access.",
+					"No plan for testing, backups or support after launch.",
+				],
+			},
+			{
+				heading: "Working with a developer in another country",
+				paragraphs: [
+					"Remote work is normal for websites. What matters is clear written communication, a shared place for files and feedback, and agreed milestones. I am based in Lahore, Pakistan, and work with clients abroad on exactly that basis.",
+				],
+			},
+		],
+	},
+	{
+		slug: "how-a-custom-shopify-theme-is-built",
+		service: "shopify-development",
+		title: "How a Custom Shopify Theme Is Built: From Brief to Launch",
+		description: "How a custom Shopify theme is built, from brief to launch: planning products and filters, building sections and testing, with EVoptix as an example.",
+		keywords: ["custom Shopify theme development", "Shopify developer", "build a Shopify theme from scratch", "Shopify theme development process", "hire Shopify developer"],
+		date: "2026-12-09",
+		dateLabel: "9 December 2026",
+		readMinutes: 0,
+		intro: "A custom Shopify theme is planned around how your customers choose products, then built section by section. Here is how that process runs from the first brief to launch, so you know what to prepare and what to expect.",
+		sections: [
+			{
+				heading: "Start with how customers choose",
+				paragraphs: [
+					"Before any code is written, the useful question is what a shopper has to decide before buying. For EVoptix, chargers differ by install location, power and cable type, so the storefront was planned around those choices and not around a standard collection grid.",
+				],
+			},
+			{
+				heading: "Prepare your product data",
+				paragraphs: ["Filters and finders only work when product data is consistent. Before the build starts, decide where each detail will live."],
+				bullets: [
+					"Product options and variants for details shoppers select.",
+					"Tags or metafields for details shoppers filter by.",
+					"Collections that match how people browse.",
+				],
+			},
+			{
+				heading: "Build the theme in sections",
+				paragraphs: [
+					"A Shopify theme is made of templates and sections. A custom build creates the sections your store needs, such as a homepage product finder, comparison blocks or product-page details, and lets your team rearrange them in the theme editor without code.",
+				],
+			},
+			{
+				heading: "Connect apps, tracking and automation",
+				paragraphs: [
+					"Analytics, ad tracking, email and review tools are connected and tested during the build, because tracking set up late is often wrong. Each integration is checked on a duplicate theme before it reaches the live store.",
+				],
+			},
+			{
+				heading: "Test, then launch",
+				paragraphs: [
+					"Before launch, the store is checked on phones and desktops, through the full checkout, and with real products. The new theme is published only when it passes, and the previous theme stays available in case something needs to be reverted.",
+				],
+				bullets: ["Navigation, collections and search.", "Product pages with every variant.", "Cart, checkout and payment methods.", "Tracking events and emails."],
+			},
+			{
+				heading: "When a custom theme is not needed",
+				paragraphs: [
+					"If shoppers browse a collection and open a product without much comparison, a ready-made theme with careful customisation is usually enough. The guide on custom versus ready-made themes explains how to decide.",
+				],
+			},
+		],
+	},
+	{
+		slug: "why-is-my-wordpress-site-slow",
+		service: "wordpress-development",
+		title: "Why Is My WordPress Site Slow? A Practical Speed Checklist",
+		description: "Why a WordPress site is slow and how to fix it: hosting, images, plugins, theme code and caching, with a checklist to find the real cause first.",
+		keywords: ["why is my WordPress site slow", "WordPress speed optimization", "speed up WordPress website", "WordPress performance checklist", "WordPress developer"],
+		date: "2026-12-09",
+		dateLabel: "9 December 2026",
+		readMinutes: 0,
+		intro: "A slow WordPress site loses visitors and makes search rankings harder. The cause is usually one of a few things, and finding the real one first saves you from buying fixes that do nothing. Work through this checklist in order.",
+		sections: [
+			{
+				heading: "Measure before you change anything",
+				paragraphs: [
+					"Run your key pages through a speed test and note the results for mobile, because that is where most visitors are. Look at what is slow: the first server response, large images, or scripts that block the page. The slowest part tells you where to start.",
+				],
+			},
+			{
+				heading: "Check hosting first",
+				paragraphs: [
+					"If the server takes a long time to respond, nothing else will fully fix it. Cheap shared hosting that is overloaded, an old PHP version or a server far from your visitors all slow every page.",
+				],
+				bullets: ["Use a currently supported PHP version.", "Choose hosting close to most of your visitors.", "Ask your host whether the plan matches your traffic."],
+			},
+			{
+				heading: "Fix oversized images",
+				paragraphs: [
+					"Photos uploaded straight from a camera or design file are often several megabytes. Resize them to the size they are shown at, use modern formats such as WebP and load images below the fold lazily.",
+				],
+			},
+			{
+				heading: "Audit plugins and your theme",
+				paragraphs: [
+					"Each plugin can add scripts, styles and database queries. Remove plugins you no longer use, replace several heavy ones with one lighter one, and check whether your theme loads features you never use. A heavy multipurpose theme is a common cause, and a custom theme that only contains what your site needs can be much lighter.",
+				],
+			},
+			{
+				heading: "Add caching, then re-test",
+				paragraphs: [
+					"Page caching serves a saved copy of each page instead of rebuilding it for every visitor. Add it after the steps above, then run the same tests again and compare with your first results so you know what actually helped.",
+				],
+			},
+			{
+				heading: "When to ask a developer",
+				paragraphs: [
+					"If the slowness comes from theme code, plugin conflicts or database problems, a developer can trace it. Send the speed-test results, your hosting plan and a list of plugins so the first reply can be specific.",
+				],
+			},
+		],
+	},
 ]
 
 /** SEO and reader aids per article: category, answer-first key points and FAQs. */
@@ -529,6 +695,45 @@ const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
 		],
 		caseStudy: "evoptix",
 	},
+	"how-to-hire-a-wordpress-developer": {
+		category: "WordPress",
+		keyPoints: [
+			"Decide first whether you need a website, a theme, a plugin or ongoing fixes.",
+			"Judge a developer by live work they can explain, not only by screenshots.",
+			"Make sure you own the domain, hosting account and code.",
+		],
+		faqs: [
+			{ question: "How do I find a good WordPress developer?", answer: "Look at live sites they built, read how they describe their own role in each project and ask how they test, host and support a site. A developer who answers clearly and asks about your goals is usually a better sign than a low price." },
+			{ question: "Should I hire a freelancer or an agency for WordPress?", answer: "A freelancer suits focused projects where you want to work directly with the person building the site. An agency suits larger projects that need design, content and project management from several people." },
+			{ question: "Can I hire a WordPress developer outside my country?", answer: "Yes. Remote work is common for websites, as long as the brief, milestones and feedback are written down and you keep ownership of the domain and hosting." },
+		],
+		caseStudy: "advantage",
+	},
+	"how-a-custom-shopify-theme-is-built": {
+		category: "Shopify",
+		keyPoints: [
+			"A custom theme is planned around how shoppers choose, then built as sections.",
+			"Consistent product data is what makes filters and finders work.",
+			"Apps, tracking and checkout are tested before the new theme goes live.",
+		],
+		faqs: [
+			{ question: "How is a custom Shopify theme different from a ready-made one?", answer: "A ready-made theme gives you pre-built layouts to customise. A custom theme is built from your content and shopper decisions, so the sections and product pages fit how your store sells." },
+			{ question: "What do I need to prepare before a custom Shopify theme?", answer: "Your products with consistent options, tags or metafields, the collections you want, the apps and tracking the store uses and examples of stores whose layout you like." },
+		],
+		caseStudy: "evoptix",
+	},
+	"why-is-my-wordpress-site-slow": {
+		category: "Website care",
+		keyPoints: [
+			"Measure mobile speed first and find the slowest part before changing anything.",
+			"Hosting, oversized images and heavy plugins or themes cause most slow sites.",
+			"Add caching last, then re-test to see what helped.",
+		],
+		faqs: [
+			{ question: "What makes a WordPress site slow?", answer: "The most common causes are slow or overloaded hosting, large unoptimised images, too many or heavy plugins, a bloated theme and missing caching." },
+			{ question: "Will a caching plugin fix a slow WordPress site?", answer: "Caching helps, but it cannot fix a slow server, oversized images or heavy theme code. Fix those first, then add caching." },
+		],
+	},
 	"planning-a-laravel-dashboard": {
 		category: "Laravel",
 		keyPoints: [
@@ -553,6 +758,22 @@ export const blogPosts: EnrichedBlogPost[] = [...rawPosts, ...newPosts].map((pos
 	readMinutes: Math.max(2, Math.round(wordCount(post) / 220)),
 	...extras[post.slug],
 }))
+
+/** Search-result titles (60 characters or fewer), kept apart from the longer on-page headings. */
+export const blogSeoTitles: Record<string, string> = {
+	"wordpress-vs-shopify-which-platform-to-choose": "WordPress vs Shopify: Which Should Your Business Use?",
+	"shopify-store-customization-guide": "Shopify Store Customization: A Practical Guide",
+	"wordpress-website-maintenance-checklist": "WordPress Website Maintenance Checklist | Zeshan Saleem",
+	"domain-and-hosting-basics-for-wordpress": "Domain and Hosting Basics for WordPress Sites",
+	"how-to-test-a-website-before-launch": "How to Test a Website Before Launch: QA Checklist",
+	"custom-shopify-theme-vs-ready-made-theme": "Custom vs Ready-Made Shopify Theme: How to Decide",
+	"wordpress-redesign-vs-rebuild-vs-migration": "WordPress Redesign, Rebuild or Migration: Which One?",
+	"shopify-homepage-product-filters": "Shopify Homepage Product Filters: How to Plan Them",
+	"planning-a-laravel-dashboard": "Planning a Laravel Dashboard: What to Prepare First",
+	"how-to-hire-a-wordpress-developer": "How to Hire a WordPress Developer: What to Check",
+	"how-a-custom-shopify-theme-is-built": "How a Custom Shopify Theme Is Built: Brief to Launch",
+	"why-is-my-wordpress-site-slow": "Why Is My WordPress Site Slow? A Speed Checklist"
+}
 
 export const blogCategories: BlogCategory[] = ["Shopify", "WordPress", "Laravel", "Website care"]
 
@@ -607,6 +828,21 @@ export const blogImages: Record<string, { src: string; alt: string; caption: str
 		src: "/images/blog/shopify-homepage-product-filters.webp",
 		alt: "EVoptix homepage: charger category buttons and a filter sidebar beside the product grid",
 		caption: "Homepage filters on the EVoptix storefront.",
+	},
+	"how-to-hire-a-wordpress-developer": {
+		src: "/images/blog/wordpress-redesign-vs-rebuild-vs-migration.webp",
+		alt: "Homepage of the Clear Ear Services WordPress site with a booking button over a full-width photo",
+		caption: "clearearservices.co.uk, a WordPress site from my client work.",
+	},
+	"how-a-custom-shopify-theme-is-built": {
+		src: "/images/blog/custom-shopify-theme-vs-ready-made-theme.webp",
+		alt: "EVoptix homepage with the charger finder and product filters above the first row of chargers",
+		caption: "The EVoptix storefront, built on a custom Shopify theme.",
+	},
+	"why-is-my-wordpress-site-slow": {
+		src: "/images/blog/wordpress-website-maintenance-checklist.webp",
+		alt: "Homepage of the Windsor Handy WordPress site with its navigation, headline and contact buttons",
+		caption: "windsorhandy.com, a WordPress site from my client work.",
 	},
 	"planning-a-laravel-dashboard": {
 		src: "/images/blog/planning-a-laravel-dashboard.webp",

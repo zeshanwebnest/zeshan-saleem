@@ -10,7 +10,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata = pageMetadata({
 	title: "About Zeshan Saleem | Software Engineer in Lahore",
 	description:
-		"Zeshan Saleem is a software engineer in Lahore building WordPress sites, themes and plugins, Shopify storefronts and Laravel applications since 2021. Experience and credentials.",
+		"Zeshan Saleem is a software engineer in Lahore building WordPress sites, themes, plugins, Shopify stores and Laravel apps since 2021. Experience and credentials.",
 	path: "/about",
 	type: "profile",
 });
