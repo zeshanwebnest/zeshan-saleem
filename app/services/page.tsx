@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
 	title: "Web Development Services: WordPress, Shopify, Laravel",
 	description:
-		"Explore freelance web development services for US and worldwide businesses, including custom websites, WordPress, Shopify storefronts, and Laravel apps.",
+		"Explore freelance web development for US businesses and clients worldwide, including custom WordPress websites, Shopify storefronts, and Laravel web apps.",
 	path: "/services",
 });
 
@@ -36,8 +36,8 @@ export default function ServicesPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Services", href: "/services" }]} />
-					<h1>Web development services for US &amp; worldwide clients</h1>
-					<p className="lead">I build custom business websites, WordPress sites, themes and plugins, Shopify storefronts, and Laravel applications. Explore each service to see what it includes and browse related work.</p>
+					<h1>Web development services</h1>
+					<p className="lead">I build custom websites, WordPress themes and plugins, Shopify storefronts, and Laravel applications for US businesses and clients worldwide.</p>
 				</div>
 			</header>
 
@@ -79,8 +79,7 @@ export default function ServicesPage() {
 						<h2 id="how-heading">How I work with clients</h2>
 						<div className="chapter-body">
 							<p>
-								Every project starts with a short brief and ends with a tested launch. I work remotely with businesses and agencies, including a law firm in Stockholm and a marketing agency
-								in the UK, so time zones and written briefs are part of the normal routine.
+								I work remotely with businesses and agencies, with daily overlap during US business hours for calls and updates. Written briefs and shared previews keep the project moving between calls.
 							</p>
 							<ul className="divided-list">
 								<li><strong>You describe the goal.</strong> A few sentences and your current website are enough to begin.</li>

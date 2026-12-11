@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { hasProjectArt, ProjectArt } from "@/components/ProjectArt";
-import { getCaseStudy, profile, serviceDirectory, getService, type CaseStudy } from "@/lib/content";
+import { getCaseStudy, profile, serviceDirectory, getService, type CaseStudy, type LiveWebsiteProject } from "@/lib/content";
+import { developerPages } from "@/lib/developer-pages";
 import { absoluteUrl } from "@/lib/site";
 
 /* ---------- JSON-LD ---------- */
@@ -50,7 +51,7 @@ export function Breadcrumbs({ items }: { items: { name: string; href: string }[]
 }
 
 /** Type-led cover for projects without an approved screenshot. Not presented as a screenshot. */
-export function TypeCover({ project }: { project: CaseStudy }) {
+export function TypeCover({ project }: { project: Pick<CaseStudy, "name" | "domain"> & { platform?: string; year?: string } }) {
 	return (
 		<div className="type-cover" role="img" aria-label={`${project.name}: no screenshot available yet`}>
 			<p className="cover-meta">{[project.platform, project.year].filter(Boolean).join(" · ")}</p>
@@ -90,16 +91,17 @@ export function ProjectRows({ projects, leadSlug }: { projects: CaseStudy[]; lea
 
 /* ---------- Case list (work and case studies pages) ---------- */
 
-export function CaseList({ projects, headingLevel = "h3" }: { projects: CaseStudy[]; headingLevel?: "h2" | "h3" }) {
+export function CaseList({ projects, headingLevel = "h3" }: { projects: (CaseStudy | LiveWebsiteProject)[]; headingLevel?: "h2" | "h3" }) {
 	const Heading = headingLevel;
 	return (
 		<ol className="case-list">
 			{projects.map((project) => {
-				const service = getService(project.service);
+				const isWebsite = "kind" in project;
+				const service = isWebsite ? undefined : getService(project.service);
 				return (
 					<li key={project.slug} className="case-item">
 						{project.thumb ? (
-							<Image src={project.thumb.src} alt="" sizes="(min-width: 760px) 300px, 92vw" placeholder="blur" />
+							<Image src={project.thumb.src} alt={isWebsite ? project.thumb.alt : ""} sizes="(min-width: 760px) 300px, 92vw" placeholder="blur" />
 						) : hasProjectArt(project.slug) ? (
 							<div className="art-thumb">
 								<ProjectArt slug={project.slug} />
@@ -108,14 +110,20 @@ export function CaseList({ projects, headingLevel = "h3" }: { projects: CaseStud
 							<TypeCover project={project} />
 						)}
 						<div>
-							<p className="post-meta">{projectKind(project)}</p>
+							<p className="post-meta">{isWebsite ? [project.platform, project.market].filter(Boolean).join(" · ") : projectKind(project)}</p>
 							<Heading>
-								<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+								{isWebsite ? (
+									<a href={project.liveUrl} target="_blank" rel="noopener">
+										{project.name}<span aria-hidden="true"> ↗</span><span className="visually-hidden"> (opens in a new tab)</span>
+									</a>
+								) : (
+									<Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
+								)}
 							</Heading>
 							<p>{project.contribution}</p>
 							<div className="case-links">
 								{service && <Link href={`/services/${service.slug}`}>{service.name}</Link>}
-								{project.liveUrl && (
+								{isWebsite ? <span>{project.domain}</span> : project.liveUrl && (
 									<a href={project.liveUrl} className="external" target="_blank" rel="noopener">
 										{project.liveLabel}
 										<span className="visually-hidden"> (opens in a new tab)</span>
@@ -138,12 +146,14 @@ export function ServiceDirectory({ headingLevel = "h3" }: { headingLevel?: "h2" 
 		<ul className="service-directory">
 			{serviceDirectory.map((entry) => {
 				const project = getCaseStudy(entry.project);
+				const developer = Object.values(developerPages).find((page) => page.service.inquiry === entry.inquiry);
 				return (
 					<li key={entry.name} className="service-entry">
 						<Heading>
 							<Link href={entry.href}>{entry.name}</Link>
 						</Heading>
 						<p>{entry.description}</p>
+						{developer && <p className="related"><Link href={developer.path}>{developer.service.name}</Link></p>}
 						{project && (
 							<p className="related">
 								Related work: <Link href={`/case-studies/${project.slug}`}>{project.name}</Link>

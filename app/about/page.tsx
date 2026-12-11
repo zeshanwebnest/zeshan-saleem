@@ -118,8 +118,8 @@ export default function AboutPage() {
 					<div className="chapter-body">
 						<ProjectScroller items={builtItems} label="Projects I built" />
 						<p>
-							Across my roles and client work I have delivered {profile.websitesDelivered} websites, including {profile.wordpressSites} WordPress sites and{" "}
-							{profile.shopifyStores} Shopify stores. The <Link href="/work#archive">website archive</Link> lists many of them.
+							I’ve completed {profile.websitesDelivered} websites across my roles and client projects, including {profile.wordpressSites} WordPress sites and{" "}
+							{profile.shopifyStores} Shopify stores. Browse the <Link href="/work#archive">website archive</Link> for more examples.
 						</p>
 					</div>
 				</section>

@@ -6,12 +6,15 @@ few weeks, and keep the pages whose queries actually show impressions.
 
 | Page | Primary keyword | Supporting keywords |
 | --- | --- | --- |
-| `/` | WordPress Shopify Laravel developer | web developer Lahore, freelance web developer Pakistan |
-| `/services/wordpress-development` | WordPress developer | custom WordPress theme, WordPress plugin development, WordPress redesign |
-| `/services/shopify-development` | Shopify developer | custom Shopify theme, Shopify store development, Shopify product filters |
+| `/` | WordPress Shopify Laravel developer | remote web developer, freelance web development for US businesses |
+| `/wordpress-developer` | freelance WordPress developer | hire a remote WordPress developer, WordPress developer for US businesses |
+| `/shopify-developer` | freelance Shopify developer | hire a remote Shopify developer, Shopify developer for US merchants |
+| `/services/wordpress-development` | custom WordPress development services | custom WordPress theme, WordPress plugin development, WordPress redesign |
+| `/services/shopify-development` | custom Shopify development services | custom Shopify theme, Shopify store development, Shopify product filters |
 | `/services/laravel-development` | Laravel developer | Laravel dashboard, Laravel API development, custom web application |
-| `/services/custom-website-development` | custom website development | business website developer, website developer Lahore |
-| `/blog/how-to-hire-a-wordpress-developer` | hire WordPress developer | freelance WordPress developer, WordPress developer Pakistan |
+| `/services/custom-website-development` | custom website development | custom business websites, responsive website development |
+| `/pricing` | website pricing in USD | WordPress website pricing, Shopify store pricing, website care plans |
+| `/blog/how-to-hire-a-wordpress-developer` | how to hire a WordPress developer | questions to ask a WordPress developer, how to evaluate WordPress work |
 | `/blog/why-is-my-wordpress-site-slow` | why is my WordPress site slow | speed up WordPress, WordPress performance |
 | `/blog/how-a-custom-shopify-theme-is-built` | custom Shopify theme development | build a Shopify theme |
 | `/blog/wordpress-vs-shopify-which-platform-to-choose` | WordPress vs Shopify | best platform for online store |

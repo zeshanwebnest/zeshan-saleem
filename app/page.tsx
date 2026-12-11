@@ -6,13 +6,14 @@ import { ProjectArt } from "@/components/ProjectArt";
 import WorkShowcase, { type ShowcaseProject } from "@/components/home/WorkShowcase";
 import { blogImages, blogPosts } from "@/lib/blog-posts";
 import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, pricing, profile, serviceAreas, serviceDirectory, services, skillGroups } from "@/lib/content";
+import { developerPages } from "@/lib/developer-pages";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteName } from "@/lib/site";
 
 export const metadata = pageMetadata({
-	title: "WordPress, Shopify & Laravel Development Services | Zeshan Saleem",
+	title: "WordPress, Shopify & Laravel Developer | Zeshan Saleem",
 	description:
-		`WordPress, Shopify and Laravel development services for businesses by Zeshan Saleem. Custom websites, Shopify stores and Laravel apps — ${profile.websitesDelivered} websites delivered since ${profile.since}, working remotely worldwide including the USA.`,
+		`Remote WordPress, Shopify, and Laravel developer for US clients and teams worldwide. Building sites, stores, and apps since ${profile.since}, with ${profile.websitesDelivered} websites completed.`,
 	path: "/",
 });
 
@@ -20,10 +21,10 @@ const heroTools = ["WordPress", "Shopify", "Laravel", "PHP", "JavaScript", "MySQ
 
 // Static figures from the résumé (December 2026). Deliberately not animated.
 const stats = [
-	{ value: `${new Date("2026-12-07").getFullYear() - profile.since}+`, label: "Years building websites", note: `since ${profile.since}` },
-	{ value: String(profile.websitesDelivered), label: "Websites delivered", note: "across all roles" },
-	{ value: String(profile.wordpressSites), label: "WordPress sites", note: "of the 69" },
-	{ value: String(profile.shopifyStores), label: "Shopify stores", note: "of the 69" },
+	{ value: 2026 - profile.since, label: "Years building websites", note: `since ${profile.since}` },
+	{ value: profile.websitesDelivered, label: "Websites completed", note: "across all roles" },
+	{ value: profile.wordpressSites, label: "WordPress sites", note: `of ${profile.websitesDelivered} total` },
+	{ value: profile.shopifyStores, label: "Shopify stores", note: `of ${profile.websitesDelivered} total` },
 ];
 
 const categoryOf = (slug: string) => {
@@ -94,13 +95,12 @@ export default function Home() {
 							<span className="status-dot" aria-hidden="true" />
 							Open to new projects
 						</span>
-						<p className="hero-name">Zeshan Saleem · WordPress &amp; Shopify for US &amp; global clients</p>
+						<p className="hero-name">Zeshan Saleem · Freelance web developer</p>
 						<h1 id="hero-heading">
 							WordPress, Shopify &amp; <span className="accent">Laravel</span> development services for businesses.
 						</h1>
 						<p className="lead">
-							I build <strong>WordPress websites, themes and plugins</strong>, develop <strong>custom Shopify stores</strong>, and create{" "}
-							<strong>Laravel web applications</strong> remotely for businesses in the US and worldwide. My schedule overlaps with US business hours daily.
+							I build <strong>WordPress websites, themes, and plugins</strong>, <strong>custom Shopify stores</strong>, and <strong>Laravel web apps</strong> for US businesses and clients worldwide. I work remotely with daily overlap during US business hours.
 						</p>
 						<ul className="chips chips-lg" aria-label="Main tools">
 							{heroTools.map((tool) => (
@@ -179,7 +179,7 @@ export default function Home() {
 					</ul>
 					<div className="panel-cta">
 						<p>
-							Not sure which one you need? <strong>Describe the problem</strong> and I’ll suggest an approach.
+							See my rates and recent work as a <Link href={developerPages.wordpress.path}>WordPress developer</Link> or <Link href={developerPages.shopify.path}>Shopify developer</Link>.
 						</p>
 						<p className="small">
 							<Link href="/pricing">Transparent USD pricing — websites from ${pricing.rates.wordpressWebsite.amount}, care plans from ${pricing.care.tiers.basic.monthly}/mo</Link>

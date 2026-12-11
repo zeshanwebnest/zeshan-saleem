@@ -4,9 +4,9 @@ import { pricing, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-	title: "Website Project Pricing & Quotes – Zeshan Saleem",
+	title: "Website Pricing in USD & Project Quotes | Zeshan Saleem",
 	description:
-		"How Zeshan Saleem scopes and quotes WordPress, Shopify and Laravel projects, what affects the price, and how to request a quote for your website.",
+		`USD pricing for WordPress websites from $${pricing.rates.wordpressWebsite.amount}, Shopify stores from $${pricing.rates.shopifyStore.amount}, and care plans from $${pricing.care.tiers.basic.monthly}/month. See what’s included and request a project quote.`,
 	path: "/pricing",
 });
 

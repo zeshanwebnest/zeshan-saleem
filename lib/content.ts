@@ -24,7 +24,7 @@ export const profile = {
 	linkedin: "https://www.linkedin.com/in/zeshan-saleem-khiljee/",
 	resumeUrl: "/assets/resume.pdf",
 	photo: "/images/people/zeshan-saleem-blue-gold.png",
-	// Source: résumé. Used once, with context, on the About page.
+	// Source: résumé.
 	websitesDelivered: 69,
 	wordpressSites: 42,
 	shopifyStores: 19,
@@ -247,7 +247,7 @@ export const services: Service[] = [
 		name: "WordPress websites, themes and plugins",
 		seoTitle: "Custom WordPress Development Services | Zeshan Saleem",
 		seoDescription:
-			"Work with a remote WordPress developer on custom themes, plugins, and website redesigns for US businesses and teams worldwide. See examples of past projects.",
+			"Custom WordPress development for US businesses and teams worldwide. Explore website redesigns, custom themes, plugins, WooCommerce, and migration services.",
 		h1: "Custom WordPress websites, themes and plugins",
 		opening:
 			"I've worked with WordPress since 2021: building and redesigning sites, writing custom themes, and adding functionality with plugins. Tell me which of the three you need, or describe the problem and I'll suggest one.",
@@ -306,7 +306,7 @@ export const services: Service[] = [
 		name: "Shopify storefront development",
 		seoTitle: "Custom Shopify Development Services | Zeshan Saleem",
 		seoDescription:
-			"Custom Shopify themes, store setup, and product filters for US and worldwide stores. Work remotely with Zeshan Saleem to build a storefront around your catalog.",
+			"Custom Shopify development for US merchants and teams worldwide. Explore storefront development, custom themes, product filters, and app integrations.",
 		h1: "Shopify storefront development",
 		opening:
 			"I build custom Shopify themes around how your customers choose products. For EVoptix, I built a storefront from scratch, without a ready-made theme, and brought product filters onto the homepage.",
@@ -337,7 +337,7 @@ export const services: Service[] = [
 		name: "Web application development",
 		seoTitle: "Laravel Web Application Development | Zeshan Saleem",
 		seoDescription:
-			"Remote Laravel development for US and worldwide clients. Get custom admin dashboards, client portals, and APIs built around your team’s workflows and systems.",
+			"Remote Laravel development for US businesses and teams worldwide. Get custom dashboards, client portals, and APIs built around your team’s workflows.",
 		h1: "Laravel web application development",
 		opening:
 			"When a website isn't enough, I build Laravel and PHP applications to your requirements: dashboards, portals and APIs, carried through delivery, testing and fixes.",
@@ -371,6 +371,18 @@ export interface CaseImage {
 	src: StaticImageData;
 	alt: string;
 	caption?: string;
+}
+
+export interface LiveWebsiteProject {
+	kind: "live-website";
+	slug: string;
+	name: string;
+	platform?: string;
+	market?: string;
+	domain: string;
+	contribution: string;
+	liveUrl: string;
+	thumb: CaseImage;
 }
 
 export interface CaseStudy {
