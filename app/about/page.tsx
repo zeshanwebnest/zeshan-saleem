@@ -97,7 +97,7 @@ export default function AboutPage() {
 
 			<div className="container">
 				<section className="chapter" aria-labelledby="hire-heading">
-					<h2 id="hire-heading">What can you hire me for?</h2>
+					<h2 id="hire-heading">What can I build for you?</h2>
 					<div className="chapter-body">
 						<p>Clients often know they need “a website” but not which kind. These are the four I build, and how they differ:</p>
 						<dl className="kinds">
