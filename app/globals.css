@@ -1628,6 +1628,69 @@ main:focus {
 	margin-top: 6px;
 }
 
+.care-plan-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+	line-height: 1.5;
+}
+
+.care-plan-table :is(th, td) {
+	padding: 14px 16px;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+}
+
+.care-plan-table thead {
+	background: var(--panel-2);
+	color: var(--text);
+}
+
+.care-plan-table thead th:nth-child(-n + 2) {
+	width: 18%;
+}
+
+.care-plan-table tbody th {
+	color: var(--text);
+}
+
+.care-plan-table .care-plan-price {
+	color: var(--accent);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.care-plan-table .plain-list {
+	margin: 0;
+}
+
+.care-plan-table .plain-list li + li {
+	margin-top: 4px;
+}
+
+@media (min-width: 900px) {
+	.care-plan-table .plain-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4px 24px;
+		max-width: none;
+	}
+
+	.care-plan-table .plain-list li + li {
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 550px) {
+	.care-plan-table {
+		font-size: 0.875rem;
+	}
+
+	.care-plan-table :is(th, td) {
+		padding: 10px 4px;
+	}
+}
+
 .divided-list {
 	list-style: none;
 	margin: 0 0 1em;

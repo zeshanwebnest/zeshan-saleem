@@ -101,10 +101,10 @@ export default function PricingPage() {
 			<section className="section" aria-label="Monthly care plans">
 				<div className="container">
 					{pricing.care.platforms.map((platform) => (
-						<div className="chapter" key={platform.id}>
+						<div className="chapter chapter-full" key={platform.id}>
 							<h2 id={`${platform.id}-care-heading`}>{platform.name} care plans</h2>
 							<div className="chapter-body">
-								<table className="info-table" aria-labelledby={`${platform.id}-care-heading`}>
+								<table className="care-plan-table" aria-labelledby={`${platform.id}-care-heading`}>
 									<thead>
 										<tr>
 											<th scope="col">Plan</th>
@@ -116,7 +116,7 @@ export default function PricingPage() {
 										{Object.values(pricing.care.tiers).map((tier) => (
 											<tr key={tier.name}>
 												<th scope="row">{tier.name}</th>
-												<td>${tier.monthly}/mo</td>
+												<td className="care-plan-price">${tier.monthly}/mo</td>
 												<td>
 													<ul className="plain-list">
 														{tier === pricing.care.tiers.basic && <li>{platform.updates}</li>}
