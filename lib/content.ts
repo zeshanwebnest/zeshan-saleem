@@ -52,6 +52,64 @@ export const inquiryAliases: Record<string, InquiryService> = { wordpress: "word
 
 export const budgetRanges = ["Not sure yet", "Under $500", "$500 – $1,500", "$1,500 – $5,000", "Over $5,000"] as const;
 
+export const pricing = {
+	rates: {
+		wordpressWebsite: {
+			name: "WordPress business website",
+			amount: 299,
+			unit: "project",
+			included: ["WordPress setup and responsive design", "Pages and features scoped in the quote", "Pre-launch testing"],
+		},
+		shopifyStore: {
+			name: "Shopify store",
+			amount: 399,
+			unit: "project",
+			included: ["Store and theme setup", "Product and collection structure", "Storefront and checkout testing"],
+		},
+		shopifyTheme: {
+			name: "Shopify theme customization",
+			amount: 499,
+			unit: "project",
+			included: ["Changes to an existing theme", "Sections and templates scoped in the quote", "Preview and device testing"],
+		},
+		speedOptimization: {
+			name: "Speed optimization",
+			amount: 119,
+			unit: "project",
+			included: ["Performance review for WordPress or Shopify", "Agreed fixes for images, scripts, or theme code", "Speed checks before and after the work"],
+		},
+		hourly: {
+			name: "Hourly rate",
+			amount: 5,
+			unit: "hour",
+			included: ["Small tasks and fixes", "Scope and time estimate agreed up front"],
+		},
+	},
+	care: {
+		tiers: {
+			basic: {
+				name: "Basic",
+				monthly: 49,
+				included: ["Backups", "Security checks", "Uptime monitoring"],
+			},
+			growth: {
+				name: "Growth",
+				monthly: 99,
+				included: ["Everything in Basic", "Small content and design changes", "Speed checks", "Monthly report"],
+			},
+			pro: {
+				name: "Pro",
+				monthly: 199,
+				included: ["Everything in Growth", "Priority support", "More time for changes", "Conversion and SEO checks"],
+			},
+		},
+		platforms: [
+			{ id: "wordpress", name: "WordPress", updates: "WordPress core, theme, and plugin updates" },
+			{ id: "shopify", name: "Shopify", updates: "Theme and app updates where applicable" },
+		],
+	},
+} as const;
+
 /* ------------------------------------------------------------------ */
 /* Services                                                            */
 /* ------------------------------------------------------------------ */

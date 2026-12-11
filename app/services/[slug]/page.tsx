@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
-import { getCaseStudy, getService, serviceAreas, services, type CaseStudy } from "@/lib/content";
+import { getCaseStudy, getService, pricing, serviceAreas, services, type CaseStudy, type ServiceSlug } from "@/lib/content";
 import { blogPosts } from "@/lib/blog-posts";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const priceSummaries: Record<ServiceSlug, string> = {
+	"wordpress-development": `Websites from $${pricing.rates.wordpressWebsite.amount} · Care plans from $${pricing.care.tiers.basic.monthly}/mo`,
+	"shopify-development": `Stores from $${pricing.rates.shopifyStore.amount} · Theme customization from $${pricing.rates.shopifyTheme.amount} · Care plans from $${pricing.care.tiers.basic.monthly}/mo`,
+	"custom-website-development": `Projects from $${pricing.rates.wordpressWebsite.amount}`,
+	"laravel-development": `Hourly $${pricing.rates.hourly.amount}/hr · fixed quote per project`,
+};
 
 export const dynamicParams = false;
 
@@ -60,6 +67,7 @@ export default async function ServicePage({ params }: Props) {
 					/>
 					<h1>{service.h1}</h1>
 					<p className="lead">{service.opening}</p>
+					<p className="small"><Link href="/pricing">{priceSummaries[service.slug]}</Link></p>
 					<div className="actions">
 						<Link href={contactHref(service.inquiry)} className="button button-primary" data-cta="contact" data-service={service.inquiry} data-location="service-top">
 							{service.cta}

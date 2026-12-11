@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs, CtaBand, JsonLd, WorkingWithMe } from "@/components/blocks";
-import { profile } from "@/lib/content";
+import { pricing, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -77,6 +77,61 @@ export default function PricingPage() {
 					</div>
 				</div>
 			</header>
+
+			<section className="section" aria-labelledby="usd-pricing-heading">
+				<div className="container">
+					<div className="section-head">
+						<h2 id="usd-pricing-heading">Development pricing in USD</h2>
+					</div>
+					<ul className="service-directory">
+						{Object.values(pricing.rates).map((rate) => (
+							<li key={rate.name} className="service-entry">
+								<h3>{rate.name}</h3>
+								<p><strong>{rate.unit === "hour" ? `$${rate.amount}/hr` : `From $${rate.amount}`}</strong></p>
+								<ul className="plain-list">
+									{rate.included.map((item) => <li key={item}>{item}</li>)}
+								</ul>
+							</li>
+						))}
+					</ul>
+					<p className="panel-foot">Introductory pricing — final fixed quote after scope, no hidden charges. Payment via PayPal or bank transfer, milestone-based.</p>
+				</div>
+			</section>
+
+			<section className="section" aria-label="Monthly care plans">
+				<div className="container">
+					{pricing.care.platforms.map((platform) => (
+						<div className="chapter" key={platform.id}>
+							<h2 id={`${platform.id}-care-heading`}>{platform.name} care plans</h2>
+							<div className="chapter-body">
+								<table className="info-table" aria-labelledby={`${platform.id}-care-heading`}>
+									<thead>
+										<tr>
+											<th scope="col">Plan</th>
+											<th scope="col">Monthly</th>
+											<th scope="col">What’s included</th>
+										</tr>
+									</thead>
+									<tbody>
+										{Object.values(pricing.care.tiers).map((tier) => (
+											<tr key={tier.name}>
+												<th scope="row">{tier.name}</th>
+												<td>${tier.monthly}/mo</td>
+												<td>
+													<ul className="plain-list">
+														{tier === pricing.care.tiers.basic && <li>{platform.updates}</li>}
+														{tier.included.map((item) => <li key={item}>{item}</li>)}
+													</ul>
+												</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+					))}
+				</div>
+			</section>
 
 			<section className="section" aria-labelledby="factors-heading">
 				<div className="container">

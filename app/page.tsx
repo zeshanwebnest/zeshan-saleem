@@ -5,7 +5,7 @@ import ExperienceTabs from "@/components/home/ExperienceTabs";
 import { ProjectArt } from "@/components/ProjectArt";
 import WorkShowcase, { type ShowcaseProject } from "@/components/home/WorkShowcase";
 import { blogImages, blogPosts } from "@/lib/blog-posts";
-import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceAreas, serviceDirectory, services, skillGroups } from "@/lib/content";
+import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, pricing, profile, serviceAreas, serviceDirectory, services, skillGroups } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteName } from "@/lib/site";
 
@@ -71,6 +71,7 @@ export default function Home() {
 							founder: { "@id": absoluteUrl("/#person") },
 							address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
 							areaServed: serviceAreas,
+							priceRange: `$${pricing.rates.wordpressWebsite.amount}+`,
 							serviceType: ["WordPress development", "Shopify development", "Laravel development", "Custom website development"],
 							hasOfferCatalog: {
 								"@type": "OfferCatalog",
@@ -179,6 +180,9 @@ export default function Home() {
 					<div className="panel-cta">
 						<p>
 							Not sure which one you need? <strong>Describe the problem</strong> and I’ll suggest an approach.
+						</p>
+						<p className="small">
+							<Link href="/pricing">Transparent USD pricing — websites from ${pricing.rates.wordpressWebsite.amount}, care plans from ${pricing.care.tiers.basic.monthly}/mo</Link>
 						</p>
 						<Link href="/services" className="button">
 							Explore my services ↗
