@@ -58,6 +58,8 @@ export const budgetRanges = ["Not sure yet", "Under $500", "$500 – $1,500", "$
 
 export type ServiceSlug = "custom-website-development" | "wordpress-development" | "shopify-development" | "laravel-development";
 
+export const serviceAreas = ["United States", "Worldwide"];
+
 /** The six services clients can hire me for, as listed in the services directory. */
 export interface DirectoryEntry {
 	name: string;
@@ -142,6 +144,7 @@ export interface Service {
 	examples: CaseStudySlug[];
 	/** What to send with an inquiry so the first reply can be specific */
 	inquiryTips: string[];
+	processHeading: string;
 	faqs: { question: string; answer: string }[];
 	cta: string;
 }
@@ -151,9 +154,9 @@ export const services: Service[] = [
 		slug: "custom-website-development",
 		inquiry: "custom-website",
 		name: "Custom website development",
-		seoTitle: "Custom Website Development in Lahore | Zeshan Saleem",
+		seoTitle: "Custom Business Website Development | Zeshan Saleem",
 		seoDescription:
-			"Custom business websites built around your content, users and functionality by Zeshan Saleem, a Lahore web developer. See the Electric Miles website.",
+			"Custom business website development for US and worldwide clients, with responsive builds, inquiry forms, and integrations tailored to how you operate.",
 		h1: "Custom website development",
 		opening:
 			"I build business websites around what your site actually has to do: explain your products to the right people, take the right kind of inquiry, and connect to the tools your team already uses.",
@@ -171,11 +174,12 @@ export const services: Service[] = [
 		],
 		examples: ["electric-miles", "autofocuss-marketing"],
 		inquiryTips: ["Your current site, if you have one", "Who the site is for and what they should do on it", "Tools or systems the site must connect to"],
+		processHeading: "How a custom website project runs",
 		faqs: [
 			{ question: "What is the difference between a custom website and a template website?", answer: "A template website fits your content into pages someone else designed. A custom website starts from your content, your visitors and the actions you want them to take, so the structure, forms and integrations match your business instead of the template." },
 			{ question: "Which platform will my custom website use?", answer: "It depends on who edits the site. WordPress suits teams that update content often. A custom PHP build suits sites that need functionality a CMS would only get in the way of. I recommend one after hearing what the site has to do." },
 			{ question: "Can you redesign my existing website instead of starting again?", answer: "Often yes. If your content and platform still work, a redesign or a new theme is faster than a rebuild. I look at the current site first and tell you which route makes sense." },
-			{ question: "Do you work with clients outside Pakistan?", answer: "Yes. I am based in Lahore and work with clients remotely, including a law firm in Stockholm and an agency in the UK. Written briefs, shared screens and short calls are enough to run a project." },
+			{ question: "Do you work with US and international clients?", answer: "Yes. I work remotely with clients in the US and worldwide, with daily overlap during US business hours for calls and updates. Written briefs and shared previews keep work moving between calls." },
 		],
 		cta: "Discuss a custom website",
 	},
@@ -183,9 +187,9 @@ export const services: Service[] = [
 		slug: "wordpress-development",
 		inquiry: "wordpress-website",
 		name: "WordPress websites, themes and plugins",
-		seoTitle: "Custom WordPress Websites, Themes & Plugins | Zeshan Saleem",
+		seoTitle: "Custom WordPress Development Services | Zeshan Saleem",
 		seoDescription:
-			"Custom WordPress websites, redesigns, themes and plugins by Zeshan Saleem, a Lahore WordPress developer working with WordPress since 2021. See real projects.",
+			"Work with a remote WordPress developer on custom themes, plugins, and website redesigns for US businesses and teams worldwide. See examples of past projects.",
 		h1: "Custom WordPress websites, themes and plugins",
 		opening:
 			"I've worked with WordPress since 2021: building and redesigning sites, writing custom themes, and adding functionality with plugins. Tell me which of the three you need, or describe the problem and I'll suggest one.",
@@ -228,6 +232,7 @@ export const services: Service[] = [
 		],
 		examples: ["advantage", "autofocuss-marketing", "invest-loft"],
 		inquiryTips: ["Your current site URL", "What is not working today, or what you want to add", "Any pages or features that must stay as they are"],
+		processHeading: "How a WordPress project runs",
 		faqs: [
 			{ question: "Do I need a new WordPress site, a custom theme or a plugin?", answer: "A new site or redesign when the structure and design must change. A custom theme when the site works but is hard to edit or limited in layout. A plugin when the site looks right but cannot do something your business needs." },
 			{ question: "Can you work on my existing WordPress website?", answer: "Yes. I update themes, fix problems, add features and migrate sites to new hosting. I check the current site, plugins and hosting before agreeing what to change." },
@@ -241,26 +246,27 @@ export const services: Service[] = [
 		slug: "shopify-development",
 		inquiry: "shopify",
 		name: "Shopify storefront development",
-		seoTitle: "Custom Shopify Storefront Development | Zeshan Saleem",
+		seoTitle: "Custom Shopify Development Services | Zeshan Saleem",
 		seoDescription:
-			"Custom Shopify themes, product filters and store integrations by Zeshan Saleem, a Shopify developer. See the EVoptix storefront built from scratch.",
+			"Custom Shopify themes, store setup, and product filters for US and worldwide stores. Work remotely with Zeshan Saleem to build a storefront around your catalog.",
 		h1: "Shopify storefront development",
 		opening:
 			"I build custom Shopify themes around how your customers choose products. For EVoptix, I built a storefront from scratch, without a ready-made theme, and brought product filters onto the homepage.",
-		question: "Should you build a custom Shopify theme or customise the one you have?",
+		question: "Should you build a custom Shopify theme or customize the one you have?",
 		answer: [
-			"Customise your existing theme when shoppers browse a collection and open a product without much comparison. Build a custom theme when customers have to compare details or answer a few questions before they can choose, because a standard collection grid leaves them to work that out alone.",
+			"Customize your existing theme when shoppers browse a collection and open a product without much comparison. Build a custom theme when customers have to compare details or answer a few questions before they can choose, because a standard collection grid leaves them to work that out alone.",
 		],
 		included: [
 			"Custom Shopify themes built without a ready-made theme",
 			"Product discovery: filters, finders and collection browsing",
-			"Theme customisation on existing stores",
+			"Theme customization on existing stores",
 			"App, tracking and automation integrations",
 		],
 		examples: ["evoptix"],
 		inquiryTips: ["Your store URL, or a store you like", "Roughly how many products and collections you have", "Apps or tools the store must connect to"],
+		processHeading: "How a Shopify storefront project runs",
 		faqs: [
-			{ question: "Should I build a custom Shopify theme or customise my current one?", answer: "Customise your current theme when shoppers browse a collection and open a product without much comparison. Build a custom theme when customers must compare details or answer questions before choosing." },
+			{ question: "Should I build a custom Shopify theme or customize my current one?", answer: "Customize your current theme when shoppers browse a collection and open a product without much comparison. Build a custom theme when customers must compare details or answer questions before choosing." },
 			{ question: "Can product filters appear on the Shopify homepage?", answer: "Yes. On the EVoptix storefront I built homepage product filters as a custom theme section so shoppers narrow the range straight from the first screen." },
 			{ question: "Can you connect Shopify to tracking and other apps?", answer: "Yes. I integrate analytics, tracking and automation tools and test them before the store goes live." },
 			{ question: "Do I need to supply my own products and photos?", answer: "Yes. I build the storefront and its product discovery. Product data, photography and copy come from your team, and I tell you early which product data the filters need." },
@@ -271,10 +277,10 @@ export const services: Service[] = [
 		slug: "laravel-development",
 		inquiry: "web-app",
 		name: "Web application development",
-		seoTitle: "Laravel Web Application & API Development | Zeshan Saleem",
+		seoTitle: "Laravel Web Application Development | Zeshan Saleem",
 		seoDescription:
-			"Laravel and PHP web applications, admin dashboards, client portals and APIs built to your requirements by Zeshan Saleem, a Laravel developer in Lahore.",
-		h1: "Web application development",
+			"Remote Laravel development for US and worldwide clients. Get custom admin dashboards, client portals, and APIs built around your team’s workflows and systems.",
+		h1: "Laravel web application development",
 		opening:
 			"When a website isn't enough, I build Laravel and PHP applications to your requirements: dashboards, portals and APIs, carried through delivery, testing and fixes.",
 		question: "When do you need a web application rather than a website?",
@@ -284,6 +290,7 @@ export const services: Service[] = [
 		included: ["Laravel and PHP web applications", "Admin dashboards and client portals", "REST APIs and integrations", "MySQL database design", "Testing and fixes after delivery"],
 		examples: ["scout-court"],
 		inquiryTips: ["Who will use the application and what they need to do", "The data it stores and where that data comes from today", "Systems it must connect to, and any deadline"],
+		processHeading: "How a Laravel web application project runs",
 		faqs: [
 			{ question: "When do I need a web application instead of a website?", answer: "When people sign in to do work: manage records, approve steps, see data that belongs to them, or let another system read and write data through an API." },
 			{ question: "Why Laravel?", answer: "Laravel is a mature PHP framework with built-in tools for authentication, permissions, databases, queues and APIs, so the application can be built around your exact workflow." },
@@ -372,7 +379,7 @@ export const caseStudies: CaseStudy[] = [
 			"Automation and tracking integrations",
 		],
 		visible: [
-			{ title: "Charger finder", text: "Three quick questions (where, power and cable) above the catalogue, with a button to show matching chargers." },
+			{ title: "Charger finder", text: "Three quick questions (where, power and cable) above the catalog, with a button to show matching chargers." },
 			{ title: "Filters beside the products", text: "Search, brand, power, cable, maximum price and MID meter filters next to the product grid." },
 			{ title: "Product cards built for comparison", text: "Key specs, price with VAT and installation, and a compare option on each card." },
 		],
@@ -385,8 +392,8 @@ export const caseStudies: CaseStudy[] = [
 			alt: "EVoptix homepage with the charger finder and product filters above the first row of chargers",
 			caption: "The EVoptix homepage: charger finder, category buttons, filters and the first product row. Captured 7 December 2026.",
 		},
-		thumb: { src: evoptixThumb, alt: "EVoptix homepage product filters beside the charger catalogue" },
-		gallery: [{ src: evoptixFinder, alt: "EVoptix charger finder asking where the charger goes, its power and cable type", caption: "The charger finder sits directly above the catalogue." }],
+		thumb: { src: evoptixThumb, alt: "EVoptix homepage product filters beside the charger catalog" },
+		gallery: [{ src: evoptixFinder, alt: "EVoptix charger finder asking where the charger goes, its power and cable type", caption: "The charger finder sits directly above the catalog." }],
 		indexable: true,
 		role: "Shopify developer: custom theme, homepage filters and integrations",
 		roleShort: "Shopify developer",
@@ -525,7 +532,7 @@ export const caseStudies: CaseStudy[] = [
 		h1: "Invest Loft: listing and transaction features for a website marketplace",
 		intro: "Invest Loft showcases profitable online businesses for sale. I worked on the platform part-time and remotely from July 2023 to November 2026.",
 		need: "A marketplace for online businesses has to present each business clearly, support buying and selling, and stay fast and reliable as listings grow.",
-		built: ["Custom backend features for business listings and transactions", "Performance and UX optimisation", "Domains, hosting and migrations"],
+		built: ["Custom backend features for business listings and transactions", "Performance and UX optimization", "Domains, hosting and migrations"],
 		visible: [
 			{ title: "Business listings", text: "Listings that present each online business for sale." },
 			{ title: "Buy, sell and valuation paths", text: "Separate routes for buyers and sellers, and a request form for a free site valuation." },
@@ -635,7 +642,7 @@ export const experience: Experience[] = [
 		location: "Lahore, Pakistan",
 		points: [
 			"Software engineering, IT management, technical solutions and problem solving for the company's web platforms and client work.",
-			"WordPress, Shopify and PHP/Laravel development, website maintenance and performance optimisation.",
+			"WordPress, Shopify and PHP/Laravel development, website maintenance and performance optimization.",
 		],
 		tools: ["WordPress", "Shopify", "PHP", "Laravel"],
 		start: "2025-02",
@@ -678,8 +685,8 @@ export const experience: Experience[] = [
 		location: "Pakistan",
 		points: [
 			"Dynamic WordPress and PHP websites.",
-			"Shopify stores: setup, theme customisation and app integration.",
-			"Laravel web applications, with performance and UX optimisation.",
+			"Shopify stores: setup, theme customization and app integration.",
+			"Laravel web applications, with performance and UX optimization.",
 		],
 		tools: ["WordPress", "PHP", "Shopify", "Laravel"],
 		start: "2025-05",
@@ -708,7 +715,7 @@ export const experience: Experience[] = [
 		location: "Pakistan (remote)",
 		points: [
 			"Custom backend features for business listings and transactions on a platform for buying and selling profitable websites.",
-			"Performance and UX optimisation; domains, hosting and migrations.",
+			"Performance and UX optimization; domains, hosting and migrations.",
 		],
 		tools: ["WordPress", "PHP", "MySQL"],
 		start: "2023-07",
@@ -722,7 +729,7 @@ export const experience: Experience[] = [
 		period: "Sep 2021 – Sep 2022",
 		badges: [],
 		location: "Rahim Yar Khan, Pakistan",
-		points: ["WordPress development and customisation, website testing and website management."],
+		points: ["WordPress development and customization, website testing and website management."],
 		tools: ["WordPress"],
 		start: "2021-09",
 		end: "2022-09",
@@ -763,7 +770,7 @@ export const credentials = [
 export const skillGroups = [
 	{ name: "CMS & e-commerce", items: ["WordPress", "Custom themes & plugins", "WooCommerce", "Shopify", "Elementor", "Webflow", "Payment gateways"] },
 	{ name: "Languages & frameworks", items: ["PHP", "Laravel", "JavaScript", "jQuery", "HTML5", "CSS3", "Bootstrap", "REST APIs", "MySQL", "Git"] },
-	{ name: "Operations", items: ["Performance optimisation", "Technical SEO", "Website migration", "Domains & hosting", "QA & testing"] },
+	{ name: "Operations", items: ["Performance optimization", "Technical SEO", "Website migration", "Domains & hosting", "QA & testing"] },
 	{ name: "CRM & automation", items: ["GoHighLevel", "LeadBuddy", "Workflow automation", "Tracking integrations"] },
 ];
 

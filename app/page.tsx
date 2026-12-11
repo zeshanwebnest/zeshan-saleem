@@ -5,14 +5,14 @@ import ExperienceTabs from "@/components/home/ExperienceTabs";
 import { ProjectArt } from "@/components/ProjectArt";
 import WorkShowcase, { type ShowcaseProject } from "@/components/home/WorkShowcase";
 import { blogImages, blogPosts } from "@/lib/blog-posts";
-import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceDirectory, services, skillGroups } from "@/lib/content";
+import { caseStudies, companies, credentials, education, experience, getCaseStudy, getService, profile, serviceAreas, serviceDirectory, services, skillGroups } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteName } from "@/lib/site";
 
 export const metadata = pageMetadata({
-	title: "Zeshan Saleem | WordPress, Shopify & Laravel Developer",
+	title: "WordPress, Shopify & Laravel Development Services | Zeshan Saleem",
 	description:
-		"Zeshan Saleem is a web developer in Lahore building custom WordPress sites, themes and plugins, Shopify storefronts and Laravel apps for clients worldwide.",
+		`WordPress, Shopify and Laravel development services for businesses by Zeshan Saleem. Custom websites, Shopify stores and Laravel apps — ${profile.websitesDelivered} websites delivered since ${profile.since}, working remotely worldwide including the USA.`,
 	path: "/",
 });
 
@@ -70,7 +70,7 @@ export default function Home() {
 							image: absoluteUrl(profile.photo),
 							founder: { "@id": absoluteUrl("/#person") },
 							address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
-							areaServed: ["Pakistan", "Worldwide"],
+							areaServed: serviceAreas,
 							serviceType: ["WordPress development", "Shopify development", "Laravel development", "Custom website development"],
 							hasOfferCatalog: {
 								"@type": "OfferCatalog",
@@ -93,13 +93,13 @@ export default function Home() {
 							<span className="status-dot" aria-hidden="true" />
 							Open to new projects
 						</span>
-						<p className="hero-name">Zeshan Saleem · Software Engineer in Lahore</p>
+						<p className="hero-name">Zeshan Saleem · WordPress &amp; Shopify for US &amp; global clients</p>
 						<h1 id="hero-heading">
-							Custom websites, <span className="accent">storefronts</span> and web applications
+							WordPress, Shopify &amp; <span className="accent">Laravel</span> development services for businesses.
 						</h1>
 						<p className="lead">
 							I build <strong>WordPress websites, themes and plugins</strong>, develop <strong>custom Shopify stores</strong>, and create{" "}
-							<strong>Laravel web applications</strong> for businesses and agency teams.
+							<strong>Laravel web applications</strong> remotely for businesses in the US and worldwide. My schedule overlaps with US business hours daily.
 						</p>
 						<ul className="chips chips-lg" aria-label="Main tools">
 							{heroTools.map((tool) => (
@@ -111,7 +111,7 @@ export default function Home() {
 								Discuss a project
 							</a>
 							<a href={profile.resumeUrl} className="link-quiet" target="_blank" rel="noopener">
-								↓ Download my CV
+								↓ Download my résumé
 							</a>
 						</div>
 					</div>
@@ -193,9 +193,9 @@ export default function Home() {
 						Building websites <span className="dim">since {profile.since}</span>
 					</h2>
 					<p className="panel-intro">
-						Several of these roles run at the same time, so each is labelled with how I work it. The full chronology is in my{" "}
+						Several of these roles run at the same time, so each is labeled with how I work it. The full chronology is in my{" "}
 						<a href={profile.resumeUrl} target="_blank" rel="noopener">
-							CV
+							résumé
 						</a>
 						.
 					</p>

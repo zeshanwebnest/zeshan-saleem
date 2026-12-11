@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-	title: "About Zeshan Saleem | Software Engineer in Lahore",
+	title: "About Zeshan Saleem | WordPress & Shopify Developer",
 	description:
-		"Zeshan Saleem is a software engineer in Lahore building WordPress sites, themes, plugins, Shopify stores and Laravel apps since 2021. Experience and credentials.",
+		"Meet Zeshan Saleem, a freelance developer building WordPress websites, Shopify stores, and Laravel apps since 2021 for businesses in the US and worldwide.",
 	path: "/about",
 	type: "profile",
 });
@@ -29,7 +29,7 @@ const kinds = [
 	},
 	{
 		name: "A storefront",
-		text: "A Shopify store where customers find, compare and buy products. The work is mostly about how people browse your catalogue and which apps the store connects to.",
+		text: "A Shopify store where customers find, compare and buy products. The work is mostly about how people browse your catalog and which apps the store connects to.",
 		href: "/services/shopify-development",
 	},
 	{
@@ -43,7 +43,7 @@ const kinds = [
 const roles = [
 	{ when: "Ongoing", what: "WordPress developer, Advantage Advokatbyrå (Stockholm)", note: "Client project. I built the whole Swedish and English website and maintain it; it gets 7,000+ visits a month." },
 	{ when: "Ongoing", what: "Web developer, Premier Solution Hub", note: "Project-based work, taken on project by project." },
-	{ when: "Sep 2021 – Sep 2022", what: "WordPress Developer, C-Zone (Rahim Yar Khan)", note: "WordPress development and customisation, testing and site management." },
+	{ when: "Sep 2021 – Sep 2022", what: "WordPress Developer, C-Zone (Rahim Yar Khan)", note: "WordPress development and customization, testing and site management." },
 	{ when: "Jun 2023 – present", what: "Full-stack WordPress and web developer, Autofocuss Marketing", note: "Remote, ongoing. Multiple websites for the agency." },
 	{ when: "Jul 2023 – Nov 2026", what: "WordPress and web developer, Invest Loft", note: "Part-time, remote. Listing and transaction features." },
 	{ when: "Feb 2025 – present", what: "Web Software Engineer, Sxopehit", note: "My main role. Web platforms and client work." },
@@ -82,11 +82,10 @@ export default function AboutPage() {
 					<Breadcrumbs items={[{ name: "About", href: "/about" }]} />
 					<div className="about-intro">
 						<div>
-							<h1>I’m Zeshan Saleem, a software engineer based in Lahore.</h1>
+							<h1>I’m Zeshan Saleem, a WordPress and Shopify developer.</h1>
 							<p className="lead">
 								I started working on WordPress websites in {profile.since}. Since then, my work has grown to include custom themes and plugins, Shopify storefronts and
-								Laravel applications. Some clients bring me a single website to build. With Autofocuss Marketing, I’ve worked across multiple websites as part of an
-								ongoing agency relationship.
+								Laravel applications. I’m based in {profile.location} and work remotely with clients across the US and worldwide, with daily overlap during US business hours. My freelance setup keeps overhead low.
 							</p>
 						</div>
 						<figure>
@@ -135,7 +134,7 @@ export default function AboutPage() {
 						<p>
 							Since February 2025 my main role has been Web Software Engineer at Sxopehit, covering software engineering, IT management and technical solutions for the
 							company’s web platforms and client work. Alongside it, I build Laravel and PHP applications, APIs and dashboards part-time for Stellar Technologies.
-							Several of these roles run at the same time, so each one below is labelled with how I work it.
+							Several of these roles run at the same time, so each one below is labeled with how I work it.
 						</p>
 						<ol className="timeline" aria-label="Selected roles">
 							{roles.map((role) => (

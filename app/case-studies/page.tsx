@@ -26,7 +26,7 @@ export default function CaseStudiesPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Case studies", href: "/case-studies" }]} />
-					<h1>Case studies</h1>
+					<h1>Case studies &amp; client results</h1>
 					<p className="lead">
 						What each client needed, what I built myself, and what visitors can see. The wider list of sites I've worked on is in the{" "}
 						<Link href="/work#archive">website archive</Link>.

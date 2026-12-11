@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
-import { getCaseStudy, getService, services, type CaseStudy } from "@/lib/content";
+import { getCaseStudy, getService, serviceAreas, services, type CaseStudy } from "@/lib/content";
 import { blogPosts } from "@/lib/blog-posts";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
@@ -39,7 +39,7 @@ export default async function ServicePage({ params }: Props) {
 					description: service.seoDescription,
 					url: absoluteUrl(`/services/${service.slug}`),
 					provider: { "@id": absoluteUrl("/#person") },
-					areaServed: ["Pakistan", "Worldwide"],
+					areaServed: serviceAreas,
 					...(service.parts ? { hasOfferCatalog: { "@type": "OfferCatalog", name: service.h1, itemListElement: service.parts.map((part) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: part.name } })) } } : {}),
 				}}
 			/>
@@ -122,7 +122,7 @@ export default async function ServicePage({ params }: Props) {
 									</p>
 								)}
 								<Link href={contactHref(part.inquiry)} className="text-link arrow" data-cta="contact" data-service={part.inquiry} data-location={`service-${part.id}`}>
-									Discuss {part.name.charAt(0).toLowerCase() + part.name.slice(1)}
+									Discuss {part.name}
 								</Link>
 							</div>
 						</div>
@@ -146,7 +146,7 @@ export default async function ServicePage({ params }: Props) {
 			<section className="section" aria-labelledby="process-heading">
 				<div className="container">
 					<div className="chapter">
-						<h2 id="process-heading">How a {service.name.toLowerCase()} project runs</h2>
+						<h2 id="process-heading">{service.processHeading}</h2>
 						<div className="chapter-body">
 							<ol className="plain-list">
 								<li><strong>Brief.</strong> You send the goal, your current site and any deadline through the project form.</li>
@@ -156,7 +156,7 @@ export default async function ServicePage({ params }: Props) {
 								<li><strong>Launch and support.</strong> I handle the launch, then fix issues and can keep supporting the site.</li>
 							</ol>
 							<p>
-								I work from Lahore, Pakistan, with clients worldwide. Read <Link href="/about">more about me</Link> or see <Link href="/case-studies">all case studies</Link>.
+								I work remotely with clients in the US and worldwide, with daily overlap during US business hours. Read <Link href="/about">more about me</Link> or see <Link href="/case-studies">all case studies</Link>.
 							</p>
 						</div>
 					</div>

@@ -673,10 +673,6 @@ main:focus {
 	color: var(--quiet);
 }
 
-.hero-panel h1 {
-	max-width: 18ch;
-}
-
 .hero-panel .chips {
 	margin: 24px 0 28px;
 }
@@ -693,6 +689,23 @@ main:focus {
 
 	.hero-copy {
 		order: 0;
+	}
+}
+
+@media (width < 1280px) {
+	.hero-copy {
+		container-type: inline-size;
+	}
+
+	.hero-panel h1 {
+		/* Fit the longest line to the hero's text column. */
+		font-size: min(clamp(2rem, 1.3rem + 3vw, 3.25rem), 7.2cqi);
+	}
+}
+
+@media (min-width: 1280px) {
+	.hero-panel h1 {
+		width: calc(100% + var(--panel-pad) - var(--gutter) / 2);
 	}
 }
 

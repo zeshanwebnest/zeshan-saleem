@@ -31,7 +31,7 @@ export default function WorkPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Work", href: "/work" }]} />
-					<h1>Work</h1>
+					<h1>Selected work: WordPress, Shopify &amp; web apps</h1>
 					<p className="lead">
 						Projects I can explain in detail, each with its own <Link href="/case-studies">case study</Link>, followed by an archive of other client sites I have built or
 						worked on.

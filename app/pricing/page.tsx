@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
+import { Breadcrumbs, CtaBand, JsonLd, WorkingWithMe } from "@/components/blocks";
 import { profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -29,16 +29,16 @@ const faqs = [
 		answer: "It depends on the number of pages, how ready your content is and the number of revisions. You'll get a timeline with the quote.",
 	},
 	{
-		question: "Do you work with clients outside Pakistan?",
-		answer: "Yes. I'm based in Lahore and work with local clients and remote clients abroad.",
+		question: "Do you work with US and international clients?",
+		answer: "Yes. I work remotely with clients in the US and worldwide, with daily overlap during US business hours.",
 	},
 	{
 		question: "What should I include in my brief?",
 		answer: "Your current website if you have one, what you want the site or application to do, who will use it, any pages or features that must stay as they are and your deadline. The more specific the brief, the more accurate the quote.",
 	},
 	{
-		question: "Do you offer fixed-price quotes or hourly work?",
-		answer: "That depends on the project. Well-defined builds are usually scoped as a whole, while ongoing improvements and support can be agreed separately. I explain which option fits when I reply to your brief.",
+		question: "Do you offer fixed-price quotes?",
+		answer: "Yes. I give you a fixed quote for the agreed scope before work starts. We can agree separately on ongoing improvements or support.",
 	},
 	{
 		question: "Do you also provide support after launch?",
@@ -46,7 +46,7 @@ const faqs = [
 	},
 	{
 		question: "Can you work on a site someone else built?",
-		answer: "Yes. Redesigns, theme customisation and fixes on existing WordPress sites and Shopify stores are a regular part of my work.",
+		answer: "Yes. Redesigns, theme customization and fixes on existing WordPress sites and Shopify stores are a regular part of my work.",
 	},
 ];
 
@@ -95,6 +95,8 @@ export default function PricingPage() {
 				</div>
 				</div>
 			</section>
+
+			<WorkingWithMe />
 
 			<section className="section" aria-labelledby="faq-heading">
 				<div className="container">

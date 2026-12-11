@@ -20,9 +20,9 @@ export const personSchema = {
 	image: absoluteUrl(profile.photo),
 	email: `mailto:${profile.email}`,
 	address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
-	sameAs: [profile.linkedin],
+	sameAs: [profile.linkedin, "https://github.com/zeshanwebnest"],
 	alumniOf: { "@type": "CollegeOrUniversity", name: "The Islamia University of Bahawalpur" },
-	knowsAbout: ["WordPress", "WordPress theme development", "WordPress plugin development", "Shopify", "Laravel", "PHP", "MySQL"],
+	knowsAbout: ["WordPress", "WordPress theme development", "WordPress plugin development", "Shopify", "WooCommerce", "Laravel", "PHP", "MySQL", "GoHighLevel", "Technical SEO"],
 };
 
 /* ---------- Breadcrumbs ---------- */
@@ -211,11 +211,32 @@ export function ContactSection({
 								zeshan-saleem-khiljee
 							</a>
 						</li>
-						<li>Based in Lahore, Pakistan, working with local and remote clients.</li>
+						<li>Available for US and worldwide projects.</li>
 					</ul>
 				</div>
 				<div className="form-surface">
 					<ContactForm location={location} headingId={`${id}-heading`} defaultService={defaultService} />
+				</div>
+			</div>
+		</section>
+	);
+}
+
+export function WorkingWithMe() {
+	return (
+		<section className="section" aria-labelledby="working-with-me-heading">
+			<div className="container">
+				<div className="chapter">
+					<h2 id="working-with-me-heading">Working with me</h2>
+					<div className="chapter-body">
+						<ul className="divided-list">
+							<li>My schedule overlaps with US business hours daily, from Eastern to Pacific time, for calls and updates.</li>
+							<li>I reply within 24 hours on business days.</li>
+							<li>You get a fixed quote before work starts and pay by milestone via PayPal or bank transfer.</li>
+							<li>You own your website, domain, and code. I work on a staging site or preview so you can review changes before launch.</li>
+							<li>A contract or NDA is available on request.</li>
+						</ul>
+					</div>
 				</div>
 			</div>
 		</section>

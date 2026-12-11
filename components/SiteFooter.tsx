@@ -12,7 +12,7 @@ export default function SiteFooter() {
 						Zeshan Saleem
 					</p>
 					<p>
-						{profile.role} in {profile.location}. Building client websites since {profile.since}.
+						Building websites since {profile.since}. Daily overlap with US business hours.
 					</p>
 					<p>
 						<a href={`mailto:${profile.email}`} data-location="footer">
@@ -51,7 +51,7 @@ export default function SiteFooter() {
 						</li>
 						<li>
 							<a href={profile.resumeUrl} target="_blank" rel="noopener">
-								CV (PDF)
+								résumé (PDF)
 							</a>
 						</li>
 					</ul>

@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-	return renderOgImage({ title: "About Zeshan Saleem, software engineer in Lahore" });
+	return renderOgImage({ title: "About Zeshan Saleem, WordPress & Shopify Developer" });
 }

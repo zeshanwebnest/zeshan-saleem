@@ -4,7 +4,7 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
 /** Social preview card in the site's palette. Rendered at build time for each route. */
-export function renderOgImage({ title, kicker = "Zeshan Saleem · Software Engineer in Lahore" }: { title: string; kicker?: string }) {
+export function renderOgImage({ title, kicker = "Zeshan Saleem · WordPress & Shopify Developer" }: { title: string; kicker?: string }) {
 	return new ImageResponse(
 		(
 			<div

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Breadcrumbs, ContactSection, JsonLd } from "@/components/blocks";
+import { Breadcrumbs, ContactSection, JsonLd, WorkingWithMe } from "@/components/blocks";
 import { absoluteUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -34,8 +34,7 @@ export default function ContactPage() {
 						<h2 id="include-heading">What to include in your brief</h2>
 						<div className="chapter-body">
 							<p>
-								I am a web developer based in Lahore, Pakistan, working with clients worldwide on WordPress websites, themes and plugins, Shopify storefronts and Laravel web applications.
-								A short brief is enough to start, and the more specific it is the more useful my first reply will be.
+								A short brief is enough to get started. The details below help me give you a more specific first reply.
 							</p>
 							<ul className="divided-list">
 								<li>Your current website or store URL, if you have one.</li>
@@ -50,6 +49,7 @@ export default function ContactPage() {
 					</div>
 				</div>
 			</section>
+			<WorkingWithMe />
 		</>
 	);
 }

@@ -27,7 +27,7 @@ export function pageMetadata({ title, description, path, type = "website", publi
 			description,
 			url,
 			siteName,
-			locale: "en_GB",
+			locale: "en_US",
 			type,
 			...(publishedTime ? { publishedTime } : {}),
 		},

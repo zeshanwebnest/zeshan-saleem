@@ -54,7 +54,7 @@ const rawPosts: BlogPost[] = [
 			{
 				heading: "When WordPress makes sense",
 				paragraphs: [
-					"WordPress is a content management system. It suits businesses that publish a lot of information, such as service pages, blog articles, case studies and lead forms. With plugins and a custom theme, a WordPress site can also add bookings, memberships or a simple online shop.",
+					"WordPress is a content management system. It suits businesses that publish a lot of information, such as service pages, blog articles, case studies and lead forms. With plugins and a custom theme, a WordPress site can also add bookings, memberships or a simple online store.",
 					"WordPress is open source, so the main costs are hosting, premium plugins and the developer you hire. You control the hosting and the code, which gives flexibility, but someone needs to keep plugins, themes and the server up to date.",
 				],
 			},
@@ -62,13 +62,13 @@ const rawPosts: BlogPost[] = [
 				heading: "When Shopify makes sense",
 				paragraphs: [
 					"Shopify is built for selling. Product pages, carts, checkout, payments, shipping rules and inventory are handled by the platform, so you spend less time on the technical side of ecommerce. Shopify also manages hosting and security for you.",
-					"The trade-offs are a monthly subscription and apps that add cost as your needs grow. Changing deeper store behaviour usually means working with the theme code, so plan for that if your store needs unusual features.",
+					"The trade-offs are a monthly subscription and apps that add cost as your needs grow. Changing deeper store behavior usually means working with the theme code, so plan for that if your store needs unusual features.",
 				],
 			},
 			{
 				heading: "How to make the decision",
 				paragraphs: [
-					"Ask three questions. Do you mainly sell products online? Do you need many content and SEO pages? How much technical maintenance can you handle? If you sell products and want a simple setup, Shopify is usually the faster start. If your business depends on content, services and enquiries, WordPress is often the better base.",
+					"Ask three questions. Do you mainly sell products online? Do you need many content and SEO pages? How much technical maintenance can you handle? If you sell products and want a simple setup, Shopify is usually the faster start. If your business depends on content, services and inquiries, WordPress is often the better base.",
 					"Many businesses use both. WordPress runs the main website and blog, and a Shopify store handles products and checkout. The two can be linked so customers move between them without noticing.",
 				],
 			},
@@ -88,7 +88,7 @@ const rawPosts: BlogPost[] = [
 			{
 				heading: "Start with the theme and your brand",
 				paragraphs: [
-					"Choose a theme that fits your product type, then adjust colours, fonts and spacing in the theme editor so they match your brand. Keep the number of fonts and colours small, because a consistent look builds trust.",
+					"Choose a theme that fits your product type, then adjust colors, fonts and spacing in the theme editor so they match your brand. Keep the number of fonts and colors small, because a consistent look builds trust.",
 					"Upload logos at the right size and check the header on a phone before changing anything else. Most shoppers browse on mobile, so the mobile layout should be right first.",
 				],
 			},
@@ -164,7 +164,7 @@ const rawPosts: BlogPost[] = [
 				heading: "Avoid losing your domain",
 				paragraphs: [
 					"Domains expire if they are not renewed. Keep the registration in an account you control, use a business email address for it, and turn on auto-renewal.",
-					"An expired domain can take your website and your business email offline at the same time. Check the expiry date of every domain you own, and make sure the contact details on the registration are current, because important notices go there.",
+					"An expired domain can take your website and your business email offline at the same time. Check the expiration date of every domain you own, and make sure the contact details on the registration are current, because important notices go there.",
 				],
 			},
 			{
@@ -185,7 +185,7 @@ const rawPosts: BlogPost[] = [
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
 		readMinutes: 4,
-		intro: "Launching a website without testing it is a common reason for lost enquiries and frustrated customers. A short, consistent quality assurance (QA) process catches most problems before visitors do. The checklist below covers what to test and how.",
+		intro: "Launching a website without testing it is a common reason for lost inquiries and frustrated customers. A short, consistent quality assurance (QA) process catches most problems before visitors do. The checklist below covers what to test and how.",
 		sections: [
 			{
 				heading: "Test on real devices and browsers",
@@ -224,8 +224,8 @@ const rawPosts: BlogPost[] = [
 			{
 				heading: "What a ready-made theme gives you",
 				paragraphs: [
-					"A ready-made theme from the Shopify Theme Store gives you tested layouts for the homepage, collections, product pages and cart. You can change colours, fonts, images and section order in the theme editor without writing code, and the theme developer handles many updates.",
-					"For a store with a straightforward catalogue, where customers browse a collection and open a product, this is usually the fastest and most affordable start. Spend the budget on product photos and clear product descriptions instead.",
+					"A ready-made theme from the Shopify Theme Store gives you tested layouts for the homepage, collections, product pages and cart. You can change colors, fonts, images and section order in the theme editor without writing code, and the theme developer handles many updates.",
+					"For a store with a straightforward catalog, where customers browse a collection and open a product, this is usually the fastest and most affordable start. Spend the budget on product photos and clear product descriptions instead.",
 				],
 			},
 			{
@@ -241,7 +241,7 @@ const rawPosts: BlogPost[] = [
 				heading: "A worked example: EVoptix",
 				paragraphs: [
 					"EVoptix sells home and workplace EV chargers. Choosing a charger depends on details such as where it will be installed, its power and its cable type, so a plain product grid would leave shoppers to work this out themselves.",
-					"I built the EVoptix storefront from scratch, without a ready-made theme, and brought the products and product filters onto the homepage. Today the homepage asks three quick questions above the catalogue and shows filters for brand, power, cable and price beside the products, so a shopper can narrow the range without leaving the first page.",
+					"I built the EVoptix storefront from scratch, without a ready-made theme, and brought the products and product filters onto the homepage. Today the homepage asks three quick questions above the catalog and shows filters for brand, power, cable and price beside the products, so a shopper can narrow the range without leaving the first page.",
 					"This kind of guided browsing is where a custom theme earns its cost. For a handful of similar products, a ready-made theme with good photography would usually do the job.",
 				],
 			},
@@ -250,7 +250,7 @@ const rawPosts: BlogPost[] = [
 				paragraphs: [
 					"List the questions customers ask before they buy, and the product details they compare. If those fit into a standard product page, start with a ready-made theme.",
 					"Collect two or three stores whose browsing you like, and note what you like about each. Count your products and collections, and list the apps and tools the store must connect to, such as tracking, reviews or a CRM.",
-					"With that list, a developer can tell you whether customising an existing theme is enough or a custom theme is the better investment.",
+					"With that list, a developer can tell you whether customizing an existing theme is enough or a custom theme is the better investment.",
 				],
 			},
 		],
@@ -264,7 +264,7 @@ const newPosts: BlogPost[] = [
 		service: "wordpress-development",
 		title: "WordPress Redesign, Rebuild or Migration: Which Does Your Site Need?",
 		description: "How to tell whether your WordPress site needs a redesign, a rebuild on a custom theme, or a migration to new hosting, with a checklist to bring to a developer.",
-		keywords: ["WordPress redesign", "WordPress redesign developer Lahore", "custom WordPress theme developer Pakistan", "WordPress migration", "redesign WordPress website"],
+		keywords: ["WordPress redesign", "remote WordPress redesign developer", "custom WordPress theme developer", "WordPress migration", "redesign WordPress website"],
 		date: "2026-12-07",
 		dateLabel: "7 December 2026",
 		readMinutes: 0,
@@ -333,7 +333,7 @@ const newPosts: BlogPost[] = [
 		date: "2026-12-07",
 		dateLabel: "7 December 2026",
 		readMinutes: 0,
-		intro: "Most Shopify stores keep filters on collection pages. For some catalogues, moving filtering onto the homepage gets shoppers to the right product faster. This guide explains when that is worth doing and how to plan it so it stays fast and easy to maintain.",
+		intro: "Most Shopify stores keep filters on collection pages. For some catalogs, moving filtering onto the homepage gets shoppers to the right product faster. This guide explains when that is worth doing and how to plan it so it stays fast and easy to maintain.",
 		sections: [
 			{
 				heading: "When homepage filters make sense",
@@ -341,13 +341,13 @@ const newPosts: BlogPost[] = [
 				bullets: [
 					"Products differ by a few technical attributes, such as size, power, compatibility or material.",
 					"Customers often ask which product suits their situation before they buy.",
-					"The catalogue is small to medium, so showing products straight away is practical.",
+					"The catalog is small to medium, so showing products straight away is practical.",
 				],
 			},
 			{
 				heading: "When they don't",
 				paragraphs: [
-					"If shoppers mostly browse by style or mood, as in fashion or gifts, large images and curated collections usually work better than filters. If the catalogue runs to thousands of products, a search-led homepage with filters on collection pages is often clearer.",
+					"If shoppers mostly browse by style or mood, as in fashion or gifts, large images and curated collections usually work better than filters. If the catalog runs to thousands of products, a search-led homepage with filters on collection pages is often clearer.",
 				],
 			},
 			{
@@ -359,7 +359,7 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "An example: the EVoptix storefront",
 				paragraphs: [
-					"EVoptix sells home and workplace EV chargers. I built its Shopify storefront from scratch, without a ready-made theme, and brought the products and filters onto the homepage. Today the homepage opens with a short charger finder that asks where the charger will go, its power and its cable type, and the catalogue below has filters for brand, power, cable, maximum price and MID meter beside the products.",
+					"EVoptix sells home and workplace EV chargers. I built its Shopify storefront from scratch, without a ready-made theme, and brought the products and filters onto the homepage. Today the homepage opens with a short charger finder that asks where the charger will go, its power and its cable type, and the catalog below has filters for brand, power, cable, maximum price and MID meter beside the products.",
 					"For a product where the wrong choice is costly, that layout lets a shopper narrow the range without leaving the first page.",
 				],
 			},
@@ -380,7 +380,7 @@ const newPosts: BlogPost[] = [
 		service: "laravel-development",
 		title: "Planning a Laravel Dashboard: What to Prepare Before You Hire a Developer",
 		description: "What to decide before building a Laravel admin dashboard or client portal: users and roles, data, integrations and delivery stages, so your quote is accurate.",
-		keywords: ["Laravel dashboard developer", "freelance Laravel dashboard developer Pakistan", "Laravel admin panel development", "custom Laravel application", "Laravel API development"],
+		keywords: ["Laravel dashboard developer", "freelance Laravel dashboard developer", "Laravel admin panel development", "custom Laravel application", "Laravel API development"],
 		date: "2026-12-07",
 		dateLabel: "7 December 2026",
 		readMinutes: 0,
@@ -434,7 +434,7 @@ const newPosts: BlogPost[] = [
 		service: "wordpress-development",
 		title: "How to Hire a WordPress Developer: What to Check Before You Commit",
 		description: "How to hire a WordPress developer: what to ask, what to look for in past work, how to write a brief and which warning signs to watch for before you agree.",
-		keywords: ["hire WordPress developer", "freelance WordPress developer", "WordPress developer Pakistan", "WordPress developer Lahore", "how to hire a WordPress developer"],
+		keywords: ["hire WordPress developer", "freelance WordPress developer", "remote WordPress developer", "WordPress developer for US businesses", "how to hire a WordPress developer"],
 		date: "2026-12-09",
 		dateLabel: "9 December 2026",
 		readMinutes: 0,
@@ -461,7 +461,7 @@ const newPosts: BlogPost[] = [
 				heading: "Questions that show how a developer works",
 				paragraphs: ["Ask these before you agree on a quote. The answers matter more than the price."],
 				bullets: [
-					"Will you build a custom theme or customise an existing one, and why?",
+					"Will you build a custom theme or customize an existing one, and why?",
 					"How will my team edit pages after launch without breaking the layout?",
 					"Where will the site be hosted, and who owns the domain, hosting account and code?",
 					"How do you test before launch, and how do you handle bugs afterwards?",
@@ -487,7 +487,7 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "Working with a developer in another country",
 				paragraphs: [
-					"Remote work is normal for websites. What matters is clear written communication, a shared place for files and feedback, and agreed milestones. I am based in Lahore, Pakistan, and work with clients abroad on exactly that basis.",
+					"Remote work is normal for websites. What matters is clear written communication, a shared place for files and feedback, and agreed milestones. I work this way with clients in the US and worldwide, with daily overlap during US business hours.",
 				],
 			},
 		],
@@ -540,7 +540,7 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "When a custom theme is not needed",
 				paragraphs: [
-					"If shoppers browse a collection and open a product without much comparison, a ready-made theme with careful customisation is usually enough. The guide on custom versus ready-made themes explains how to decide.",
+					"If shoppers browse a collection and open a product without much comparison, a ready-made theme with careful customization is usually enough. The guide on custom versus ready-made themes explains how to decide.",
 				],
 			},
 		],
@@ -603,12 +603,12 @@ const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
 		category: "WordPress",
 		keyPoints: [
 			"Choose Shopify if selling products online is the main job of the site.",
-			"Choose WordPress if your business depends on content, service pages and enquiries.",
-			"Many businesses use both: WordPress for the main site, Shopify for the shop.",
+			"Choose WordPress if your business depends on content, service pages and inquiries.",
+			"Many businesses use both: WordPress for the main site, Shopify for the store.",
 		],
 		faqs: [
 			{ question: "Is WordPress or Shopify cheaper?", answer: "WordPress software is free, but you pay for hosting, premium plugins and maintenance. Shopify charges a monthly subscription that includes hosting and security, plus the cost of any apps. The cheaper option depends on how much of the technical work you want handled for you." },
-			{ question: "Can I sell products on WordPress?", answer: "Yes. WooCommerce adds a full online shop to WordPress. It suits businesses that want content and a shop on one site and are happy to manage hosting and updates." },
+			{ question: "Can I sell products on WordPress?", answer: "Yes. WooCommerce adds a full online store to WordPress. It suits businesses that want content and a store on one site and are happy to manage hosting and updates." },
 		],
 	},
 	"shopify-store-customization-guide": {
@@ -619,7 +619,7 @@ const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
 			"Make deeper code changes on a duplicate theme and test them before publishing.",
 		],
 		faqs: [
-			{ question: "Can I customize a Shopify theme without code?", answer: "Yes. The theme editor lets you change colours, fonts, images and section order without code. Custom layouts and features beyond the theme's sections usually need changes to the theme files." },
+			{ question: "Can I customize a Shopify theme without code?", answer: "Yes. The theme editor lets you change colors, fonts, images and section order without code. Custom layouts and features beyond the theme's sections usually need changes to the theme files." },
 		],
 		caseStudy: "evoptix",
 	},
@@ -653,18 +653,18 @@ const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
 			"Check titles, links, image alt text, SSL and redirects from old pages.",
 		],
 		faqs: [
-			{ question: "What should I test first before launching a website?", answer: "Test the actions that make you money or bring enquiries: contact forms, quote requests, checkout and payment. Then check layout on phones, page titles, broken links and redirects." },
+			{ question: "What should I test first before launching a website?", answer: "Test the actions that make you money or bring inquiries: contact forms, quote requests, checkout and payment. Then check layout on phones, page titles, broken links and redirects." },
 		],
 	},
 	"custom-shopify-theme-vs-ready-made-theme": {
 		category: "Shopify",
 		keyPoints: [
-			"A ready-made theme is the fastest, most affordable start for a straightforward catalogue.",
+			"A ready-made theme is the fastest, most affordable start for a straightforward catalog.",
 			"A custom theme pays off when customers need to compare details or answer questions before choosing.",
 			"List customer questions, compared details, product count and required integrations before deciding.",
 		],
 		faqs: [
-			{ question: "How much more does a custom Shopify theme cost?", answer: "A custom theme costs more up front because layouts and features are built for your store rather than configured. The difference depends on the number of page templates and custom features, so ask for a quote based on your catalogue and requirements." },
+			{ question: "How much more does a custom Shopify theme cost?", answer: "A custom theme costs more up front because layouts and features are built for your store rather than configured. The difference depends on the number of page templates and custom features, so ask for a quote based on your catalog and requirements." },
 			{ question: "Can I switch from a ready-made theme to a custom theme later?", answer: "Yes. Products, collections, customers and orders stay in Shopify, so a new theme can be built and tested on a duplicate before you publish it." },
 		],
 		caseStudy: "evoptix",
@@ -717,7 +717,7 @@ const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
 			"Apps, tracking and checkout are tested before the new theme goes live.",
 		],
 		faqs: [
-			{ question: "How is a custom Shopify theme different from a ready-made one?", answer: "A ready-made theme gives you pre-built layouts to customise. A custom theme is built from your content and shopper decisions, so the sections and product pages fit how your store sells." },
+			{ question: "How is a custom Shopify theme different from a ready-made one?", answer: "A ready-made theme gives you pre-built layouts to customize. A custom theme is built from your content and shopper decisions, so the sections and product pages fit how your store sells." },
 			{ question: "What do I need to prepare before a custom Shopify theme?", answer: "Your products with consistent options, tags or metafields, the collections you want, the apps and tracking the store uses and examples of stores whose layout you like." },
 		],
 		caseStudy: "evoptix",
@@ -730,7 +730,7 @@ const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
 			"Add caching last, then re-test to see what helped.",
 		],
 		faqs: [
-			{ question: "What makes a WordPress site slow?", answer: "The most common causes are slow or overloaded hosting, large unoptimised images, too many or heavy plugins, a bloated theme and missing caching." },
+			{ question: "What makes a WordPress site slow?", answer: "The most common causes are slow or overloaded hosting, large unoptimized images, too many or heavy plugins, a bloated theme and missing caching." },
 			{ question: "Will a caching plugin fix a slow WordPress site?", answer: "Caching helps, but it cannot fix a slow server, oversized images or heavy theme code. Fix those first, then add caching." },
 		],
 	},

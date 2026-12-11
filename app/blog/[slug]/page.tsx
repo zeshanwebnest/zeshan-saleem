@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
 							articleSection: post.category,
 							keywords: post.keywords.join(", "),
 							wordCount: post.readMinutes * 220,
-							inLanguage: "en",
+							inLanguage: "en-US",
 							author: { "@type": "Person", "@id": absoluteUrl("/#person"), name: profile.name, url: absoluteUrl("/about") },
 							publisher: { "@type": "Person", "@id": absoluteUrl("/#person"), name: profile.name },
 						},
@@ -171,7 +171,7 @@ export default async function BlogPostPage({ params }: Props) {
 							<Image src={profile.photo} alt="" width={64} height={64} />
 							<p>
 								<strong>Written by {profile.name}</strong>
-								Software engineer in Lahore, building WordPress sites, Shopify stores and Laravel applications for clients since {profile.since}.{" "}
+								Freelance WordPress, Shopify, and Laravel developer for clients in the US and worldwide. Building websites since {profile.since}.{" "}
 								<Link href="/about">About me</Link>
 							</p>
 						</div>

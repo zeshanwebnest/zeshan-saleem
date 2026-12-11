@@ -244,10 +244,12 @@ export default function ContactForm({ defaultService = "", location, headingId }
 			<input ref={sourcePageRef} type="hidden" name="source_page" defaultValue="" />
 
 			<div className="form-actions">
-				<button type="submit" className="button button-primary" disabled={pending} aria-disabled={pending}>
+				<button type="submit" className="button button-primary" disabled={pending} aria-disabled={pending} aria-describedby={`${location}-reply-time`}>
 					{pending ? "Sending…" : "Send project details"}
 				</button>
 				<p className="form-note">
+					<span id={`${location}-reply-time`}>Usually replies within 24 hours (Mon-Sat).</span>
+					<br />
 					Prefer email? Write to{" "}
 					<a href={`mailto:${profile.email}`} data-location={`form-${location}`}>
 						{profile.email}

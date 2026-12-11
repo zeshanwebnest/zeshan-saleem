@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
 	title: "Web Development Services: WordPress, Shopify, Laravel",
 	description:
-		"Custom websites, WordPress sites, themes and plugins, Shopify storefronts and Laravel web apps by Zeshan Saleem. Find out which service your project needs.",
+		"Explore freelance web development services for US and worldwide businesses, including custom websites, WordPress, Shopify storefronts, and Laravel apps.",
 	path: "/services",
 });
 
@@ -36,8 +36,8 @@ export default function ServicesPage() {
 			<header className="page-header">
 				<div className="container">
 					<Breadcrumbs items={[{ name: "Services", href: "/services" }]} />
-					<h1>Services</h1>
-					<p className="lead">I am a web developer in Lahore, Pakistan, working with clients worldwide. These are the services clients hire me for: custom websites, WordPress websites, themes and plugins, Shopify storefronts and Laravel web applications. Each links to a page that answers the main buying question and shows related work.</p>
+					<h1>Web development services for US &amp; worldwide clients</h1>
+					<p className="lead">I build custom business websites, WordPress sites, themes and plugins, Shopify storefronts, and Laravel applications. Explore each service to see what it includes and browse related work.</p>
 				</div>
 			</header>
 
