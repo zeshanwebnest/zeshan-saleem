@@ -15,8 +15,8 @@ export interface DeveloperLanding {
 }
 
 const { wordpressWebsite, shopifyStore, shopifyTheme, speedOptimization, hourly } = pricing.rates;
-const { basic, growth, pro } = pricing.care.tiers;
-const carePrices = `$${basic.monthly}/$${growth.monthly}/$${pro.monthly} per month`;
+const { growth, pro } = pricing.care.tiers;
+const carePrices = `$${growth.monthly}/month for Growth and $${pro.monthly}/month for Pro`;
 
 const commonFaqs = [
 	{ question: "Do you work during US business hours?", answer: `I work remotely from ${profile.location} and overlap with US business hours daily. I schedule calls with clients across US time zones and share written updates between calls.` },
@@ -97,7 +97,7 @@ const shopifyProjects = [
 export const developerPages = {
 	wordpress: {
 		path: "/wordpress-developer",
-		priceSummary: `Websites from $${wordpressWebsite.amount} · Care plans from $${basic.monthly}/mo · Small fixes $${hourly.amount}/hr (USD)`,
+		priceSummary: `Websites from $${wordpressWebsite.amount} · Care plans from $${growth.monthly}/mo · Small fixes $${hourly.amount}/hr (USD)`,
 		portfolioSummary: `I’ve completed ${profile.websitesDelivered} websites, including ${profile.wordpressSites} WordPress sites. The examples below include ${premierSolutionHubProjects.length} projects I built for the US market through Premier Solution Hub, along with work for international clients.`,
 		guideSlugs: ["wordpress-redesign-vs-rebuild-vs-migration", "wordpress-website-maintenance-checklist", "why-is-my-wordpress-site-slow"],
 		service: {
@@ -131,7 +131,7 @@ export const developerPages = {
 	},
 	shopify: {
 		path: "/shopify-developer",
-		priceSummary: `Stores from $${shopifyStore.amount} · Theme customization from $${shopifyTheme.amount} · Care plans from $${basic.monthly}/mo · Speed optimization from $${speedOptimization.amount} (USD)`,
+		priceSummary: `Stores from $${shopifyStore.amount} · Theme customization from $${shopifyTheme.amount} · Care plans from $${growth.monthly}/mo · Speed optimization from $${speedOptimization.amount} (USD)`,
 		portfolioSummary: `I’ve completed ${profile.shopifyStores} Shopify store projects. The EVoptix case study shows how I built the storefront and its homepage product filters.`,
 		guideSlugs: ["custom-shopify-theme-vs-ready-made-theme", "shopify-homepage-product-filters", "how-a-custom-shopify-theme-is-built"],
 		service: {

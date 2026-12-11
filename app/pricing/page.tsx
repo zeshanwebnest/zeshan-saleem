@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
 	title: "Website Pricing in USD & Project Quotes | Zeshan Saleem",
 	description:
-		`USD pricing for WordPress websites from $${pricing.rates.wordpressWebsite.amount}, Shopify stores from $${pricing.rates.shopifyStore.amount}, and care plans from $${pricing.care.tiers.basic.monthly}/month. See what’s included and request a project quote.`,
+		`USD pricing for WordPress websites from $${pricing.rates.wordpressWebsite.amount}, Shopify stores from $${pricing.rates.shopifyStore.amount}, and care plans from $${pricing.care.tiers.growth.monthly}/month. See what’s included and request a project quote.`,
 	path: "/pricing",
 });
 
@@ -119,7 +119,7 @@ export default function PricingPage() {
 												<td className="care-plan-price">${tier.monthly}/mo</td>
 												<td>
 													<ul className="plain-list">
-														{tier === pricing.care.tiers.basic && <li>{platform.updates}</li>}
+														{tier === pricing.care.tiers.growth && <li>{platform.updates}</li>}
 														{tier.included.map((item) => <li key={item}>{item}</li>)}
 													</ul>
 												</td>

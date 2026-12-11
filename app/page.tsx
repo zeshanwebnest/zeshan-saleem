@@ -182,7 +182,7 @@ export default function Home() {
 							See my rates and recent work as a <Link href={developerPages.wordpress.path}>WordPress developer</Link> or <Link href={developerPages.shopify.path}>Shopify developer</Link>.
 						</p>
 						<p className="small">
-							<Link href="/pricing">Transparent USD pricing — websites from ${pricing.rates.wordpressWebsite.amount}, care plans from ${pricing.care.tiers.basic.monthly}/mo</Link>
+							<Link href="/pricing">Transparent USD pricing — websites from ${pricing.rates.wordpressWebsite.amount}, care plans from ${pricing.care.tiers.growth.monthly}/mo</Link>
 						</p>
 						<Link href="/services" className="button">
 							Explore my services ↗

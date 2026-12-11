@@ -6,8 +6,8 @@ import { developerPages, type DeveloperLanding } from "@/lib/developer-pages";
 import { absoluteUrl } from "@/lib/site";
 
 const priceSummaries: Record<ServiceSlug, string> = {
-	"wordpress-development": `Websites from $${pricing.rates.wordpressWebsite.amount} · Care plans from $${pricing.care.tiers.basic.monthly}/mo`,
-	"shopify-development": `Stores from $${pricing.rates.shopifyStore.amount} · Theme customization from $${pricing.rates.shopifyTheme.amount} · Care plans from $${pricing.care.tiers.basic.monthly}/mo`,
+	"wordpress-development": `Websites from $${pricing.rates.wordpressWebsite.amount} · Care plans from $${pricing.care.tiers.growth.monthly}/mo`,
+	"shopify-development": `Stores from $${pricing.rates.shopifyStore.amount} · Theme customization from $${pricing.rates.shopifyTheme.amount} · Care plans from $${pricing.care.tiers.growth.monthly}/mo`,
 	"custom-website-development": `Projects from $${pricing.rates.wordpressWebsite.amount}`,
 	"laravel-development": `Hourly $${pricing.rates.hourly.amount}/hr · fixed quote per project`,
 };

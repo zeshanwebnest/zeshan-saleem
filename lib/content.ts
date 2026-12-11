@@ -87,15 +87,10 @@ export const pricing = {
 	},
 	care: {
 		tiers: {
-			basic: {
-				name: "Basic",
-				monthly: 49,
-				included: ["Backups", "Security checks", "Uptime monitoring"],
-			},
 			growth: {
 				name: "Growth",
 				monthly: 99,
-				included: ["Everything in Basic", "Small content and design changes", "Speed checks", "Monthly report"],
+				included: ["Backups", "Security checks", "Uptime monitoring", "Small content and design changes", "Speed checks", "Monthly report"],
 			},
 			pro: {
 				name: "Pro",
