@@ -23,7 +23,7 @@ export const profile = {
 	phone: "+92 309 0155045",
 	linkedin: "https://www.linkedin.com/in/zeshan-saleem-khiljee/",
 	resumeUrl: "/assets/resume.pdf",
-	photo: "/images/people/zeshan-saleem.jpg",
+	photo: "/images/people/zeshan-saleem-blue-gold.png",
 	// Source: résumé. Used once, with context, on the About page.
 	websitesDelivered: 69,
 	wordpressSites: 42,
