@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
 import { profile, serviceDirectory } from "@/lib/content";
+import { developerPages } from "@/lib/developer-pages";
 
 export default function SiteFooter() {
 	return (
@@ -27,6 +28,9 @@ export default function SiteFooter() {
 							<li key={entry.name}>
 								<Link href={entry.href}>{entry.name}</Link>
 							</li>
+						))}
+						{Object.values(developerPages).map((page) => (
+							<li key={page.path}><Link href={page.path}>{page.service.name}</Link></li>
 						))}
 					</ul>
 				</nav>

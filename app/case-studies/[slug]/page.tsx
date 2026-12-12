@@ -6,6 +6,7 @@ import { Breadcrumbs, CaseList, CtaBand, JsonLd, TypeCover } from "@/components/
 import { hasProjectArt, ProjectArt } from "@/components/ProjectArt";
 import { blogPosts } from "@/lib/blog-posts";
 import { caseStudies, getCaseStudy, getService } from "@/lib/content";
+import { getDeveloperPage } from "@/lib/developer-pages";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -29,6 +30,7 @@ export default async function CaseStudyPage({ params }: Props) {
 	const project = getCaseStudy((await params).slug);
 	if (!project) notFound();
 	const service = getService(project.service)!;
+	const developer = getDeveloperPage(project.service);
 	const others = caseStudies.filter((item) => item.slug !== project.slug && item.featured).slice(0, 2);
 	const url = absoluteUrl(`/case-studies/${project.slug}`);
 	const guides = blogPosts.filter((post) => post.caseStudy === project.slug || post.service === project.service).slice(0, 3);
@@ -230,7 +232,8 @@ export default async function CaseStudyPage({ params }: Props) {
 								</div>
 							))}
 							<p>
-								Related service: <Link href={`/services/${service.slug}`}>{service.name}</Link>.
+								{developer && <>See <Link href={developer.path}>my recent work as a {developer.service.name}</Link>. </>}
+								For a similar build, see <Link href="/pricing">how project pricing works</Link>.
 							</p>
 							{guides.length > 0 && (
 								<>
@@ -254,7 +257,7 @@ export default async function CaseStudyPage({ params }: Props) {
 					<CtaBand
 						title="What are you looking to build?"
 						text="The matching service will already be selected in the form, and you can change it."
-						label={service.cta}
+						label="Discuss a similar project"
 						service={service.inquiry}
 						location={`case-${project.slug}`}
 					/>

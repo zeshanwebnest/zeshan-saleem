@@ -4,7 +4,7 @@ import nycPremierLimo from "@/public/images/work/premier-solution-hub/nyc-premie
 import premierSolutionHub from "@/public/images/work/premier-solution-hub/premier-solution-hub.webp";
 import hsyHauteCouture from "@/public/images/blog/shopify-store-customization-guide.webp";
 import maziSupplements from "@/public/images/work/shopify/mazi-supplements.webp";
-import { pricing, profile, type CaseStudySlug, type LiveWebsiteProject, type Service } from "./content";
+import { pricing, profile, type CaseStudySlug, type LiveWebsiteProject, type Service, type ServiceSlug } from "./content";
 
 export interface DeveloperLanding {
 	path: string;
@@ -164,3 +164,7 @@ export const developerPages = {
 		},
 	},
 } satisfies Record<string, DeveloperLanding>;
+
+export function getDeveloperPage(service: ServiceSlug) {
+	return Object.values(developerPages).find((page) => page.service.slug === service);
+}

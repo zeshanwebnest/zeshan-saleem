@@ -97,10 +97,10 @@ export default function Home() {
 						</span>
 						<p className="hero-name">Zeshan Saleem · Freelance web developer</p>
 						<h1 id="hero-heading">
-							WordPress, Shopify &amp; <span className="accent">Laravel</span> development services for businesses.
+							WordPress, Shopify &amp; <span className="accent">Laravel</span> development services for businesses
 						</h1>
 						<p className="lead">
-							I build <strong>WordPress websites, themes, and plugins</strong>, <strong>custom Shopify stores</strong>, and <strong>Laravel web apps</strong> for US businesses and clients worldwide. I work remotely with daily overlap during US business hours.
+							I build <strong><Link href={developerPages.wordpress.path}>WordPress websites, themes, and plugins</Link></strong>, <strong><Link href={developerPages.shopify.path}>custom Shopify stores</Link></strong>, and <strong>Laravel web apps</strong> for US businesses and clients worldwide. I work remotely with daily overlap during US business hours.
 						</p>
 						<ul className="chips chips-lg" aria-label="Main tools">
 							{heroTools.map((tool) => (

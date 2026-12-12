@@ -118,8 +118,9 @@ export interface DirectoryEntry {
 	name: string;
 	description: string;
 	href: string;
-	inquiry: InquiryService;
+	service: ServiceSlug;
 	project: CaseStudySlug;
+	developerAnchor?: string;
 }
 
 export const serviceDirectory: DirectoryEntry[] = [
@@ -127,42 +128,44 @@ export const serviceDirectory: DirectoryEntry[] = [
 		name: "Custom website development",
 		description: "Business websites built around your content, your users and the functionality you need.",
 		href: "/services/custom-website-development",
-		inquiry: "custom-website",
+		service: "custom-website-development",
 		project: "electric-miles",
 	},
 	{
 		name: "Custom WordPress websites and redesigns",
 		description: "Sites your team can edit, with a clear CMS structure, and migrations where they're needed.",
 		href: "/services/wordpress-development#websites",
-		inquiry: "wordpress-website",
+		service: "wordpress-development",
 		project: "advantage",
 	},
 	{
 		name: "WordPress theme development",
 		description: "Custom templates, reusable sections and editorial controls built for your content.",
 		href: "/services/wordpress-development#themes",
-		inquiry: "wordpress-theme",
+		service: "wordpress-development",
 		project: "autofocuss-marketing",
+		developerAnchor: "WordPress theme project examples",
 	},
 	{
 		name: "WordPress plugin development",
 		description: "Custom functionality and integrations added to an existing WordPress site.",
 		href: "/services/wordpress-development#plugins",
-		inquiry: "wordpress-plugin",
+		service: "wordpress-development",
 		project: "invest-loft",
+		developerAnchor: "WordPress approach and rates",
 	},
 	{
 		name: "Shopify storefront development",
 		description: "Custom themes, product discovery and store integrations for Shopify.",
 		href: "/services/shopify-development",
-		inquiry: "shopify",
+		service: "shopify-development",
 		project: "evoptix",
 	},
 	{
 		name: "Web application development",
 		description: "Laravel and PHP applications, dashboards and APIs built to your requirements.",
 		href: "/services/laravel-development",
-		inquiry: "web-app",
+		service: "laravel-development",
 		project: "scout-court",
 	},
 ];

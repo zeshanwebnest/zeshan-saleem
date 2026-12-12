@@ -3,6 +3,7 @@ import ArchiveTabs from "@/components/ArchiveTabs";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { absoluteUrl } from "@/lib/site";
 import { archive, archiveCategories, caseStudies } from "@/lib/content";
+import { developerPages } from "@/lib/developer-pages";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -33,8 +34,8 @@ export default function WorkPage() {
 					<Breadcrumbs items={[{ name: "Work", href: "/work" }]} />
 					<h1>Selected work: WordPress, Shopify &amp; web apps</h1>
 					<p className="lead">
-						Projects I can explain in detail, each with its own <Link href="/case-studies">case study</Link>, followed by an archive of other client sites I have built or
-						worked on.
+						Browse the featured <Link href="/case-studies">case studies</Link> and the archive of client sites below. For a similar project, see my <Link href={developerPages.wordpress.path}>WordPress work and rates</Link>,{" "}
+						<Link href={developerPages.shopify.path}>Shopify store projects</Link>, or <Link href="/services/custom-website-development">custom website development services</Link>.
 					</p>
 				</div>
 			</header>

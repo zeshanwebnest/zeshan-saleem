@@ -54,13 +54,13 @@ export default async function BlogPostPage({ params }: Props) {
 							headline: post.title,
 							description: post.description,
 							datePublished: post.date,
-							dateModified: post.date,
+							dateModified: post.dateModified,
 							url,
 							mainEntityOfPage: url,
 							image: absoluteUrl(blogImages[post.slug]?.src ?? `/blog/${post.slug}/opengraph-image`),
 							articleSection: post.category,
 							keywords: post.keywords.join(", "),
-							wordCount: post.readMinutes * 220,
+							wordCount: post.wordCount,
 							inLanguage: "en-US",
 							author: { "@type": "Person", "@id": absoluteUrl("/#person"), name: profile.name, url: absoluteUrl("/about") },
 							publisher: { "@type": "Person", "@id": absoluteUrl("/#person"), name: profile.name },
@@ -135,7 +135,11 @@ export default async function BlogPostPage({ params }: Props) {
 							<section key={section.heading}>
 								<h2 id={headingId(section.heading)}>{section.heading}</h2>
 								{section.paragraphs.map((paragraph) => (
-									<p key={paragraph}>{paragraph}</p>
+									<p key={typeof paragraph === "string" ? paragraph : paragraph[0]}>
+										{typeof paragraph === "string" ? paragraph : paragraph.map((part) =>
+											typeof part === "string" ? part : <Link key={part.href} href={part.href}>{part.label}</Link>
+										)}
+									</p>
 								))}
 								{section.bullets && (
 									<ul>

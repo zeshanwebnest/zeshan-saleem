@@ -4,6 +4,7 @@ import { Breadcrumbs, CtaBand, JsonLd, personSchema } from "@/components/blocks"
 import ProjectScroller, { type ScrollerItem } from "@/components/ProjectScroller";
 import { ProjectArt } from "@/components/ProjectArt";
 import { caseStudies, credentials, education, getService, profile } from "@/lib/content";
+import { developerPages } from "@/lib/developer-pages";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -99,7 +100,10 @@ export default function AboutPage() {
 				<section className="chapter" aria-labelledby="hire-heading">
 					<h2 id="hire-heading">What can I build for you?</h2>
 					<div className="chapter-body">
-						<p>Clients often know they need “a website” but not which kind. These are the four I build, and how they differ:</p>
+						<p>
+							Here are the four kinds of projects I build. See my recent <Link href={developerPages.wordpress.path}>WordPress website projects</Link> and <Link href={developerPages.shopify.path}>Shopify store development examples</Link>.
+							{" "}Check <Link href="/pricing">starting rates and care plans</Link> before you send a brief.
+						</p>
 						<dl className="kinds">
 							{kinds.map((kind) => (
 								<div key={kind.name}>

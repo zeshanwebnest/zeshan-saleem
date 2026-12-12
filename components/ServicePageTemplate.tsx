@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { blogPosts } from "@/lib/blog-posts";
 import { getCaseStudy, getService, pricing, serviceAreas, services, type Service, type ServiceSlug } from "@/lib/content";
-import { developerPages, type DeveloperLanding } from "@/lib/developer-pages";
+import { getDeveloperPage, type DeveloperLanding } from "@/lib/developer-pages";
 import { absoluteUrl } from "@/lib/site";
 
 const priceSummaries: Record<ServiceSlug, string> = {
@@ -34,7 +34,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 	const servicePath = `/services/${service.slug}`;
 	const path = landing?.path ?? servicePath;
 	const relatedService = landing ? getService(service.slug) : undefined;
-	const relatedDeveloper = landing ? undefined : Object.values(developerPages).find((page) => page.service.slug === service.slug);
+	const relatedDeveloper = landing ? undefined : getDeveloperPage(service.slug);
 
 	const examples = service.examples
 		.map((project) => typeof project === "string" ? getCaseStudy(project) : project)
@@ -105,8 +105,8 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 							{service.answer.map((paragraph) => (
 								<p key={paragraph}>{paragraph}</p>
 							))}
-							{relatedService && <p>See what’s included in <Link href={servicePath}>{relatedService.name}</Link>.</p>}
-							{relatedDeveloper && <p>See my rates and recent work as a <Link href={relatedDeveloper.path}>{relatedDeveloper.service.name}</Link>.</p>}
+							{relatedService && <p>See <Link href={servicePath}>what’s included in {relatedService.name}</Link>.</p>}
+							{relatedDeveloper && <p>See my <Link href={relatedDeveloper.path}>rates and recent work as a {relatedDeveloper.service.name}</Link>.</p>}
 							{service.included.length > 0 && (
 								<>
 									<h3 style={{ marginTop: 28 }}>What I can deliver</h3>
@@ -240,7 +240,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 					<CtaBand
 						title="What are you looking to build?"
 						text="The service will already be selected in the form, and you can change it."
-						label={service.cta}
+						label="Send a project brief"
 						service={service.inquiry}
 						location="service-bottom"
 					/>

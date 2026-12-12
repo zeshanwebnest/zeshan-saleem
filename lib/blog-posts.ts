@@ -2,9 +2,12 @@
 
 import type { ServiceSlug } from "./content"
 
+type BlogLink = { href: `/${string}`; label: string }
+type BlogParagraph = string | [string, ...(string | BlogLink)[]]
+
 export interface BlogSection {
 	heading: string
-	paragraphs: string[]
+	paragraphs: BlogParagraph[]
 	/** Optional bullet list shown after the paragraphs */
 	bullets?: string[]
 }
@@ -32,6 +35,8 @@ export interface BlogPost {
 
 export interface EnrichedBlogPost extends BlogPost {
 	category: BlogCategory
+	wordCount: number
+	dateModified: string
 	/** Short answer-first summary shown above the article (good for readers and search snippets) */
 	keyPoints: string[]
 	faqs: BlogFaq[]
@@ -54,7 +59,11 @@ const rawPosts: BlogPost[] = [
 			{
 				heading: "When WordPress makes sense",
 				paragraphs: [
-					"WordPress is a content management system. It suits businesses that publish a lot of information, such as service pages, blog articles, case studies and lead forms. With plugins and a custom theme, a WordPress site can also add bookings, memberships or a simple online store.",
+					[
+						"WordPress is a content management system. It suits businesses that publish a lot of information, such as service pages, blog articles, case studies and lead forms. If you need bookings, memberships or a simple online store, a ",
+						{ href: "/wordpress-developer", label: "WordPress developer who builds custom sites" },
+						" can help decide what belongs in the theme and what needs a plugin.",
+					],
 					"WordPress is open source, so the main costs are hosting, premium plugins and the developer you hire. You control the hosting and the code, which gives flexibility, but someone needs to keep plugins, themes and the server up to date.",
 				],
 			},
@@ -62,14 +71,22 @@ const rawPosts: BlogPost[] = [
 				heading: "When Shopify makes sense",
 				paragraphs: [
 					"Shopify is built for selling. Product pages, carts, checkout, payments, shipping rules and inventory are handled by the platform, so you spend less time on the technical side of ecommerce. Shopify also manages hosting and security for you.",
-					"The trade-offs are a monthly subscription and apps that add cost as your needs grow. Changing deeper store behavior usually means working with the theme code, so plan for that if your store needs unusual features.",
+					[
+						"The trade-offs are a monthly subscription and apps that add cost as your needs grow. For unusual catalog layouts or shopping flows, ask a ",
+						{ href: "/shopify-developer", label: "Shopify developer familiar with theme code" },
+						" which changes can be made in the theme and which need an app.",
+					],
 				],
 			},
 			{
 				heading: "How to make the decision",
 				paragraphs: [
 					"Ask three questions. Do you mainly sell products online? Do you need many content and SEO pages? How much technical maintenance can you handle? If you sell products and want a simple setup, Shopify is usually the faster start. If your business depends on content, services and inquiries, WordPress is often the better base.",
-					"Many businesses use both. WordPress runs the main website and blog, and a Shopify store handles products and checkout. The two can be linked so customers move between them without noticing.",
+					[
+						"Many businesses use both. WordPress runs the main website and blog, and a Shopify store handles products and checkout. If you decide to use Shopify for selling, ",
+						{ href: "/blog/custom-shopify-theme-vs-ready-made-theme", label: "compare custom and ready-made Shopify themes" },
+						" before paying for one.",
+					],
 				],
 			},
 		],
@@ -89,20 +106,32 @@ const rawPosts: BlogPost[] = [
 				heading: "Start with the theme and your brand",
 				paragraphs: [
 					"Choose a theme that fits your product type, then adjust colors, fonts and spacing in the theme editor so they match your brand. Keep the number of fonts and colors small, because a consistent look builds trust.",
-					"Upload logos at the right size and check the header on a phone before changing anything else. Most shoppers browse on mobile, so the mobile layout should be right first.",
+					[
+						"Upload logos at the right size and check the header on a phone before changing anything else. If you need a layout the editor cannot produce, a ",
+						{ href: "/shopify-developer", label: "developer who customizes Shopify themes" },
+						" can review your current theme before you replace it.",
+					],
 				],
 			},
 			{
 				heading: "Improve your product pages",
 				paragraphs: [
 					"Product pages do most of the selling. Write clear titles, show photos from several angles, and list the details customers ask about first, such as size, materials, delivery time and returns.",
-					"Add reviews where you have them, and a short comparison if your range has similar products. Test each product page on a phone, because small layout problems are easy to miss on a desktop screen.",
+					[
+						"Add reviews where you have them, and a short comparison if your range has similar products. Test each product page on a phone, because small layout problems are easy to miss on a desktop screen. If shoppers need to compare several specs before opening a product, read the guide to ",
+						{ href: "/blog/shopify-homepage-product-filters", label: "planning Shopify product filters" },
+						".",
+					],
 				],
 			},
 			{
 				heading: "Customize with care",
 				paragraphs: [
-					"When the theme editor is not enough, custom sections and Liquid code can add features such as size guides, product bundles or trust badges. Make changes in a duplicate of your live theme, and keep a backup of the original files.",
+					[
+						"When the theme editor is not enough, ",
+						{ href: "/services/shopify-development", label: "custom Shopify storefront development" },
+						" can add features such as size guides and comparison sections. Make changes in a duplicate of your live theme, and keep a backup of the original files.",
+					],
 					"Test every product, cart and checkout flow after each change. Avoid installing many apps for small jobs, because every app adds scripts that can slow the store down.",
 				],
 			},
@@ -122,22 +151,38 @@ const rawPosts: BlogPost[] = [
 			{
 				heading: "Every month",
 				paragraphs: [
-					"Update WordPress core, themes and plugins. For a site that earns money, test updates on a staging copy first. After updates, check your forms, contact page and checkout if you sell online.",
-					"Review the installed plugins and remove any you no longer use. Unused plugins still carry security risks and can slow the site.",
+					[
+						"Update WordPress core, themes and plugins. For a site that earns money, test updates on a staging copy first. After updates, check your forms, contact page and checkout if you sell online. Keep a short note of what changed and which pages you checked. If the same update breaks a template more than once, a ",
+						{ href: "/wordpress-developer", label: "WordPress developer who works on existing sites" },
+						" can trace the conflict before you run the update again.",
+					],
+					"Review the installed plugins and remove any you no longer use. Before removing one, check whether a form, shortcode or scheduled task depends on it. Deactivate it on staging first and check the pages where that feature appears.",
 				],
 			},
 			{
 				heading: "Backups and security",
 				paragraphs: [
-					"Keep automatic backups, daily or weekly depending on how often the site changes, stored away from your hosting account. Test a restore at least once every quarter, because a backup you have never restored is not proven to work.",
+					[
+						"Keep automatic backups, daily or weekly depending on how often the site changes, stored away from your hosting account. Test a restore at least once every quarter, because a backup you have never restored is not proven to work. Check that the backup includes both the database and the uploaded files. If your team needs someone to own that routine, compare ",
+						{ href: "/pricing", label: "monthly WordPress care plans" },
+						" and check what the plan covers.",
+					],
 					"Use strong, unique passwords and two-factor login where possible. Limit administrator accounts to people who need them, and review failed login attempts and malware scan results.",
 				],
 			},
 			{
 				heading: "Speed and SEO",
 				paragraphs: [
-					"Compress images, check page speed on mobile, and remove scripts that do not serve a purpose. Large unused scripts are one of the most common causes of slow WordPress sites.",
-					"Check Google Search Console for broken pages and missing titles. Keep the page title, meta description and main heading unique for each important page.",
+					[
+						"Compress images, check page speed on mobile, and remove scripts that do not serve a purpose. Compare the same URL before and after changes so you can tell which fix helped. If a page still feels slow, work through the ",
+						{ href: "/blog/why-is-my-wordpress-site-slow", label: "WordPress speed checklist" },
+						" to narrow down the cause.",
+					],
+					[
+						"Check Google Search Console for broken pages and review titles on the pages that matter most. Keep the page title, meta description and main heading unique. If correcting them means editing the same template on many pages, consider whether ",
+						{ href: "/services/wordpress-development", label: "changes to your WordPress theme" },
+						" could give editors better defaults.",
+					],
 				],
 			},
 		],
@@ -157,21 +202,37 @@ const rawPosts: BlogPost[] = [
 				heading: "What a domain and hosting do",
 				paragraphs: [
 					"A domain is your address on the internet, such as yourbusiness.com. Hosting is the server space where your website files and database live. The domain points to the hosting, and the hosting serves your pages when someone visits.",
-					"The two are billed separately and can be managed by different companies, so check both accounts when you make changes.",
+					[
+						"The two are billed separately and can be managed by different companies, so check both accounts when you make changes. Keep a record of the renewal dates and which email address controls each account. If you also want someone to handle updates and backups, budget separately for ",
+						{ href: "/pricing", label: "ongoing website care" },
+						".",
+					],
 				],
 			},
 			{
 				heading: "Avoid losing your domain",
 				paragraphs: [
 					"Domains expire if they are not renewed. Keep the registration in an account you control, use a business email address for it, and turn on auto-renewal.",
-					"An expired domain can take your website and your business email offline at the same time. Check the expiration date of every domain you own, and make sure the contact details on the registration are current, because important notices go there.",
+					[
+						"An expired domain can take your website and your business email offline at the same time. Check the expiration date of every domain you own, and make sure the contact details on the registration are current. Record who can renew the domain if the primary account holder is away. Add that reminder to your ",
+						{ href: "/blog/wordpress-website-maintenance-checklist", label: "WordPress maintenance routine" },
+						".",
+					],
 				],
 			},
 			{
 				heading: "Choosing and moving hosting",
 				paragraphs: [
-					"Look for hosting that offers an SSL certificate, daily backups, a staging environment and support that responds quickly. Those features save time when something goes wrong.",
-					"When you move a WordPress site, copy the files and database together, update the site address settings, and check redirects, forms and email before you switch off the old server.",
+					[
+						"Look for hosting that offers an SSL certificate, daily backups, a staging environment and support that responds quickly. Before switching, check how you can export a backup and restore it if needed. A ",
+						{ href: "/wordpress-developer", label: "WordPress developer familiar with migrations" },
+						" can check whether your current theme and plugins will run on the new setup.",
+					],
+					[
+						"When you move a WordPress site, copy the files and database together, update the site address settings, and check redirects, forms and email before you switch off the old server. For a site that takes orders or bookings, plan how changes made during the move will carry over. See what my ",
+						{ href: "/services/wordpress-development", label: "WordPress migration and hosting work" },
+						" can include.",
+					],
 				],
 			},
 		],
@@ -191,21 +252,33 @@ const rawPosts: BlogPost[] = [
 				heading: "Test on real devices and browsers",
 				paragraphs: [
 					"Check the site on at least one Android phone, one iPhone, and a desktop browser such as Chrome and Safari. Look for text that overflows, buttons that are hard to tap, menus that do not open and images that are stretched.",
-					"Test both portrait and landscape on phones, and check the site at a tablet width as well.",
+					[
+						"Test both portrait and landscape on phones, and check the site at a tablet width as well. My ",
+						{ href: "/services", label: "web development services" },
+						" include device testing before launch.",
+					],
 				],
 			},
 			{
 				heading: "Test the important actions",
 				paragraphs: [
 					"Walk through every journey a visitor might take. Submit the contact form, sign up for a newsletter, add a product to the cart, complete a test order and click every main navigation link.",
-					"Confirm that the emails the site sends arrive in your inbox and do not land in spam.",
+					[
+						"Confirm that the emails the site sends arrive in your inbox and do not land in spam. If an important action still fails, ",
+						{ href: "/contact", label: "send me the launch issue" },
+						" with the page URL, device and steps to reproduce it.",
+					],
 				],
 			},
 			{
 				heading: "Check the details that are easy to miss",
 				paragraphs: [
 					"Look for broken links, missing alt text on images, wrong page titles, placeholder text and leftover test content. Confirm that the site uses an SSL certificate and that old addresses redirect to the new pages.",
-					"Submit the sitemap to search engines and keep a written list of fixes. Check each fix off before launch, then test the live site once more after go-live.",
+					[
+						"Submit the sitemap to search engines and keep a written list of fixes. Check each fix off before launch, then test the live site once more after go-live. Keep the checks you plan to repeat in a ",
+						{ href: "/blog/wordpress-website-maintenance-checklist", label: "post-launch maintenance checklist" },
+						".",
+					],
 				],
 			},
 		],
@@ -225,7 +298,11 @@ const rawPosts: BlogPost[] = [
 				heading: "What a ready-made theme gives you",
 				paragraphs: [
 					"A ready-made theme from the Shopify Theme Store gives you tested layouts for the homepage, collections, product pages and cart. You can change colors, fonts, images and section order in the theme editor without writing code, and the theme developer handles many updates.",
-					"For a store with a straightforward catalog, where customers browse a collection and open a product, this is usually the fastest and most affordable start. Spend the budget on product photos and clear product descriptions instead.",
+					[
+						"For a store with a straightforward catalog, where customers browse a collection and open a product, this is usually the fastest and most affordable start. If you are already running a store, a ",
+						{ href: "/shopify-developer", label: "Shopify developer who works with existing themes" },
+						" can tell you which changes your current theme can support.",
+					],
 				],
 			},
 			{
@@ -242,7 +319,11 @@ const rawPosts: BlogPost[] = [
 				paragraphs: [
 					"EVoptix sells home and workplace EV chargers. Choosing a charger depends on details such as where it will be installed, its power and its cable type, so a plain product grid would leave shoppers to work this out themselves.",
 					"I built the EVoptix storefront from scratch, without a ready-made theme, and brought the products and product filters onto the homepage. Today the homepage asks three quick questions above the catalog and shows filters for brand, power, cable and price beside the products, so a shopper can narrow the range without leaving the first page.",
-					"This kind of guided browsing is where a custom theme earns its cost. For a handful of similar products, a ready-made theme with good photography would usually do the job.",
+					[
+						"This kind of guided browsing is where a custom theme earns its cost. If your customers need the same help choosing a product, read what my ",
+						{ href: "/services/shopify-development", label: "Shopify storefront builds" },
+						" can include for product discovery.",
+					],
 				],
 			},
 			{
@@ -250,7 +331,11 @@ const rawPosts: BlogPost[] = [
 				paragraphs: [
 					"List the questions customers ask before they buy, and the product details they compare. If those fit into a standard product page, start with a ready-made theme.",
 					"Collect two or three stores whose browsing you like, and note what you like about each. Count your products and collections, and list the apps and tools the store must connect to, such as tracking, reviews or a CRM.",
-					"With that list, a developer can tell you whether customizing an existing theme is enough or a custom theme is the better investment.",
+					[
+						"With that list, a developer can tell you whether customizing an existing theme is enough or a custom theme is the better investment. If a custom build makes sense, see ",
+						{ href: "/blog/how-a-custom-shopify-theme-is-built", label: "what happens from theme brief to launch" },
+						".",
+					],
 				],
 			},
 		],
@@ -274,7 +359,11 @@ const newPosts: BlogPost[] = [
 				heading: "Three different jobs that are often called a redesign",
 				paragraphs: [
 					"A redesign changes how the site looks and how pages are laid out, but keeps the same content and usually the same technical base. It suits a site that works well but looks dated or doesn't match the brand any more.",
-					"A rebuild replaces the theme, and sometimes the page builder, with a custom theme. Content is carried across, but the code that displays it is new. It suits a site that is slow, hard to edit, or held together by plugins that fight each other.",
+					[
+						"A rebuild replaces the theme, and sometimes the page builder, with a custom theme. Content is carried across, but the code that displays it is new. My ",
+						{ href: "/services/wordpress-development", label: "WordPress development services" },
+						" cover those changes when the site is slow, hard to edit, or held together by plugins that fight each other.",
+					],
 					"A migration moves the site to new hosting or a new domain without changing how it looks. It suits a site that is fine on the surface but unreliable, slow to load from the server, or stuck with a host you want to leave.",
 				],
 			},
@@ -299,7 +388,13 @@ const newPosts: BlogPost[] = [
 			},
 			{
 				heading: "Signs you need a migration",
-				paragraphs: ["A migration is the right first step when the site itself is fine but its home is not:"],
+				paragraphs: [
+					[
+						"A migration is the right first step when the site itself is fine but its home is not. Review the ",
+						{ href: "/blog/domain-and-hosting-basics-for-wordpress", label: "domain and hosting checklist" },
+						" before you move. These are common signs it’s time to move.",
+					],
+				],
 				bullets: [
 					"The site goes down, or the server responds slowly, even when traffic is normal.",
 					"You can't get backups, staging copies or support from your current host.",
@@ -309,12 +404,22 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "An example from my own work",
 				paragraphs: [
-					"On Invest Loft, a WordPress platform for buying and selling profitable websites, the work combined all three. I built custom backend features for business listings and transactions, improved performance and UX, and looked after domains, hosting and migrations. Treating them as separate jobs made each one easier to plan and test.",
+					[
+						"On Invest Loft, a WordPress platform for buying and selling profitable websites, the work combined all three. I built custom backend features for business listings and transactions, improved performance and UX, and looked after domains, hosting and migrations. For more examples of how I scope similar work, see my ",
+						{ href: "/wordpress-developer", label: "WordPress projects and process" },
+						".",
+					],
 				],
 			},
 			{
 				heading: "What to send a developer before any of these",
-				paragraphs: ["You will get a faster and more accurate quote if you prepare:"],
+				paragraphs: [
+					[
+						"See ",
+						{ href: "/pricing", label: "what goes into a project quote" },
+						" so you know how to describe the work. The following details help a developer estimate it accurately.",
+					],
+				],
 				bullets: [
 					"Your current site address and admin access, or at least a list of the plugins and theme in use.",
 					"The three things that frustrate you most about the site today.",
@@ -347,20 +452,32 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "When they don't",
 				paragraphs: [
-					"If shoppers mostly browse by style or mood, as in fashion or gifts, large images and curated collections usually work better than filters. If the catalog runs to thousands of products, a search-led homepage with filters on collection pages is often clearer.",
+					[
+						"If shoppers mostly browse by style or mood, as in fashion or gifts, large images and curated collections usually work better than filters. If the catalog runs to thousands of products, a search-led homepage with filters on collection pages is often clearer. Before replacing the current layout, ",
+						{ href: "/blog/custom-shopify-theme-vs-ready-made-theme", label: "compare a custom Shopify theme with a ready-made one" },
+						".",
+					],
 				],
 			},
 			{
 				heading: "Choosing the filters",
 				paragraphs: [
-					"Start from the questions customers ask, not from every attribute in your product data. Three or four filters that match real buying decisions beat a long sidebar. Each filter should map to clean, consistent product data, usually product options, tags or metafields, so new products appear in the right results without manual work.",
+					[
+						"Start from the questions customers ask, not from every attribute in your product data. Three or four filters that match real buying decisions beat a long sidebar. Each filter should map to consistent product data, usually product options, tags or metafields. A ",
+						{ href: "/shopify-developer", label: "Shopify developer who builds product finders" },
+						" can check whether your current catalog already has the right data.",
+					],
 				],
 			},
 			{
 				heading: "An example: the EVoptix storefront",
 				paragraphs: [
 					"EVoptix sells home and workplace EV chargers. I built its Shopify storefront from scratch, without a ready-made theme, and brought the products and filters onto the homepage. Today the homepage opens with a short charger finder that asks where the charger will go, its power and its cable type, and the catalog below has filters for brand, power, cable, maximum price and MID meter beside the products.",
-					"For a product where the wrong choice is costly, that layout lets a shopper narrow the range without leaving the first page.",
+					[
+						"For a product where the wrong choice is costly, that layout lets a shopper narrow the range without leaving the first page. See how ",
+						{ href: "/services/shopify-development", label: "product discovery fits into a Shopify storefront build" },
+						".",
+					],
 				],
 			},
 			{
@@ -414,12 +531,27 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "Plan delivery in stages",
 				paragraphs: [
-					"Ask for the first stage to cover the smallest useful version: sign-in, one core record type and the main list and detail screens. Using it for real will change your priorities for the next stage. In my Laravel work, projects are carried through delivery, testing and fixes, and staged releases make each of those steps easier to check.",
+					[
+						"Ask for the first stage to cover the smallest useful version: sign-in, one core record type and the main list and detail screens. Using it for real will change your priorities for the next stage. In my ",
+						{ href: "/services/laravel-development", label: "Laravel application development work" },
+						", staged releases make delivery, testing and fixes easier to review.",
+					],
+					[
+						"Use the ",
+						{ href: "/blog/how-to-test-a-website-before-launch", label: "pre-launch testing checklist" },
+						" for navigation and forms, then add sign-in and permissions tests for each dashboard role.",
+					],
 				],
 			},
 			{
 				heading: "Questions to ask any Laravel developer",
-				paragraphs: ["Before you agree on a quote, ask:"],
+				paragraphs: [
+					[
+						"Review ",
+						{ href: "/pricing", label: "how project quotes are scoped" },
+						" before comparing bids. Use these questions to check what each quote covers.",
+					],
+				],
 				bullets: [
 					"How will user roles and permissions be handled?",
 					"How will the data be backed up, and who owns the code and the server?",
@@ -442,7 +574,13 @@ const newPosts: BlogPost[] = [
 		sections: [
 			{
 				heading: "Decide what kind of WordPress work you need",
-				paragraphs: ["WordPress work falls into a few different jobs, and developers are often stronger at some than others. Knowing which one you need makes your search and your brief clearer."],
+				paragraphs: [
+					[
+						"WordPress work falls into a few different jobs, and developers are often stronger at some than others. Compare the scope of ",
+						{ href: "/services/wordpress-development", label: "WordPress websites, themes and plugins" },
+						" before you write your brief.",
+					],
+				],
 				bullets: [
 					"A new website or a redesign of an existing one.",
 					"A custom theme, when the site works but is hard to edit or limited in layout.",
@@ -454,12 +592,22 @@ const newPosts: BlogPost[] = [
 				heading: "Look at real, live work",
 				paragraphs: [
 					"Ask for links to sites the developer built, not only screenshots. Open them on your phone, click through the forms and check how fast pages load. A good case study explains what the client needed, what the developer personally built and what the result was.",
-					"You can see how I describe my own work on the case studies page, including which parts I built and which I only maintained.",
+					[
+						"See how I describe ",
+						{ href: "/wordpress-developer", label: "recent WordPress client projects" },
+						", including which parts I built and which I worked on.",
+					],
 				],
 			},
 			{
 				heading: "Questions that show how a developer works",
-				paragraphs: ["Ask these before you agree on a quote. The answers matter more than the price."],
+				paragraphs: [
+					[
+						"Ask these before you agree on a quote. If you already have a site, start by deciding whether you need a ",
+						{ href: "/blog/wordpress-redesign-vs-rebuild-vs-migration", label: "WordPress redesign, rebuild or migration" },
+						".",
+					],
+				],
 				bullets: [
 					"Will you build a custom theme or customize an existing one, and why?",
 					"How will my team edit pages after launch without breaking the layout?",
@@ -471,7 +619,11 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "Write a brief that gets accurate quotes",
 				paragraphs: [
-					"A short brief with your current site, the goal of the new one, the pages or features you need and your deadline lets a developer reply with questions instead of guesses. Vague briefs produce vague quotes.",
+					[
+						"A short brief with your current site, the goal of the new one, the pages or features you need and your deadline gives a developer enough detail to ask useful questions. See ",
+						{ href: "/pricing", label: "what affects a WordPress project quote" },
+						" before you send it.",
+					],
 				],
 			},
 			{
@@ -506,7 +658,11 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "Start with how customers choose",
 				paragraphs: [
-					"Before any code is written, the useful question is what a shopper has to decide before buying. For EVoptix, chargers differ by install location, power and cable type, so the storefront was planned around those choices and not around a standard collection grid.",
+					[
+						"Before any code is written, the useful question is what a shopper has to decide before buying. For EVoptix, chargers differ by install location, power and cable type. I used those choices to plan the storefront. See more of my ",
+						{ href: "/shopify-developer", label: "Shopify theme and store work" },
+						" for examples.",
+					],
 				],
 			},
 			{
@@ -521,7 +677,11 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "Build the theme in sections",
 				paragraphs: [
-					"A Shopify theme is made of templates and sections. A custom build creates the sections your store needs, such as a homepage product finder, comparison blocks or product-page details, and lets your team rearrange them in the theme editor without code.",
+					[
+						"A Shopify theme is made of templates and sections. With ",
+						{ href: "/services/shopify-development", label: "custom Shopify theme development" },
+						", those sections can include a homepage product finder, comparison blocks or product-page details. Your team can rearrange them in the theme editor without code.",
+					],
 				],
 			},
 			{
@@ -540,7 +700,11 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "When a custom theme is not needed",
 				paragraphs: [
-					"If shoppers browse a collection and open a product without much comparison, a ready-made theme with careful customization is usually enough. The guide on custom versus ready-made themes explains how to decide.",
+					[
+						"If shoppers browse a collection and open a product without much comparison, a ready-made theme with careful customization is usually enough. Read how to ",
+						{ href: "/blog/custom-shopify-theme-vs-ready-made-theme", label: "choose between a custom and ready-made theme" },
+						".",
+					],
 				],
 			},
 		],
@@ -565,7 +729,11 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "Check hosting first",
 				paragraphs: [
-					"If the server takes a long time to respond, nothing else will fully fix it. Cheap shared hosting that is overloaded, an old PHP version or a server far from your visitors all slow every page.",
+					[
+						"If the server takes a long time to respond, start there. Overloaded shared hosting, an old PHP version or a server far from your visitors can slow every page. Review the ",
+						{ href: "/blog/domain-and-hosting-basics-for-wordpress", label: "WordPress hosting guide" },
+						" before switching plans or providers.",
+					],
 				],
 				bullets: ["Use a currently supported PHP version.", "Choose hosting close to most of your visitors.", "Ask your host whether the plan matches your traffic."],
 			},
@@ -578,19 +746,31 @@ const newPosts: BlogPost[] = [
 			{
 				heading: "Audit plugins and your theme",
 				paragraphs: [
-					"Each plugin can add scripts, styles and database queries. Remove plugins you no longer use, replace several heavy ones with one lighter one, and check whether your theme loads features you never use. A heavy multipurpose theme is a common cause, and a custom theme that only contains what your site needs can be much lighter.",
+					[
+						"Each plugin can add scripts, styles and database queries. Remove plugins you no longer use, replace several heavy ones with one lighter one, and check whether your theme loads features you never use. If unnecessary theme code is the main problem, ",
+						{ href: "/services/wordpress-development", label: "a custom WordPress theme" },
+						" may be easier to keep lean.",
+					],
 				],
 			},
 			{
 				heading: "Add caching, then re-test",
 				paragraphs: [
-					"Page caching serves a saved copy of each page instead of rebuilding it for every visitor. Add it after the steps above, then run the same tests again and compare with your first results so you know what actually helped.",
+					[
+						"Page caching serves a saved copy of each page instead of rebuilding it for every visitor. Add it after the steps above, then run the same tests again and compare with your first results. If the results still fall short, see ",
+						{ href: "/pricing", label: "speed optimization pricing" },
+						" to budget for a performance review.",
+					],
 				],
 			},
 			{
 				heading: "When to ask a developer",
 				paragraphs: [
-					"If the slowness comes from theme code, plugin conflicts or database problems, a developer can trace it. Send the speed-test results, your hosting plan and a list of plugins so the first reply can be specific.",
+					[
+						"If the slowness comes from theme code, plugin conflicts or database problems, a ",
+						{ href: "/wordpress-developer", label: "WordPress developer who works on performance" },
+						" can trace it. Send the speed-test results, your hosting plan and a list of plugins so the first reply can be specific.",
+					],
 				],
 			},
 		],
@@ -598,7 +778,7 @@ const newPosts: BlogPost[] = [
 ]
 
 /** SEO and reader aids per article: category, answer-first key points and FAQs. */
-const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
+const extras: Record<string, Pick<EnrichedBlogPost, "category" | "keyPoints" | "faqs" | "caseStudy">> = {
 	"wordpress-vs-shopify-which-platform-to-choose": {
 		category: "WordPress",
 		keyPoints: [
@@ -749,15 +929,24 @@ const extras: Record<string, Omit<EnrichedBlogPost, keyof BlogPost>> = {
 	},
 }
 
-const wordCount = (post: BlogPost) =>
-	[post.intro, ...post.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? [])])].join(" ").split(/\s+/).length
-
-export const blogPosts: EnrichedBlogPost[] = [...rawPosts, ...newPosts].map((post) => ({
-	...post,
-	// Reading time from the actual text, at about 220 words per minute
-	readMinutes: Math.max(2, Math.round(wordCount(post) / 220)),
-	...extras[post.slug],
-}))
+export const blogPosts: EnrichedBlogPost[] = [...rawPosts, ...newPosts].map((post) => {
+	const details = extras[post.slug]
+	const sections = post.sections.flatMap(({ heading, paragraphs, bullets }) => [
+		heading,
+		...paragraphs.map((paragraph) =>
+			typeof paragraph === "string" ? paragraph : paragraph.map((part) => typeof part === "string" ? part : part.label).join("")
+		),
+		...(bullets ?? []),
+	])
+	const wordCount = [post.intro, ...sections, ...details.keyPoints, ...details.faqs.flatMap(({ question, answer }) => [question, answer])].join(" ").trim().split(/\s+/).length
+	return {
+		...post,
+		...details,
+		dateModified: "2026-12-12",
+		wordCount,
+		readMinutes: Math.max(2, Math.round(wordCount / 220)),
+	}
+})
 
 /** Search-result titles (60 characters or fewer), kept apart from the longer on-page headings. */
 export const blogSeoTitles: Record<string, string> = {

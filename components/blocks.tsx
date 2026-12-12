@@ -3,7 +3,7 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { hasProjectArt, ProjectArt } from "@/components/ProjectArt";
 import { getCaseStudy, profile, serviceDirectory, getService, type CaseStudy, type LiveWebsiteProject } from "@/lib/content";
-import { developerPages } from "@/lib/developer-pages";
+import { getDeveloperPage } from "@/lib/developer-pages";
 import { absoluteUrl } from "@/lib/site";
 
 /* ---------- JSON-LD ---------- */
@@ -146,14 +146,14 @@ export function ServiceDirectory({ headingLevel = "h3" }: { headingLevel?: "h2" 
 		<ul className="service-directory">
 			{serviceDirectory.map((entry) => {
 				const project = getCaseStudy(entry.project);
-				const developer = Object.values(developerPages).find((page) => page.service.inquiry === entry.inquiry);
+				const developer = getDeveloperPage(entry.service);
 				return (
 					<li key={entry.name} className="service-entry">
 						<Heading>
 							<Link href={entry.href}>{entry.name}</Link>
 						</Heading>
 						<p>{entry.description}</p>
-						{developer && <p className="related"><Link href={developer.path}>{developer.service.name}</Link></p>}
+						{developer && <p className="related"><Link href={developer.path}>{entry.developerAnchor ?? developer.service.name}</Link></p>}
 						{project && (
 							<p className="related">
 								Related work: <Link href={`/case-studies/${project.slug}`}>{project.name}</Link>

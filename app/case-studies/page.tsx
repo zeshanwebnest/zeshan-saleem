@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { caseStudies } from "@/lib/content";
+import { developerPages } from "@/lib/developer-pages";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -28,8 +29,8 @@ export default function CaseStudiesPage() {
 					<Breadcrumbs items={[{ name: "Case studies", href: "/case-studies" }]} />
 					<h1>Case studies &amp; client results</h1>
 					<p className="lead">
-						What each client needed, what I built myself, and what visitors can see. The wider list of sites I've worked on is in the{" "}
-						<Link href="/work#archive">website archive</Link>.
+						See what each client needed and what I built. For more examples, browse the <Link href="/work#archive">website archive</Link>, <Link href={developerPages.wordpress.path}>WordPress client projects</Link>,
+						{" "}and <Link href={developerPages.shopify.path}>Shopify builds</Link>. The <Link href="/services">services overview</Link> explains how these builds are scoped.
 					</p>
 				</div>
 			</header>
