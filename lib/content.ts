@@ -130,14 +130,12 @@ export type ServiceSlug =
 
 export const serviceAreas = ["United States", "Worldwide"];
 
-/** Service cards shared by the homepage and services directory. */
+/** Service cards shown on the homepage. */
 export interface DirectoryEntry {
 	name: string;
 	description: string;
 	href: string;
-	service: ServiceSlug;
 	project: CaseStudySlug;
-	developerAnchor?: string;
 }
 
 export const serviceDirectory: DirectoryEntry[] = [
@@ -145,44 +143,36 @@ export const serviceDirectory: DirectoryEntry[] = [
 		name: "Custom website development",
 		description: "Business websites built around your content, your users and the functionality you need.",
 		href: "/services/custom-website-development",
-		service: "custom-website-development",
 		project: "electric-miles",
 	},
 	{
 		name: "Custom WordPress websites and redesigns",
 		description: "Sites your team can edit, with a clear CMS structure, and migrations where they're needed.",
 		href: "/services/wordpress-development#websites",
-		service: "wordpress-development",
 		project: "advantage",
 	},
 	{
 		name: "WordPress theme development",
 		description: "Custom templates, reusable sections and editorial controls built for your content.",
 		href: "/services/wordpress-development#themes",
-		service: "wordpress-development",
 		project: "autofocuss-marketing",
-		developerAnchor: "WordPress theme project examples",
 	},
 	{
 		name: "WordPress plugin development",
 		description: "Custom functionality and integrations added to an existing WordPress site.",
 		href: "/services/wordpress-development#plugins",
-		service: "wordpress-development",
 		project: "invest-loft",
-		developerAnchor: "WordPress approach and rates",
 	},
 	{
 		name: "Shopify storefront development",
 		description: "Custom themes, product discovery and store integrations for Shopify.",
 		href: "/services/shopify-development",
-		service: "shopify-development",
 		project: "evoptix",
 	},
 	{
 		name: "Web application development",
 		description: "Laravel and PHP applications, dashboards and APIs built to your requirements.",
 		href: "/services/laravel-development",
-		service: "laravel-development",
 		project: "scout-court",
 	},
 ];
@@ -220,7 +210,6 @@ export interface Service {
 	processHeading: string;
 	process?: { label: string; text: string }[];
 	carePlatform?: CarePlatform["id"];
-	relatedServices?: ServiceSlug[];
 	faqs: { question: string; answer: string }[];
 	cta: string;
 	ctaHeading?: string;
@@ -241,7 +230,7 @@ const careFaqs = [
 	{ question: "How do I pay for the plan?", answer: "Care plans are billed monthly in USD. I confirm the billing date and payment details before work starts. Payment options are PayPal and bank transfer." },
 ];
 
-export const supportServices: Service[] = [
+const supportServices: Service[] = [
 	{
 		slug: "wordpress-care-plans",
 		inquiry: "wordpress-care-plans",
@@ -257,7 +246,6 @@ export const supportServices: Service[] = [
 		],
 		included: [],
 		carePlatform: "wordpress",
-		relatedServices: ["wordpress-development", "speed-optimization"],
 		examples: ["advantage"],
 		inquiryTips: ["Your WordPress site URL", "The hosting setup and any known plugin or theme issues", "The plan you’re considering and the updates you need help with"],
 		processHeading: "What happens each month",
@@ -281,7 +269,6 @@ export const supportServices: Service[] = [
 		],
 		included: [],
 		carePlatform: "shopify",
-		relatedServices: ["shopify-development", "speed-optimization"],
 		examples: ["evoptix"],
 		inquiryTips: ["Your Shopify store URL", "The theme and apps you rely on", "The plan you’re considering and any recurring storefront changes"],
 		processHeading: "What happens each month",
@@ -310,7 +297,6 @@ export const supportServices: Service[] = [
 			"Cleanup of unused or heavy plugins, apps, and scripts after reviewing dependencies",
 			"Before-and-after speed checks using the same pages and test conditions",
 		],
-		relatedServices: ["wordpress-development", "shopify-development", "wordpress-care-plans", "shopify-care-plans"],
 		examples: ["invest-loft"],
 		inquiryTips: ["Your site or store URL and the pages that feel slow", "Any speed test reports you already have", "Recent theme, plugin, or app changes that may be related"],
 		processHeading: "How a speed optimization project runs",

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Breadcrumbs, CtaBand, JsonLd, ServiceDirectory } from "@/components/blocks";
-import { services } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { serviceGroups } from "@/lib/service-navigation";
 
 export const metadata = pageMetadata({
 	title: "Web Development Services: WordPress, Shopify, Laravel",
@@ -10,16 +10,6 @@ export const metadata = pageMetadata({
 		"Explore freelance web development for US businesses and clients worldwide, including custom WordPress websites, Shopify storefronts, and Laravel web apps.",
 	path: "/services",
 });
-
-const choices = [
-	{ need: "Your business needs a site that explains what you do and brings in inquiries.", answer: "Custom website development", href: "/services/custom-website-development" },
-	{ need: "You already run WordPress and need a better site, a custom theme or a new feature.", answer: "WordPress websites, themes and plugins", href: "/services/wordpress-development" },
-	{ need: "You sell products and shoppers need a better way to find the right one.", answer: "Shopify storefront development", href: "/services/shopify-development" },
-	{ need: "People need to sign in and do work: manage records, approve steps, use an API.", answer: "Web application development", href: "/services/laravel-development" },
-	{ need: "Your WordPress site needs regular updates, backups, and monitoring.", answer: "WordPress care plans", href: "/services/wordpress-care-plans" },
-	{ need: "Your Shopify storefront needs ongoing theme and app maintenance.", answer: "Shopify care plans", href: "/services/shopify-care-plans" },
-	{ need: "Key pages on your site or store feel slow.", answer: "Speed optimization", href: "/services/speed-optimization" },
-];
 
 export default function ServicesPage() {
 	return (
@@ -32,7 +22,7 @@ export default function ServicesPage() {
 					url: absoluteUrl("/services"),
 					mainEntity: {
 						"@type": "ItemList",
-						itemListElement: services.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: absoluteUrl(`/services/${item.slug}`) })),
+						itemListElement: serviceGroups.flatMap(({ entries }) => entries).map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, url: absoluteUrl(item.href) })),
 					},
 				}}
 			/>
@@ -44,37 +34,16 @@ export default function ServicesPage() {
 				</div>
 			</header>
 
-			<section className="section" aria-labelledby="directory-heading" style={{ paddingTop: 0, borderTop: 0 }}>
-				<div className="container">
-					<h2 id="directory-heading" className="visually-hidden">
-						All services
-					</h2>
-					<ServiceDirectory />
-				</div>
-			</section>
-
-			<section className="section" aria-labelledby="choose-heading">
-				<div className="container">
-				<div className="chapter">
-					<h2 id="choose-heading">Which one do you need?</h2>
-					<div className="chapter-body">
-						<ul className="divided-list">
-							{choices.map((choice) => (
-								<li key={choice.answer}>
-									{choice.need}{" "}
-									<Link href={choice.href} className="text-link arrow">
-										{choice.answer}
-									</Link>
-								</li>
-							))}
-						</ul>
-						<p>
-							Not sure? Describe the problem in the <Link href="/contact">project form</Link> and I'll suggest the right approach.
-						</p>
+			{serviceGroups.map(({ id, name, entries }, index) => (
+				<section key={id} className="section" aria-labelledby={`${id}-heading`} style={index === 0 ? { paddingTop: 0, borderTop: 0 } : undefined}>
+					<div className="container">
+						<div className="section-head">
+							<h2 id={`${id}-heading`}>{name}</h2>
+						</div>
+						<ServiceDirectory entries={entries} />
 					</div>
-				</div>
-				</div>
-			</section>
+				</section>
+			))}
 
 			<section className="section" aria-labelledby="how-heading">
 				<div className="container">

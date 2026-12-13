@@ -1,7 +1,7 @@
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
-import { profile, serviceDirectory, supportServices } from "@/lib/content";
-import { developerPages } from "@/lib/developer-pages";
+import { profile } from "@/lib/content";
+import { footerServiceLinks } from "@/lib/service-navigation";
 
 export default function SiteFooter() {
 	return (
@@ -24,16 +24,10 @@ export default function SiteFooter() {
 				<nav aria-label="Services">
 					<p className="footer-heading">Services</p>
 					<ul>
-						{serviceDirectory.map((entry) => (
-							<li key={entry.name}>
+						{footerServiceLinks.map((entry) => (
+							<li key={entry.href}>
 								<Link href={entry.href}>{entry.name}</Link>
 							</li>
-						))}
-						{Object.values(developerPages).map((page) => (
-							<li key={page.path}><Link href={page.path}>{page.service.name}</Link></li>
-						))}
-						{supportServices.map((service) => (
-							<li key={service.slug}><Link href={`/services/${service.slug}`}>{service.name}</Link></li>
 						))}
 					</ul>
 				</nav>

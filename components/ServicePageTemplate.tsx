@@ -2,8 +2,9 @@ import Link from "next/link";
 import CarePlanTable from "@/components/CarePlanTable";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { blogPosts } from "@/lib/blog-posts";
-import { getCaseStudy, getService, pricing, serviceAreas, services, supportServices, type Service, type ServiceSlug } from "@/lib/content";
-import { getDeveloperPage, type DeveloperLanding } from "@/lib/developer-pages";
+import { getCaseStudy, pricing, serviceAreas, type Service, type ServiceSlug } from "@/lib/content";
+import type { DeveloperLanding } from "@/lib/developer-pages";
+import { relatedServiceLinks } from "@/lib/service-navigation";
 import { absoluteUrl } from "@/lib/site";
 
 const carePriceSummary = `Care plans from $${pricing.care.tiers.basic.monthly}/mo`;
@@ -36,14 +37,9 @@ const developerProcess = [
 export default function ServicePageTemplate(props: { service: Service } | DeveloperLanding) {
 	const { service } = props;
 	const landing = "path" in props ? props : undefined;
-	const servicePath = `/services/${service.slug}`;
-	const path = landing?.path ?? servicePath;
-	const relatedService = landing ? getService(service.slug) : undefined;
-	const relatedDeveloper = landing ? undefined : getDeveloperPage(service.slug);
+	const path = landing?.path ?? `/services/${service.slug}`;
 	const carePlatform = pricing.care.platforms.find((platform) => platform.id === service.carePlatform);
-	const relatedServices = service.relatedServices
-		? service.relatedServices.map(getService).filter((item) => item !== undefined)
-		: supportServices.filter((item) => item.relatedServices?.includes(service.slug));
+	const relatedServices = relatedServiceLinks[path];
 	const offers = carePlatform
 		? Object.values(pricing.care.tiers).map((tier) => ({
 			"@type": "Offer",
@@ -59,7 +55,6 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 	const examples = service.examples
 		.map((project) => typeof project === "string" ? getCaseStudy(project) : project)
 		.filter((project) => project !== undefined);
-	const others = services.filter((item) => item.slug !== service.slug && !relatedServices.some((related) => related.slug === item.slug));
 	const contactHref = (inquiry: string) => `/contact?service=${inquiry}`;
 	const guides = landing
 		? landing.guideSlugs.map((slug) => blogPosts.find((post) => post.slug === slug)).filter((post) => post !== undefined)
@@ -126,19 +121,6 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 							{service.answer.map((paragraph) => (
 								<p key={paragraph}>{paragraph}</p>
 							))}
-							{relatedService && <p>See <Link href={servicePath}>what’s included in {relatedService.name}</Link>.</p>}
-							{relatedDeveloper && <p>See my <Link href={relatedDeveloper.path}>rates and recent work as a {relatedDeveloper.service.name}</Link>.</p>}
-							{relatedServices.length > 0 && (
-								<p>
-									Also see{" "}
-									{relatedServices.map((item, index) => (
-										<span key={item.slug}>
-											{index > 0 && " · "}
-											<Link href={`/services/${item.slug}`}>{item.name}</Link>
-										</span>
-									))}
-								</p>
-							)}
 							{service.included.length > 0 && (
 								<>
 									<h3 style={{ marginTop: 28 }}>What I can deliver</h3>
@@ -161,6 +143,23 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 							<h2 id="care-plans-heading">Compare {carePlatform.name} care plans</h2>
 							<div className="chapter-body">
 								<CarePlanTable platform={carePlatform} headingId="care-plans-heading" />
+							</div>
+						</div>
+					</div>
+				</section>
+			)}
+
+			{relatedServices && (
+				<section className="section" aria-labelledby="related-services-heading">
+					<div className="container">
+						<div className="chapter">
+							<h2 id="related-services-heading">Related services</h2>
+							<div className="chapter-body">
+								<ul className="divided-list">
+									{relatedServices.map(({ name, href }) => (
+										<li key={href}><Link href={href} className="text-link arrow">{name}</Link></li>
+									))}
+								</ul>
 							</div>
 						</div>
 					</div>
@@ -273,7 +272,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 								))}
 							</ul>
 							<p>
-								{carePlatform ? <>See <Link href="/pricing">all monthly care plans and project rates</Link>.</> : <>Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.</>}
+								{landing ? "Pricing depends on the scope of your project." : carePlatform ? <>See <Link href="/pricing">all monthly care plans and project rates</Link>.</> : <>Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.</>}
 							</p>
 						</div>
 					</div>
@@ -289,15 +288,6 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 						service={service.inquiry}
 						location="service-bottom"
 					/>
-					<p className="small" style={{ marginTop: 24 }}>
-						Other services:{" "}
-						{others.map((item, index) => (
-							<span key={item.slug}>
-								{index > 0 && " · "}
-								<Link href={`/services/${item.slug}`}>{item.name}</Link>
-							</span>
-						))}
-					</p>
 				</div>
 			</section>
 		</>

@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { hasProjectArt, ProjectArt } from "@/components/ProjectArt";
-import { getCaseStudy, profile, serviceDirectory, getService, type CaseStudy, type LiveWebsiteProject } from "@/lib/content";
-import { getDeveloperPage } from "@/lib/developer-pages";
+import { getCaseStudy, profile, getService, type CaseStudy, type LiveWebsiteProject } from "@/lib/content";
+import type { ServiceCard } from "@/lib/service-navigation";
 import { absoluteUrl } from "@/lib/site";
 
 /* ---------- JSON-LD ---------- */
@@ -140,20 +140,17 @@ export function CaseList({ projects, headingLevel = "h3" }: { projects: (CaseStu
 
 /* ---------- Services directory ---------- */
 
-export function ServiceDirectory({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
-	const Heading = headingLevel;
+export function ServiceDirectory({ entries }: { entries: readonly ServiceCard[] }) {
 	return (
 		<ul className="service-directory">
-			{serviceDirectory.map((entry) => {
-				const project = getCaseStudy(entry.project);
-				const developer = getDeveloperPage(entry.service);
+			{entries.map((entry) => {
+				const project = entry.project ? getCaseStudy(entry.project) : undefined;
 				return (
-					<li key={entry.name} className="service-entry">
-						<Heading>
+					<li key={entry.href} className="service-entry">
+						<h3>
 							<Link href={entry.href}>{entry.name}</Link>
-						</Heading>
+						</h3>
 						<p>{entry.description}</p>
-						{developer && <p className="related"><Link href={developer.path}>{entry.developerAnchor ?? developer.service.name}</Link></p>}
 						{project && (
 							<p className="related">
 								Related work: <Link href={`/case-studies/${project.slug}`}>{project.name}</Link>
