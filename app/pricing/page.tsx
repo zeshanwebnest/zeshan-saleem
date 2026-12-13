@@ -2,6 +2,7 @@ import Link from "next/link";
 import CarePlanTable from "@/components/CarePlanTable";
 import { Breadcrumbs, CtaBand, JsonLd, WorkingWithMe } from "@/components/blocks";
 import { pricing, profile } from "@/lib/content";
+import { costGuides } from "@/lib/cost-guides";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -66,7 +67,7 @@ export default function PricingPage() {
 					<Breadcrumbs items={[{ name: "Pricing", href: "/pricing" }]} />
 					<h1>Pricing and quotes</h1>
 					<p className="lead">
-						Every project is quoted on its scope. Here is what affects the price, so you know what to include in your brief.
+						Every project is quoted on its scope. For a first-year budget, see <Link href={costGuides.wordpress.path}>what a WordPress website costs</Link> or <Link href={costGuides.shopify.path}>what a Shopify store costs</Link>.
 					</p>
 					<div className="actions">
 						<Link href="/contact" className="button button-primary" data-cta="contact" data-location="pricing-top">

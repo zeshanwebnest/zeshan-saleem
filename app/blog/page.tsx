@@ -4,6 +4,7 @@ import { PostItem } from "@/components/BlogParts";
 import { Breadcrumbs, CtaBand, JsonLd } from "@/components/blocks";
 import Image from "next/image";
 import { blogCategories, blogImages, blogPosts } from "@/lib/blog-posts";
+import { costGuides } from "@/lib/cost-guides";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
@@ -36,7 +37,7 @@ export default function BlogPage() {
 					<Breadcrumbs items={[{ name: "Blog", href: "/blog" }]} />
 					<h1>Guides for website owners</h1>
 					<p className="lead">
-						Practical advice from my client work on WordPress, Shopify and Laravel: choosing a platform, planning a redesign, and keeping a site fast and safe.
+						Practical advice from my client work on WordPress, Shopify and Laravel: choosing a platform, planning a redesign, and keeping a site fast and safe. If you’re budgeting for a new site, read the <Link href={costGuides.wordpress.path}>WordPress website cost guide</Link> or the <Link href={costGuides.shopify.path}>Shopify store cost guide</Link>.
 					</p>
 				</div>
 			</header>

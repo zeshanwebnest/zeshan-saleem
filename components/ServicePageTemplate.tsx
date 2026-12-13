@@ -3,6 +3,7 @@ import CarePlanTable from "@/components/CarePlanTable";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { blogPosts } from "@/lib/blog-posts";
 import { getCaseStudy, pricing, serviceAreas, type Service, type ServiceSlug } from "@/lib/content";
+import { costGuides } from "@/lib/cost-guides";
 import type { DeveloperLanding } from "@/lib/developer-pages";
 import { relatedServiceLinks } from "@/lib/service-navigation";
 import { absoluteUrl } from "@/lib/site";
@@ -59,6 +60,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 	const guides = landing
 		? landing.guideSlugs.map((slug) => blogPosts.find((post) => post.slug === slug)).filter((post) => post !== undefined)
 		: blogPosts.filter((post) => post.service === service.slug).slice(0, 3);
+	const costGuide = Object.values(costGuides).find((guide) => guide.service === service.slug);
 	const process = service.process ?? (landing ? developerProcess : serviceProcess);
 
 	return (
@@ -242,13 +244,14 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 				</div>
 			</section>
 
-			{guides.length > 0 && (
+			{(costGuide || guides.length > 0) && (
 				<section className="section" aria-labelledby="guides-heading">
 					<div className="container">
 						<div className="chapter">
 							<h2 id="guides-heading">Guides on this topic</h2>
 							<div className="chapter-body">
 								<ul className="divided-list">
+									{costGuide && <li><Link href={costGuide.path} className="text-link arrow">{costGuide.title}</Link></li>}
 									{guides.map((post) => (
 										<li key={post.slug}>
 											<Link href={`/blog/${post.slug}`} className="text-link arrow">{post.title}</Link>

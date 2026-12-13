@@ -2,7 +2,7 @@
 
 import type { ServiceSlug } from "./content"
 
-type BlogLink = { href: `/${string}`; label: string }
+type BlogLink = { href: `/${string}` | `https://${string}`; label: string }
 type BlogParagraph = string | [string, ...(string | BlogLink)[]]
 
 export interface BlogSection {
@@ -10,6 +10,7 @@ export interface BlogSection {
 	paragraphs: BlogParagraph[]
 	/** Optional bullet list shown after the paragraphs */
 	bullets?: string[]
+	table?: { headers: string[]; rows: [string, ...string[]][] }
 }
 
 export type BlogCategory = "Shopify" | "WordPress" | "Laravel" | "Website care"
@@ -929,23 +930,22 @@ const extras: Record<string, Pick<EnrichedBlogPost, "category" | "keyPoints" | "
 	},
 }
 
-export const blogPosts: EnrichedBlogPost[] = [...rawPosts, ...newPosts].map((post) => {
-	const details = extras[post.slug]
-	const sections = post.sections.flatMap(({ heading, paragraphs, bullets }) => [
+export function getReadingStats(post: Pick<EnrichedBlogPost, "intro" | "sections" | "keyPoints" | "faqs">) {
+	const sections = post.sections.flatMap(({ heading, paragraphs, bullets, table }) => [
 		heading,
 		...paragraphs.map((paragraph) =>
 			typeof paragraph === "string" ? paragraph : paragraph.map((part) => typeof part === "string" ? part : part.label).join("")
 		),
 		...(bullets ?? []),
+		...(table ? [...table.headers, ...table.rows.flat()] : []),
 	])
-	const wordCount = [post.intro, ...sections, ...details.keyPoints, ...details.faqs.flatMap(({ question, answer }) => [question, answer])].join(" ").trim().split(/\s+/).length
-	return {
-		...post,
-		...details,
-		dateModified: "2026-12-12",
-		wordCount,
-		readMinutes: Math.max(2, Math.round(wordCount / 220)),
-	}
+	const wordCount = [post.intro, ...sections, ...post.keyPoints, ...post.faqs.flatMap(({ question, answer }) => [question, answer])].join(" ").trim().split(/\s+/).length
+	return { wordCount, readMinutes: Math.max(2, Math.round(wordCount / 220)) }
+}
+
+export const blogPosts: EnrichedBlogPost[] = [...rawPosts, ...newPosts].map((post) => {
+	const article = { ...post, ...extras[post.slug], dateModified: "2026-12-12" }
+	return { ...article, ...getReadingStats(article) }
 })
 
 /** Search-result titles (60 characters or fewer), kept apart from the longer on-page headings. */
