@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
-import { profile, serviceDirectory } from "@/lib/content";
+import { profile, serviceDirectory, supportServices } from "@/lib/content";
 import { developerPages } from "@/lib/developer-pages";
 
 export default function SiteFooter() {
@@ -31,6 +31,9 @@ export default function SiteFooter() {
 						))}
 						{Object.values(developerPages).map((page) => (
 							<li key={page.path}><Link href={page.path}>{page.service.name}</Link></li>
+						))}
+						{supportServices.map((service) => (
+							<li key={service.slug}><Link href={`/services/${service.slug}`}>{service.name}</Link></li>
 						))}
 					</ul>
 				</nav>

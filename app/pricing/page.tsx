@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CarePlanTable from "@/components/CarePlanTable";
 import { Breadcrumbs, CtaBand, JsonLd, WorkingWithMe } from "@/components/blocks";
 import { pricing, profile } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
@@ -6,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
 	title: "Website Pricing in USD & Project Quotes | Zeshan Saleem",
 	description:
-		`USD pricing for WordPress websites from $${pricing.rates.wordpressWebsite.amount}, Shopify stores from $${pricing.rates.shopifyStore.amount}, and care plans from $${pricing.care.tiers.growth.monthly}/month. See what’s included and request a project quote.`,
+		`USD pricing for WordPress websites from $${pricing.rates.wordpressWebsite.amount}, Shopify stores from $${pricing.rates.shopifyStore.amount}, and care plans from $${pricing.care.tiers.basic.monthly}/month. See what’s included and request a project quote.`,
 	path: "/pricing",
 });
 
@@ -84,9 +85,9 @@ export default function PricingPage() {
 						<h2 id="usd-pricing-heading">Development pricing in USD</h2>
 					</div>
 					<ul className="service-directory">
-						{Object.values(pricing.rates).map((rate) => (
+						{Object.entries(pricing.rates).map(([key, rate]) => (
 							<li key={rate.name} className="service-entry">
-								<h3>{rate.name}</h3>
+								<h3>{key === "speedOptimization" ? <Link href="/services/speed-optimization">{rate.name}</Link> : rate.name}</h3>
 								<p><strong>{rate.unit === "hour" ? `$${rate.amount}/hr` : `From $${rate.amount}`}</strong></p>
 								<ul className="plain-list">
 									{rate.included.map((item) => <li key={item}>{item}</li>)}
@@ -104,29 +105,10 @@ export default function PricingPage() {
 						<div className="chapter chapter-full" key={platform.id}>
 							<h2 id={`${platform.id}-care-heading`}>{platform.name} care plans</h2>
 							<div className="chapter-body">
-								<table className="care-plan-table" aria-labelledby={`${platform.id}-care-heading`}>
-									<thead>
-										<tr>
-											<th scope="col">Plan</th>
-											<th scope="col">Monthly</th>
-											<th scope="col">What’s included</th>
-										</tr>
-									</thead>
-									<tbody>
-										{Object.values(pricing.care.tiers).map((tier) => (
-											<tr key={tier.name}>
-												<th scope="row">{tier.name}</th>
-												<td className="care-plan-price">${tier.monthly}/mo</td>
-												<td>
-													<ul className="plain-list">
-														{tier === pricing.care.tiers.growth && <li>{platform.updates}</li>}
-														{tier.included.map((item) => <li key={item}>{item}</li>)}
-													</ul>
-												</td>
-											</tr>
-										))}
-									</tbody>
-								</table>
+								<CarePlanTable platform={platform} headingId={`${platform.id}-care-heading`} />
+								<p className="small" style={{ marginTop: 16 }}>
+									<Link href={`/services/${platform.id}-care-plans`}>Explore {platform.name} care plans</Link>
+								</p>
 							</div>
 						</div>
 					))}

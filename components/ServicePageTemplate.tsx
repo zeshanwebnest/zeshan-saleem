@@ -1,15 +1,20 @@
 import Link from "next/link";
+import CarePlanTable from "@/components/CarePlanTable";
 import { Breadcrumbs, CaseList, CtaBand, JsonLd } from "@/components/blocks";
 import { blogPosts } from "@/lib/blog-posts";
-import { getCaseStudy, getService, pricing, serviceAreas, services, type Service, type ServiceSlug } from "@/lib/content";
+import { getCaseStudy, getService, pricing, serviceAreas, services, supportServices, type Service, type ServiceSlug } from "@/lib/content";
 import { getDeveloperPage, type DeveloperLanding } from "@/lib/developer-pages";
 import { absoluteUrl } from "@/lib/site";
 
+const carePriceSummary = `Care plans from $${pricing.care.tiers.basic.monthly}/mo`;
 const priceSummaries: Record<ServiceSlug, string> = {
-	"wordpress-development": `Websites from $${pricing.rates.wordpressWebsite.amount} · Care plans from $${pricing.care.tiers.growth.monthly}/mo`,
-	"shopify-development": `Stores from $${pricing.rates.shopifyStore.amount} · Theme customization from $${pricing.rates.shopifyTheme.amount} · Care plans from $${pricing.care.tiers.growth.monthly}/mo`,
+	"wordpress-development": `Websites from $${pricing.rates.wordpressWebsite.amount} · ${carePriceSummary}`,
+	"shopify-development": `Stores from $${pricing.rates.shopifyStore.amount} · Theme customization from $${pricing.rates.shopifyTheme.amount} · ${carePriceSummary}`,
 	"custom-website-development": `Projects from $${pricing.rates.wordpressWebsite.amount}`,
 	"laravel-development": `Hourly $${pricing.rates.hourly.amount}/hr · fixed quote per project`,
+	"wordpress-care-plans": carePriceSummary,
+	"shopify-care-plans": carePriceSummary,
+	"speed-optimization": `Speed optimization from $${pricing.rates.speedOptimization.amount}`,
 };
 
 const serviceProcess = [
@@ -35,16 +40,31 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 	const path = landing?.path ?? servicePath;
 	const relatedService = landing ? getService(service.slug) : undefined;
 	const relatedDeveloper = landing ? undefined : getDeveloperPage(service.slug);
+	const carePlatform = pricing.care.platforms.find((platform) => platform.id === service.carePlatform);
+	const relatedServices = service.relatedServices
+		? service.relatedServices.map(getService).filter((item) => item !== undefined)
+		: supportServices.filter((item) => item.relatedServices?.includes(service.slug));
+	const offers = carePlatform
+		? Object.values(pricing.care.tiers).map((tier) => ({
+			"@type": "Offer",
+			name: tier.name,
+			price: tier.monthly,
+			priceCurrency: "USD",
+			priceSpecification: { "@type": "UnitPriceSpecification", price: tier.monthly, priceCurrency: "USD", unitText: "month" },
+		}))
+		: service.slug === "speed-optimization"
+			? { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: pricing.rates.speedOptimization.amount, priceCurrency: "USD" } }
+			: undefined;
 
 	const examples = service.examples
 		.map((project) => typeof project === "string" ? getCaseStudy(project) : project)
 		.filter((project) => project !== undefined);
-	const others = services.filter((item) => item.slug !== service.slug);
+	const others = services.filter((item) => item.slug !== service.slug && !relatedServices.some((related) => related.slug === item.slug));
 	const contactHref = (inquiry: string) => `/contact?service=${inquiry}`;
 	const guides = landing
 		? landing.guideSlugs.map((slug) => blogPosts.find((post) => post.slug === slug)).filter((post) => post !== undefined)
 		: blogPosts.filter((post) => post.service === service.slug).slice(0, 3);
-	const process = landing ? developerProcess : serviceProcess;
+	const process = service.process ?? (landing ? developerProcess : serviceProcess);
 
 	return (
 		<>
@@ -57,6 +77,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 					url: absoluteUrl(path),
 					provider: { "@id": absoluteUrl("/#person") },
 					areaServed: serviceAreas,
+					...(offers ? { offers } : {}),
 					...(service.parts ? { hasOfferCatalog: { "@type": "OfferCatalog", name: service.h1, itemListElement: service.parts.map((part) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: part.name } })) } } : {}),
 				}}
 			/>
@@ -107,6 +128,17 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 							))}
 							{relatedService && <p>See <Link href={servicePath}>what’s included in {relatedService.name}</Link>.</p>}
 							{relatedDeveloper && <p>See my <Link href={relatedDeveloper.path}>rates and recent work as a {relatedDeveloper.service.name}</Link>.</p>}
+							{relatedServices.length > 0 && (
+								<p>
+									Also see{" "}
+									{relatedServices.map((item, index) => (
+										<span key={item.slug}>
+											{index > 0 && " · "}
+											<Link href={`/services/${item.slug}`}>{item.name}</Link>
+										</span>
+									))}
+								</p>
+							)}
 							{service.included.length > 0 && (
 								<>
 									<h3 style={{ marginTop: 28 }}>What I can deliver</h3>
@@ -121,6 +153,19 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 					</div>
 				</div>
 			</section>
+
+			{carePlatform && (
+				<section className="section" aria-labelledby="care-plans-heading">
+					<div className="container">
+						<div className="chapter chapter-full">
+							<h2 id="care-plans-heading">Compare {carePlatform.name} care plans</h2>
+							<div className="chapter-body">
+								<CarePlanTable platform={carePlatform} headingId="care-plans-heading" />
+							</div>
+						</div>
+					</div>
+				</section>
+			)}
 
 			{service.parts?.map((part) => {
 				const example = getCaseStudy(part.example);
@@ -228,7 +273,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 								))}
 							</ul>
 							<p>
-								Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.
+								{carePlatform ? <>See <Link href="/pricing">all monthly care plans and project rates</Link>.</> : <>Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.</>}
 							</p>
 						</div>
 					</div>
@@ -238,7 +283,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 			<section className="section">
 				<div className="container">
 					<CtaBand
-						title="What are you looking to build?"
+						title={service.ctaHeading ?? "What are you looking to build?"}
 						text="The service will already be selected in the form, and you can change it."
 						label="Send a project brief"
 						service={service.inquiry}

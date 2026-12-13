@@ -16,6 +16,9 @@ const choices = [
 	{ need: "You already run WordPress and need a better site, a custom theme or a new feature.", answer: "WordPress websites, themes and plugins", href: "/services/wordpress-development" },
 	{ need: "You sell products and shoppers need a better way to find the right one.", answer: "Shopify storefront development", href: "/services/shopify-development" },
 	{ need: "People need to sign in and do work: manage records, approve steps, use an API.", answer: "Web application development", href: "/services/laravel-development" },
+	{ need: "Your WordPress site needs regular updates, backups, and monitoring.", answer: "WordPress care plans", href: "/services/wordpress-care-plans" },
+	{ need: "Your Shopify storefront needs ongoing theme and app maintenance.", answer: "Shopify care plans", href: "/services/shopify-care-plans" },
+	{ need: "Key pages on your site or store feel slow.", answer: "Speed optimization", href: "/services/speed-optimization" },
 ];
 
 export default function ServicesPage() {

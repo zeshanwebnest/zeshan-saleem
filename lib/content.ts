@@ -42,6 +42,9 @@ export const inquiryServices = [
 	{ value: "wordpress-plugin", label: "WordPress plugin" },
 	{ value: "shopify", label: "Shopify storefront" },
 	{ value: "web-app", label: "Web application (Laravel / PHP)" },
+	{ value: "wordpress-care-plans", label: "WordPress care plan" },
+	{ value: "shopify-care-plans", label: "Shopify care plan" },
+	{ value: "speed-optimization", label: "Website speed optimization" },
 	{ value: "other", label: "Something else" },
 ] as const;
 
@@ -87,10 +90,15 @@ export const pricing = {
 	},
 	care: {
 		tiers: {
+			basic: {
+				name: "Basic",
+				monthly: 99,
+				included: ["Backups", "Security checks", "Uptime monitoring"],
+			},
 			growth: {
 				name: "Growth",
-				monthly: 99,
-				included: ["Backups", "Security checks", "Uptime monitoring", "Small content and design changes", "Speed checks", "Monthly report"],
+				monthly: 149,
+				included: ["Everything in Basic", "Small content and design changes", "Speed checks", "Monthly report"],
 			},
 			pro: {
 				name: "Pro",
@@ -105,15 +113,24 @@ export const pricing = {
 	},
 } as const;
 
+export type CarePlatform = (typeof pricing.care.platforms)[number];
+
 /* ------------------------------------------------------------------ */
 /* Services                                                            */
 /* ------------------------------------------------------------------ */
 
-export type ServiceSlug = "custom-website-development" | "wordpress-development" | "shopify-development" | "laravel-development";
+export type ServiceSlug =
+	| "custom-website-development"
+	| "wordpress-development"
+	| "shopify-development"
+	| "laravel-development"
+	| "wordpress-care-plans"
+	| "shopify-care-plans"
+	| "speed-optimization";
 
 export const serviceAreas = ["United States", "Worldwide"];
 
-/** The six services clients can hire me for, as listed in the services directory. */
+/** Service cards shared by the homepage and services directory. */
 export interface DirectoryEntry {
 	name: string;
 	description: string;
@@ -201,9 +218,118 @@ export interface Service {
 	/** What to send with an inquiry so the first reply can be specific */
 	inquiryTips: string[];
 	processHeading: string;
+	process?: { label: string; text: string }[];
+	carePlatform?: CarePlatform["id"];
+	relatedServices?: ServiceSlug[];
 	faqs: { question: string; answer: string }[];
 	cta: string;
+	ctaHeading?: string;
 }
+
+const monthlyCareProcess = [
+	{ label: "Review.", text: "I check the site or store, note pending updates, and review backups and uptime monitoring." },
+	{ label: "Update.", text: "I apply the agreed platform updates in a staging site or theme preview where available, then check important pages and actions." },
+	{ label: "Monitor.", text: "I review security and uptime and flag issues that need attention." },
+	{ label: "Changes and reporting.", text: "With Growth and Pro, I handle the agreed small changes, run speed checks, and send a monthly report. Pro also includes conversion and SEO checks." },
+];
+
+const careFaqs = [
+	{ question: "Can I cancel my care plan anytime?", answer: "Care plans are billed monthly. You can contact me to stop future renewals. I confirm the cancellation terms and billing dates before the plan starts." },
+	{ question: "What counts as a small change?", answer: "Small changes include updating text, swapping an image, or adjusting spacing in an existing section. I confirm the scope when you send a request and quote larger work separately." },
+	{ question: "How quickly will you respond?", answer: "I confirm expected response times and how to flag urgent issues before you start. Pro includes priority support." },
+	{ question: "Do you overlap with US business hours?", answer: "Yes. I work remotely with daily overlap during US business hours for calls and updates." },
+	{ question: "How do I pay for the plan?", answer: "Care plans are billed monthly in USD. I confirm the billing date and payment details before work starts. Payment options are PayPal and bank transfer." },
+];
+
+export const supportServices: Service[] = [
+	{
+		slug: "wordpress-care-plans",
+		inquiry: "wordpress-care-plans",
+		name: "WordPress care plans",
+		seoTitle: `WordPress Care Plans | Maintenance from $${pricing.care.tiers.basic.monthly}/mo — Zeshan Saleem`,
+		seoDescription: `WordPress care plans from $${pricing.care.tiers.basic.monthly}/month in USD. Get core, theme, and plugin updates, backups, security checks, and uptime monitoring for your site.`,
+		h1: "WordPress care plans",
+		opening: "Keep your WordPress site updated and backed up after launch. Choose monthly maintenance for the essentials, or add content changes, speed checks, and reporting.",
+		question: "Who are WordPress care plans for?",
+		answer: [
+			"A monthly plan suits businesses and agencies with an existing WordPress site they rely on for inquiries, content, or sales. It gives routine updates and backups a regular place in the calendar.",
+			"I review your setup before you start so we can identify the theme, plugins, and key pages to check when updates go out.",
+		],
+		included: [],
+		carePlatform: "wordpress",
+		relatedServices: ["wordpress-development", "speed-optimization"],
+		examples: ["advantage"],
+		inquiryTips: ["Your WordPress site URL", "The hosting setup and any known plugin or theme issues", "The plan you’re considering and the updates you need help with"],
+		processHeading: "What happens each month",
+		process: monthlyCareProcess,
+		faqs: careFaqs,
+		cta: "Ask about WordPress care",
+		ctaHeading: "Which WordPress care plan fits your site?",
+	},
+	{
+		slug: "shopify-care-plans",
+		inquiry: "shopify-care-plans",
+		name: "Shopify care plans",
+		seoTitle: `Shopify Care Plans | Maintenance from $${pricing.care.tiers.basic.monthly}/mo — Zeshan Saleem`,
+		seoDescription: `Shopify care plans from $${pricing.care.tiers.basic.monthly}/month in USD. Get theme and app updates where applicable, backups, security checks, and uptime monitoring.`,
+		h1: "Shopify care plans",
+		opening: "Get ongoing care for your Shopify storefront, including theme and app updates where applicable. Choose a plan based on how often you need store changes and speed checks.",
+		question: "Who are Shopify care plans for?",
+		answer: [
+			"A monthly plan suits Shopify merchants who want someone to keep an eye on the storefront after launch. It can cover routine maintenance alongside recurring product, collection, or content updates.",
+			"I review your theme, apps, and the pages shoppers rely on. When a theme change needs testing, I use a theme preview where possible and check the product, cart, and checkout flow before publishing.",
+		],
+		included: [],
+		carePlatform: "shopify",
+		relatedServices: ["shopify-development", "speed-optimization"],
+		examples: ["evoptix"],
+		inquiryTips: ["Your Shopify store URL", "The theme and apps you rely on", "The plan you’re considering and any recurring storefront changes"],
+		processHeading: "What happens each month",
+		process: monthlyCareProcess,
+		faqs: careFaqs,
+		cta: "Ask about Shopify care",
+		ctaHeading: "Which Shopify care plan fits your store?",
+	},
+	{
+		slug: "speed-optimization",
+		inquiry: "speed-optimization",
+		name: "Speed optimization",
+		seoTitle: `Website Speed Optimization | From $${pricing.rates.speedOptimization.amount} — Zeshan Saleem`,
+		seoDescription: `Website speed optimization for WordPress and Shopify from $${pricing.rates.speedOptimization.amount} USD. Get a performance audit, agreed fixes, and before-and-after checks.`,
+		h1: "Speed optimization",
+		opening: "I review slow WordPress sites and Shopify stores, identify what delays key pages, and fix the bottlenecks we agree on. The work starts with a performance audit.",
+		question: "What can a speed optimization project cover?",
+		answer: [
+			"This suits sites with slow pages, delayed interactions, or layouts that shift as they load. I check important pages on mobile and desktop and use Core Web Vitals to guide the work alongside what you notice on the site.",
+			"The work depends on the platform. On WordPress, I review caching, themes, and plugins. On Shopify, I focus on storefront assets, theme code, and scripts loaded by apps.",
+		],
+		included: [
+			"Performance audit and Core Web Vitals checks on important pages",
+			"Image sizing, compression, and loading improvements",
+			"WordPress caching review and configuration where appropriate",
+			"Cleanup of unused or heavy plugins, apps, and scripts after reviewing dependencies",
+			"Before-and-after speed checks using the same pages and test conditions",
+		],
+		relatedServices: ["wordpress-development", "shopify-development", "wordpress-care-plans", "shopify-care-plans"],
+		examples: ["invest-loft"],
+		inquiryTips: ["Your site or store URL and the pages that feel slow", "Any speed test reports you already have", "Recent theme, plugin, or app changes that may be related"],
+		processHeading: "How a speed optimization project runs",
+		process: [
+			{ label: "Audit.", text: "I test the pages you share, record a baseline, and identify the main delays." },
+			{ label: "Scope.", text: "I explain which fixes I recommend and confirm the price before work starts." },
+			{ label: "Optimize.", text: "I work through the agreed changes and use staging or a theme preview where available." },
+			{ label: "Retest.", text: "I check that key actions still work, repeat the speed tests, and share what changed." },
+		],
+		faqs: [
+			{ question: "How much does speed optimization cost?", answer: `Projects start at $${pricing.rates.speedOptimization.amount} USD. I check the platform, pages, and likely causes before quoting the full scope.` },
+			{ question: "Can you guarantee a speed score?", answer: "Results depend on your hosting, theme, third-party scripts, and visitor conditions. I report the before-and-after checks for the pages we agree to test." },
+			{ question: "Will you remove plugins or apps that my site uses?", answer: "I review what each plugin or app does before proposing changes. We agree on anything to remove or replace, and I test the features that depend on it." },
+			{ question: "What if I also need regular speed checks?", answer: "Growth and Pro care plans include recurring speed checks for WordPress and Shopify." },
+		],
+		cta: "Discuss my speed audit",
+		ctaHeading: "Which pages on your site feel slow?",
+	},
+];
 
 export const services: Service[] = [
 	{
@@ -355,6 +481,7 @@ export const services: Service[] = [
 		],
 		cta: "Discuss my web application",
 	},
+	...supportServices,
 ];
 
 export const getService = (slug: string) => services.find((service) => service.slug === slug);
