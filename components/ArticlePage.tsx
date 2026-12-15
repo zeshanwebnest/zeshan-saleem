@@ -13,8 +13,9 @@ type Props = {
 	relatedSlugs?: readonly string[];
 };
 
-export default function ArticlePage({ post, path, articleType = "BlogPosting", relatedSlugs }: Props) {
+export default function ArticlePage({ post, path, articleType = post.schemaType ?? "BlogPosting", relatedSlugs }: Props) {
 	const service = post.service ? getService(post.service) : undefined;
+	const ctaService = post.ctaService ? getService(post.ctaService) : service;
 	const caseStudy = post.caseStudy ? getCaseStudy(post.caseStudy) : undefined;
 	const url = absoluteUrl(path);
 	const related = relatedSlugs
@@ -178,8 +179,8 @@ export default function ArticlePage({ post, path, articleType = "BlogPosting", r
 
 			<section className="section">
 				<div className="container">
-					{service ? (
-						<CtaBand title="What are you looking to build?" text={service.opening} label={service.cta} service={service.inquiry} location={`blog-${post.slug}`} />
+					{ctaService ? (
+						<CtaBand title={ctaService.ctaHeading ?? "What are you looking to build?"} text={ctaService.opening} label={ctaService.cta} service={ctaService.inquiry} location={`blog-${post.slug}`} />
 					) : (
 						<CtaBand title="Need help with your website?" text="I build, redesign and maintain WordPress sites and Shopify stores." label="Discuss my project" location={`blog-${post.slug}`} />
 					)}

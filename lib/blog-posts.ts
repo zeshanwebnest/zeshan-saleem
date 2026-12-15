@@ -1,6 +1,6 @@
 // Articles for the blog. Each one covers a skill or task from Zeshan Saleem's work, and links to the related service page.
 
-import type { ServiceSlug } from "./content"
+import { pricing, type ServiceSlug } from "./content"
 
 type BlogLink = { href: `/${string}` | `https://${string}`; label: string }
 type BlogParagraph = string | [string, ...(string | BlogLink)[]]
@@ -27,11 +27,14 @@ export interface BlogPost {
 	keywords: string[]
 	date: string
 	dateLabel: string
+	dateModified?: string
 	readMinutes: number
 	intro: string
 	sections: BlogSection[]
-	/** Service page the article links to and whose inquiry button it shows */
+	/** Related service and default inquiry destination */
 	service?: ServiceSlug
+	ctaService?: ServiceSlug
+	schemaType?: "Article"
 }
 
 export interface EnrichedBlogPost extends BlogPost {
@@ -44,6 +47,8 @@ export interface EnrichedBlogPost extends BlogPost {
 	/** Case study the article refers to, if any */
 	caseStudy?: string
 }
+
+const { basic, growth, pro } = pricing.care.tiers
 
 const rawPosts: BlogPost[] = [
 	{
@@ -141,48 +146,126 @@ const rawPosts: BlogPost[] = [
 	{
 		slug: "wordpress-website-maintenance-checklist",
 		service: "wordpress-development",
+		ctaService: "wordpress-care-plans",
+		schemaType: "Article",
 		title: "WordPress Website Maintenance Checklist for Business Owners",
-		description: "A monthly and quarterly WordPress maintenance checklist covering updates, backups, security, speed and SEO to keep your website fast and safe.",
-		keywords: ["WordPress maintenance", "WordPress maintenance checklist", "WordPress website security", "WordPress backup"],
+		description: `Use this weekly and monthly WordPress website maintenance checklist for updates, backups, security, and speed. Care plans start at $${basic.monthly}/mo.`,
+		keywords: ["WordPress website maintenance", "WordPress maintenance checklist", "how to maintain a WordPress website", "WordPress backups"],
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
-		readMinutes: 4,
-		intro: "A WordPress website that is not maintained slowly becomes slower, less secure and harder to edit. A regular routine prevents most common problems. Use this checklist as a starting point for monthly and quarterly maintenance.",
+		dateModified: "2026-12-15",
+		readMinutes: 0,
+		intro: "WordPress website maintenance is the work that keeps a published site available, recoverable, and useful. It includes checking backups, applying updates, testing forms or checkout, and watching for security and performance changes. Start with the pages your business relies on. A practice that takes bookings, for example, should test the whole booking flow, including whether the confirmation reaches staff and the customer.",
 		sections: [
+			{
+				heading: "WordPress maintenance checklist at a glance",
+				paragraphs: [
+					"Use this schedule as a starting point and adjust it to how often your site changes. Assign each task an owner and record the date, outcome, and any follow-up in one shared log.",
+				],
+				table: {
+					headers: ["Task", "How often", "Why it matters"],
+					rows: [
+						["Review updates and alerts", "Weekly and on security alerts", "Catch failed updates and prioritize patches."],
+						["Check backups and uptime", "Weekly", "Spot missed backups and unexpected outages."],
+						["Test forms and review spam", "Weekly", "Check that genuine inquiries still get through."],
+						["Test and apply routine updates", "Monthly", "Find compatibility issues on staging."],
+						["Scan security and review access", "Monthly", "Investigate warnings and close old accounts."],
+						["Check links, speed, and database", "Monthly", "Catch broken pages and jarring changes."],
+						["Test a restore and review hosting", "Quarterly", "Confirm you can recover and have room to grow."],
+						["Audit content and renewals", "Quarterly and yearly", "Keep important pages and licenses current."],
+					],
+				},
+			},
+			{
+				heading: "Weekly WordPress maintenance checklist",
+				paragraphs: [
+					"Set aside a regular slot for quick checks. Open the public site on a phone as well as your usual browser, especially after an automatic update or a content change.",
+				],
+				bullets: [
+					"Review pending updates and automatic update reports. Schedule routine releases and investigate failed updates. Prioritize important security fixes as soon as you learn about them.",
+					"Check that the latest scheduled backup completed. Confirm it includes the database and files, and make sure you can access the stored copy from an account you control.",
+					"Review uptime alerts and open the homepage and key service or product pages. Check whether any past outages lasted long enough to follow up with the host.",
+					"Review spam and comments. Approve legitimate comments, clear confirmed spam, and check that spam filtering has not blocked genuine submissions.",
+					"Submit a test form and confirm it reaches the right inbox or CRM. If you take bookings or orders, test the confirmation flow too.",
+				],
+			},
 			{
 				heading: "Every month",
 				paragraphs: [
 					[
-						"Update WordPress core, themes and plugins. For a site that earns money, test updates on a staging copy first. After updates, check your forms, contact page and checkout if you sell online. Keep a short note of what changed and which pages you checked. If the same update breaks a template more than once, a ",
-						{ href: "/wordpress-developer", label: "WordPress developer who works on existing sites" },
-						" can trace the conflict before you run the update again.",
+						"Use a staging copy for routine WordPress core, theme, and plugin updates. Take a fresh backup, read compatibility notes, and test what visitors rely on before updating the live site. Repeat critical tests afterward. See ",
+						{ href: "https://wordpress.org/documentation/article/updating-wordpress/", label: "the official WordPress update guide" },
+						".",
 					],
-					"Review the installed plugins and remove any you no longer use. Before removing one, check whether a form, shortcode or scheduled task depends on it. Deactivate it on staging first and check the pages where that feature appears.",
+				],
+				bullets: [
+					"Run a security scan and review unfamiliar administrator logins or changes. Check what a warning refers to before deleting a file or disabling an active plugin.",
+					"Check broken internal links and redirects, starting from navigation, service pages, and conversion pages. Fix links at the source and verify that each replacement reaches the intended page.",
+					"Run a mobile speed check on the same important URLs and note any meaningful change. Use similar test conditions so you can compare results across months.",
+					"Review the database before cleaning it. Clear confirmed spam and expired temporary data only after a backup and a staging test. Keep records the business still needs.",
+					"Review user accounts and roles. Remove access for former staff or contractors, and reserve administrator permissions for people who need to change the site itself.",
 				],
 			},
 			{
 				heading: "Backups and security",
 				paragraphs: [
-					[
-						"Keep automatic backups, daily or weekly depending on how often the site changes, stored away from your hosting account. Test a restore at least once every quarter, because a backup you have never restored is not proven to work. Check that the backup includes both the database and the uploaded files. If your team needs someone to own that routine, compare ",
-						{ href: "/pricing", label: "monthly WordPress care plans" },
-						" and check what the plan covers.",
-					],
-					"Use strong, unique passwords and two-factor login where possible. Limit administrator accounts to people who need them, and review failed login attempts and malware scan results.",
+					"Set automatic backups based on how much new work you could afford to lose. A store that takes orders every day may need more frequent database backups than a site with occasional edits. Keep a copy separate from your hosting account and test restoring it on staging.",
+					"Use unique passwords and two-factor authentication where available. If you are removing a plugin, check what depends on it first, such as a form, shortcode, or scheduled task. Make the change on staging and test those pages before applying it live.",
 				],
 			},
 			{
 				heading: "Speed and SEO",
 				paragraphs: [
 					[
-						"Compress images, check page speed on mobile, and remove scripts that do not serve a purpose. Compare the same URL before and after changes so you can tell which fix helped. If a page still feels slow, work through the ",
+						"Check for new oversized images, extra scripts, or changes to caching before replacing tools. Compare the same pages before and after each change. Start with the ",
 						{ href: "/blog/why-is-my-wordpress-site-slow", label: "WordPress speed checklist" },
-						" to narrow down the cause.",
+						" or consider a ",
+						{ href: "/services/speed-optimization", label: "performance audit" },
+						" if the slowdown persists.",
+					],
+					"Check Google Search Console for unexpected indexing issues on pages that matter. Review page titles and descriptions after content changes and confirm redirects after removing or renaming pages.",
+				],
+			},
+			{
+				heading: "Quarterly and yearly maintenance",
+				paragraphs: [
+					[
+						"Each quarter, ask your host which PHP version is running and check compatibility with your theme and plugins before switching. Test any change on staging. Check support dates on the ",
+						{ href: "https://www.php.net/supported-versions.php", label: "official PHP release support page" },
+						".",
+					],
+					"Review hosting storage, uptime history, backup retention, and support. Audit key pages for expired offers, old hours, missing contact details, or inaccurate service information. Before yearly renewals, confirm the domain, hosting, and paid plugin licenses are in accounts you control. Review which licenses you still need before paying for another year.",
+				],
+			},
+			{
+				heading: "What happens when maintenance is skipped?",
+				paragraphs: [
+					"Outdated software can leave known security vulnerabilities unpatched and make a compromise more likely. A failed update or expired domain can cause downtime. Extra scripts and large media files can gradually slow pages. Routine checks help you catch these issues earlier, and a tested backup gives you a recovery option if something breaks.",
+				],
+			},
+			{
+				heading: "DIY maintenance or a care plan?",
+				paragraphs: [
+					[
+						"DIY works well when somebody has time to check the site, understands staging and backups, and knows what to do after a failed update. If a recurring conflict needs a code fix, a ",
+						{ href: "/wordpress-developer", label: "WordPress developer who works on existing sites" },
+						" can help diagnose it. Larger changes may fit a separate ",
+						{ href: "/services/wordpress-development", label: "WordPress development project" },
+						".",
 					],
 					[
-						"Check Google Search Console for broken pages and review titles on the pages that matter most. Keep the page title, meta description and main heading unique. If correcting them means editing the same template on many pages, consider whether ",
-						{ href: "/services/wordpress-development", label: "changes to your WordPress theme" },
-						" could give editors better defaults.",
+						"A care plan gives recurring work an owner when the team has limited time or relies on the site for bookings, orders, or inquiries. My ",
+						{ href: "/services/wordpress-care-plans", label: "WordPress care plans" },
+						` are $${basic.monthly}/mo for Basic, $${growth.monthly}/mo for Growth, and $${pro.monthly}/mo for Pro. Compare the plans with other project rates on the `,
+						{ href: "/pricing", label: "pricing page" },
+						".",
+					],
+					[
+						"If you are budgeting for a rebuild too, see what affects ",
+						{ href: "/wordpress-website-cost", label: "the cost of a WordPress website" },
+						". To discuss ongoing care, ",
+						{ href: "/contact", label: "send me your site URL" },
+						" and share what you already manage in-house.",
 					],
 				],
 			},
@@ -807,12 +890,17 @@ const extras: Record<string, Pick<EnrichedBlogPost, "category" | "keyPoints" | "
 	"wordpress-website-maintenance-checklist": {
 		category: "Website care",
 		keyPoints: [
-			"Update WordPress, themes and plugins monthly, testing important sites on staging first.",
-			"Keep automatic off-site backups and check that you can restore them.",
-			"Review speed and Search Console regularly so problems don't build up.",
+			"Check backups, uptime, spam, and important forms every week.",
+			"Test routine updates on staging and prioritize urgent security patches.",
+			"Review access and speed monthly, and test a backup restore quarterly.",
 		],
 		faqs: [
-			{ question: "How often should a WordPress site be updated?", answer: "Check for updates at least monthly, and apply security updates as soon as they are released. Business-critical sites should be tested on a staging copy first." },
+			{ question: "How often should a WordPress site be maintained?", answer: "Do quick checks weekly, set aside a monthly maintenance window, and review hosting and restores quarterly. Handle urgent security updates or a broken order flow as soon as you learn about them." },
+			{ question: "How long does WordPress maintenance take?", answer: "It depends on the number of updates and the features you need to test. A quick weekly check can be short. Allow more time for staging, checkout tests, or fixing an update conflict." },
+			{ question: "Can I maintain WordPress myself?", answer: "Yes, if you have access to your hosting and backups and time to test changes. Start with weekly checks and practice restoring a backup on staging before making larger changes." },
+			{ question: "What is included in a WordPress care plan?", answer: "Basic covers core, theme, and plugin updates, backups, security checks, and uptime monitoring. Growth adds small content and design changes, speed checks, and a monthly report. Pro adds priority support, more time for changes, and conversion and SEO checks." },
+			{ question: "Do you offer support during US business hours?", answer: "I work remotely with daily overlap during US business hours for calls and updates. We agree how to flag urgent issues before your plan starts." },
+			{ question: "Can I pay by PayPal or bank transfer?", answer: "Yes. Care plans are billed monthly in USD and can be paid by PayPal or bank transfer. For separately quoted development projects, we agree on payment milestones before work starts." },
 		],
 	},
 	"domain-and-hosting-basics-for-wordpress": {
@@ -944,7 +1032,7 @@ export function getReadingStats(post: Pick<EnrichedBlogPost, "intro" | "sections
 }
 
 export const blogPosts: EnrichedBlogPost[] = [...rawPosts, ...newPosts].map((post) => {
-	const article = { ...post, ...extras[post.slug], dateModified: "2026-12-12" }
+	const article = { ...post, ...extras[post.slug], dateModified: post.dateModified ?? "2026-12-12" }
 	return { ...article, ...getReadingStats(article) }
 })
 

@@ -78,7 +78,12 @@ export const relatedServiceLinks: Partial<Record<string, ServiceLink[]>> = {
 	[shopifyDevelopment.href]: [shopifyDeveloper, shopifyCare, speedOptimization],
 	[wordpressDeveloper.href]: [wordpressDevelopment, wordpressCare, speedOptimization, pricingLink],
 	[shopifyDeveloper.href]: [shopifyDevelopment, shopifyCare, speedOptimization, pricingLink],
-	[wordpressCare.href]: [wordpressDevelopment, wordpressDeveloper, shopifyCare],
+	[wordpressCare.href]: [
+		wordpressDevelopment,
+		wordpressDeveloper,
+		shopifyCare,
+		{ name: "WordPress website maintenance checklist", href: "/blog/wordpress-website-maintenance-checklist" },
+	],
 	[shopifyCare.href]: [shopifyDevelopment, shopifyDeveloper, wordpressCare],
 	[speedOptimization.href]: [wordpressDeveloper, shopifyDeveloper, wordpressCare, shopifyCare],
 };

@@ -8,6 +8,7 @@ import { absoluteUrl } from "@/lib/site";
 const PREVIOUS_UPDATE = new Date("2026-12-11");
 const LINKING_UPDATE = new Date("2026-12-12");
 const PRICING_UPDATE = new Date("2026-12-13");
+const CARE_PLAN_UPDATE = new Date("2026-12-15");
 const UPDATED_PAGES = new Set(["/", "/work", "/case-studies", "/services", "/about"]);
 const PRICING_UPDATED_PAGES = new Set(["/", "/services", "/pricing", "/contact", "/blog"]);
 
@@ -20,7 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		})),
 		...Object.values(developerPages).map(({ path }) => ({ url: absoluteUrl(path), lastModified: PRICING_UPDATE })),
 		...Object.values(costGuides).map(({ path, dateModified }) => ({ url: absoluteUrl(path), lastModified: dateModified })),
-		...services.map((service) => ({ url: absoluteUrl(`/services/${service.slug}`), lastModified: PRICING_UPDATE })),
+		...services.map((service) => ({
+			url: absoluteUrl(`/services/${service.slug}`),
+			lastModified: service.slug === "wordpress-care-plans" ? CARE_PLAN_UPDATE : PRICING_UPDATE,
+		})),
 		// Only case studies that are open to indexing; thin ones are noindex until confirmed
 		...caseStudies.filter((item) => item.indexable).map((item) => ({ url: absoluteUrl(`/case-studies/${item.slug}`), lastModified: LINKING_UPDATE })),
 		...blogPosts.map((post) => ({ url: absoluteUrl(`/blog/${post.slug}`), lastModified: post.dateModified })),
