@@ -40,6 +40,7 @@ export const inquiryServices = [
 	{ value: "wordpress-website", label: "WordPress website or redesign" },
 	{ value: "wordpress-theme", label: "WordPress theme" },
 	{ value: "wordpress-plugin", label: "WordPress plugin" },
+	{ value: "woocommerce", label: "WooCommerce store or fixes" },
 	{ value: "shopify", label: "Shopify storefront" },
 	{ value: "web-app", label: "Web application (Laravel / PHP)" },
 	{ value: "wordpress-care-plans", label: "WordPress care plan" },
@@ -122,6 +123,7 @@ export type CarePlatform = (typeof pricing.care.platforms)[number];
 export type ServiceSlug =
 	| "custom-website-development"
 	| "wordpress-development"
+	| "woocommerce-development"
 	| "shopify-development"
 	| "laravel-development"
 	| "wordpress-care-plans"
@@ -210,7 +212,8 @@ export interface Service {
 	processHeading: string;
 	process?: { label: string; text: string }[];
 	carePlatform?: CarePlatform["id"];
-	faqs: { question: string; answer: string }[];
+	projectPricing?: { note: string; links: { name: string; href: string }[] };
+	faqs: { question: string; answer: string; link?: { name: string; href: string } }[];
 	cta: string;
 	ctaHeading?: string;
 }
@@ -466,6 +469,62 @@ export const services: Service[] = [
 			{ question: "Do you test and fix the application after delivery?", answer: "Yes. Projects are carried through delivery, testing and fixes, and staged releases make each step easier to check." },
 		],
 		cta: "Discuss my web application",
+	},
+	{
+		slug: "woocommerce-development",
+		inquiry: "woocommerce",
+		name: "WooCommerce development",
+		seoTitle: "WooCommerce Development Services — Zeshan Saleem",
+		seoDescription: `WooCommerce development services for US and worldwide stores. Get help with setup, checkout, or migration. WordPress business websites from $${pricing.rates.wordpressWebsite.amount}.`,
+		h1: "WooCommerce development services",
+		opening: `I build and improve WooCommerce stores for businesses in the US and worldwide. I work remotely from ${profile.location} with daily overlap during US business hours. I’ve been building websites since ${profile.since} and have delivered ${profile.websitesDelivered} websites, including ${profile.wordpressSites} WordPress sites and ${profile.shopifyStores} Shopify stores.`,
+		question: "What I build and fix in WooCommerce",
+		answer: [
+			"Start with the products you sell, where you ship, and what should happen after a customer places an order. Those details determine the catalog, checkout, and settings your team needs. For an existing store, I review the current theme, extensions, and order flow before proposing changes.",
+			"Catalog structure matters when shoppers choose among sizes, finishes, or packs. I plan the attributes and variations around how you manage stock and what customers need to compare. That structure also gives your team a predictable way to add products after launch.",
+		],
+		included: [
+			"New store setup with product categories, attributes, variations, and stock settings.",
+			"Checkout and payment gateway setup, including Stripe or PayPal where agreed and supported by your account.",
+			"Shipping zones, delivery methods, and tax settings configured to the rules you provide. Confirm tax obligations with your own advisor.",
+			"Product filters and search so shoppers can narrow a catalog by the details that matter to them.",
+			"Speed and checkout fixes, with testing on the pages or order steps affected by the change.",
+			"Migration into WooCommerce, quoted separately after reviewing product data, order history, and redirects.",
+		],
+		examples: [],
+		inquiryTips: [
+			"Your current site or a reference store, plus a sample of the products and variations you sell.",
+			"Where you sell and ship, which payment methods you need, and whether any shipping or tax rules have already been confirmed.",
+			"Any apps or systems that need order or stock data, your target launch date, and which features must be ready on day one.",
+			"For a fix, share the affected page, the steps that reproduce the problem, and whether it happens on mobile or desktop.",
+		],
+		processHeading: "How a WooCommerce project runs",
+		process: [
+			{ label: "Brief.", text: "We review your catalog, order flow, integrations, and launch priorities. If you are moving a store, we agree which data and URLs need to carry over." },
+			{ label: "Fixed quote and milestones.", text: "I confirm the deliverables, payment milestones, and what I need from you before work starts. New requirements can be scoped separately." },
+			{ label: "Staging build.", text: "I set up the agreed features on a staging site so you can review product pages, filters, and checkout before they reach customers." },
+			{ label: "Test orders.", text: "We check product variations, available delivery options, payment, totals, and order emails with representative orders. I also check the buying flow on mobile." },
+			{ label: "Launch.", text: "After approval, I publish the agreed changes and repeat the important checks on the live store. For a migration, we agree on the timing of the final import." },
+			{ label: "Optional care plan.", text: "After launch, you can arrange ongoing updates, backups, and monitoring. We confirm who manages the site and where to find the relevant account details." },
+		],
+		projectPricing: {
+			note: "I quote WooCommerce store work after reviewing your brief and confirming the scope. The rates below cover related services. You pay by milestone via PayPal or bank transfer, and you own your site, domain, and the code I write for the project.",
+			links: [
+				{ name: `WordPress business website from $${pricing.rates.wordpressWebsite.amount}`, href: "/pricing" },
+				{ name: `Small fixes $${pricing.rates.hourly.amount}/hr`, href: "/pricing#usd-pricing-heading" },
+				{ name: `WordPress care plans $${pricing.care.tiers.basic.monthly}/$${pricing.care.tiers.growth.monthly}/$${pricing.care.tiers.pro.monthly}/mo`, href: "/services/wordpress-care-plans" },
+				{ name: `Speed optimization from $${pricing.rates.speedOptimization.amount}`, href: "/services/speed-optimization" },
+			],
+		},
+		faqs: [
+			{ question: "How long does a WooCommerce build take?", answer: "I confirm a timeline with the quote. The catalog, custom checkout steps, product data, and speed of approvals all affect it. An existing store migration also needs time to verify transferred data and redirects." },
+			{ question: "Should I choose WooCommerce or Shopify?", answer: "WooCommerce fits a WordPress site that needs an integrated store and control over its hosting and extensions. Shopify can suit a team that wants hosted commerce and managed platform updates. See my", link: { name: "WordPress and Shopify comparison", href: "/blog/wordpress-vs-shopify-which-platform-to-choose" } },
+			{ question: "Can you fix an existing WooCommerce store?", answer: "Yes. I can review issues with product pages, checkout, or performance. Share the steps that reproduce the problem and any recent changes. I plan a fix and test it on staging when available." },
+			{ question: "What do you need to start?", answer: "Send your URL, a sample product list, your selling regions, and the payment and shipping methods you use. For an existing store, list any essential extensions or integrations so we can plan around them." },
+			{ question: "Do you work during US business hours?", answer: "Yes. My schedule overlaps with US business hours daily for calls and reviews. I share written updates between calls so your team can review decisions at a convenient time." },
+		],
+		cta: "Discuss my WooCommerce store",
+		ctaHeading: "What does your WooCommerce store need?",
 	},
 	...supportServices,
 ];

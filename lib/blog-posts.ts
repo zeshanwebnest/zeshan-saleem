@@ -100,45 +100,125 @@ const rawPosts: BlogPost[] = [
 	{
 		slug: "shopify-store-customization-guide",
 		service: "shopify-development",
-		title: "A Practical Guide to Shopify Store Customization",
-		description: "Learn which Shopify customizations matter most for small and medium stores, from brand styling and product pages to safe theme code changes you can test first.",
+		schemaType: "Article",
+		title: "Shopify Store Customization Guide",
+		description: `Plan Shopify store customization for themes, product pages, carts, and checkout. Learn what your plan allows. Theme customization starts at $${pricing.rates.shopifyTheme.amount}.`,
 		keywords: ["Shopify customization", "Shopify store customization", "customize Shopify theme", "Shopify product page optimization"],
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
-		readMinutes: 4,
-		intro: "A Shopify store does not need to look like every other store. With the theme editor and a few careful code changes, you can make your brand stand out, improve product pages and make checkout easier to use. This guide covers the customizations that matter most for small and medium businesses.",
+		dateModified: "2026-12-15",
+		readMinutes: 0,
+		intro: "Shopify store customization includes changes to your storefront layout, product information, navigation, cart, and supported checkout settings. The right change depends on the problem your shoppers face. A clearer size guide is a different project from a product finder for a large catalog. This guide explains which work fits your current theme, when an app helps, and what to test before publishing.",
 		sections: [
 			{
 				heading: "Start with the theme and your brand",
 				paragraphs: [
-					"Choose a theme that fits your product type, then adjust colors, fonts and spacing in the theme editor so they match your brand. Keep the number of fonts and colors small, because a consistent look builds trust.",
+					"Choose a theme that fits your product type, then adjust colors, fonts, and spacing in the theme editor. Keep the number of styles manageable so new pages feel consistent. Upload logos at the right size and check the mobile header before adding features.",
 					[
-						"Upload logos at the right size and check the header on a phone before changing anything else. If you need a layout the editor cannot produce, a ",
-						{ href: "/shopify-developer", label: "developer who customizes Shopify themes" },
-						" can review your current theme before you replace it.",
+						"Try a few real products in a preview. A theme can look good in a demo and still make it hard to compare your variants. Decide what shoppers need to do first, then ",
+						{ href: "/blog/custom-shopify-theme-vs-ready-made-theme", label: "compare ready-made and custom Shopify themes" },
+						".",
 					],
+					"Write down the page, the problem, and the action you want to make easier. If shoppers ask the same sizing question, put the answer near the size picker and check it on a phone. That gives you a concrete change to review before you spend time redesigning the whole page.",
+				],
+			},
+			{
+				heading: "Theme edits, a custom theme, or an app?",
+				paragraphs: [
+					[
+						"Start with the least work that solves the problem. My ",
+						{ href: "/services/shopify-development", label: "Shopify development service" },
+						" covers changes to an existing theme as well as custom storefront builds. Each option carries different costs after launch.",
+					],
+				],
+				bullets: [
+					"Customize the existing theme for changes such as a new product section, a clearer cart, or an announcement bar. Your team keeps working in a familiar editor.",
+					"Build a custom theme when you need a different structure across many templates, such as guided product selection. Plan for design, development, testing, and future updates.",
+					"Use an app when you need ongoing functionality such as reviews or a bundle workflow. Check theme compatibility, monthly or usage charges, and what happens to stored data if you remove it.",
+				],
+			},
+			{
+				heading: "Homepage and collection improvements",
+				paragraphs: [
+					[
+						"Give the homepage a clear route into your catalog. An announcement bar can flag a delivery deadline, and a curated collection can help shoppers start browsing. For products that differ by size, power, or compatibility, see how to plan ",
+						{ href: "/blog/shopify-homepage-product-filters", label: "Shopify filters on the homepage" },
+						" before adding controls.",
+					],
+					"Start with clean product data. If the same attribute has two spellings, shoppers can miss products even when the filter looks right. Check collection pages with filters applied, cleared, and left with zero results.",
 				],
 			},
 			{
 				heading: "Improve your product pages",
 				paragraphs: [
-					"Product pages do most of the selling. Write clear titles, show photos from several angles, and list the details customers ask about first, such as size, materials, delivery time and returns.",
+					"Write clear titles, show useful photos, and put sizing, materials, delivery, and returns near the purchase decision. Store repeatable details such as dimensions in product metafields so each product can display the right values in a shared template.",
+					"Badges can identify meaningful differences such as a material or stock status. Keep the criteria consistent. Bundles need more testing because selected items, inventory, discounts, and order lines must still make sense together. Test sold-out variants as well as the products you expect most visitors to buy.",
+					"Pick two or three products with genuinely different options when testing a shared template. Use a product with missing metafield values as well. Make sure empty fields leave the layout readable and that choosing a variant updates the relevant image, price, and availability. Test the page again after adding a product through the admin.",
+				],
+			},
+			{
+				heading: "Cart and checkout customization limits",
+				paragraphs: [
+					"You can often adjust a cart page or drawer in the storefront theme. Check quantity changes, removing items, discounts, and the route into checkout. Shopify checkout uses a separate editor and supported apps or extensions.",
 					[
-						"Add reviews where you have them, and a short comparison if your range has similar products. Test each product page on a phone, because small layout problems are easy to miss on a desktop screen. If shoppers need to compare several specs before opening a product, read the guide to ",
-						{ href: "/blog/shopify-homepage-product-filters", label: "planning Shopify product filters" },
+						"Standard branding can be configured in the checkout editor where supported. Apps that use UI extensions on the information, shipping, and payment steps require Shopify Plus. Some changes to the thank-you or order status pages are available on Basic and higher plans. Verify an app and your plan against ",
+						{ href: "https://help.shopify.com/en/manual/checkout-settings/checkout-customization", label: "Shopify’s checkout customization rules" },
+						" before committing to a change.",
+					],
+					"If shoppers need to see delivery information earlier, consider a product-page note or cart message using the information you can confirm at that stage. Check that it agrees with the rates and delivery options shoppers actually see after entering their address. Test both a destination you serve and a destination you do not.",
+				],
+			},
+			{
+				heading: "How apps affect storefront speed",
+				paragraphs: [
+					[
+						"Some apps add scripts, images, or requests to pages where visitors never use their features. Keep a list of app embeds and test the homepage, a collection, and a product page after each change. If a page already feels slow, use a ",
+						{ href: "/services/speed-optimization", label: "storefront performance audit" },
+						" to identify the source before replacing apps.",
+					],
+					"Removing an app can affect a visible feature or leave old theme code behind. Check dependencies before removal and compare the same pages afterward under similar conditions.",
+				],
+			},
+			{
+				heading: "What does Shopify customization cost?",
+				paragraphs: [
+					[
+						"The quote depends on how many templates need changes, how much product data is ready, and which apps or integrations must work. See my ",
+						{ href: "/shopify-store-cost", label: "Shopify store cost guide" },
+						" to budget for the subscription, theme license, and app charges separately.",
+					],
+					[
+						`My Shopify stores start at $${pricing.rates.shopifyStore.amount}, theme customization starts at $${pricing.rates.shopifyTheme.amount}, and small fixes are $${pricing.rates.hourly.amount}/hr. I confirm the scope before work starts. See the `,
+						{ href: "/pricing", label: "full pricing and quote options" },
 						".",
 					],
+					[
+						"For ongoing updates or small changes after launch, I offer ",
+						{ href: "/services/shopify-care-plans", label: "Shopify care plans" },
+						` at $${basic.monthly}/mo for Basic, $${growth.monthly}/mo for Growth, and $${pro.monthly}/mo for Pro.`,
+					],
+					"When comparing estimates, ask which templates, sections, and app setups are included. Confirm who supplies copy, images, translations, and product data. If a task will require a paid app or a license, record its recurring fee separately so you can compare the total cost of keeping the change in place.",
 				],
 			},
 			{
 				heading: "Customize with care",
 				paragraphs: [
 					[
-						"When the theme editor is not enough, ",
-						{ href: "/services/shopify-development", label: "custom Shopify storefront development" },
-						" can add features such as size guides and comparison sections. Make changes in a duplicate of your live theme, and keep a backup of the original files.",
+						"Work on a duplicate of the published theme and keep a backup of the original. Agree on what counts as done before editing and share a preview for review. You can see examples of this work in my ",
+						{ href: "/shopify-developer", label: "Shopify developer portfolio" },
+						".",
 					],
-					"Test every product, cart and checkout flow after each change. Avoid installing many apps for small jobs, because every app adds scripts that can slow the store down.",
+					"Theme previews share store-wide settings and product data. Plan changes to those settings separately. Before publication, test variations, add-to-cart, quantities, shipping, and order emails. Use an appropriate test-order method to check checkout and keep the prior theme available for rollback.",
+					[
+						"Keep a brief record of edits and app embeds so a future update has a test list. When updating a theme, review the new draft and check whether code changes carried over. Repeat the checks for the templates that use those changes. See ",
+						{ href: "https://help.shopify.com/en/manual/online-store/themes/managing-themes/updating-themes", label: "Shopify’s theme update guidance" },
+						".",
+					],
+					[
+						"If you want help scoping a change, ",
+						{ href: "/contact", label: "send me your store URL" },
+						" with the affected pages, the problem shoppers are running into, and the theme or apps already involved.",
+					],
 				],
 			},
 		],
@@ -878,12 +958,15 @@ const extras: Record<string, Pick<EnrichedBlogPost, "category" | "keyPoints" | "
 	"shopify-store-customization-guide": {
 		category: "Shopify",
 		keyPoints: [
-			"Start with your theme settings and brand before writing any code.",
-			"Product pages do most of the selling: invest in titles, photos and key details.",
-			"Make deeper code changes on a duplicate theme and test them before publishing.",
+			"Use a theme edit for changes your current layout can support.",
+			"Check plan limits before committing to checkout changes.",
+			"Keep a backup and run test orders before publishing.",
 		],
 		faqs: [
-			{ question: "Can I customize a Shopify theme without code?", answer: "Yes. The theme editor lets you change colors, fonts, images and section order without code. Custom layouts and features beyond the theme's sections usually need changes to the theme files." },
+			{ question: "Can a Shopify store be fully customized?", answer: "You can change much of the storefront through themes and apps. Shopify controls checkout, so the changes your store can make there depend on your plan and supported extensions." },
+			{ question: "How long does Shopify customization take?", answer: "It depends on how many layouts, products, and integrations the work affects. A single section differs from a theme rebuild. I confirm time for preview, feedback, and checkout testing in the quote." },
+			{ question: "Will my customizations break after a theme update?", answer: "Theme settings can carry over to a supported update. Custom code or app changes can conflict, so save a backup and test the updated draft before publishing it." },
+			{ question: "Should I customize it myself or work with a developer?", answer: "Use the theme editor for supported content and layout changes. A developer can help if the work touches shared templates, product data, app dependencies, or code you need to maintain after launch." },
 		],
 		caseStudy: "evoptix",
 	},

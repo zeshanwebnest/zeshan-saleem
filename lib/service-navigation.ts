@@ -23,6 +23,11 @@ const shopifyDevelopment: ServiceCard = {
 	description: "Shopify storefronts with custom themes, product discovery, and store integrations.",
 	project: "evoptix",
 };
+const woocommerceDevelopment: ServiceCard = {
+	name: "WooCommerce development",
+	href: "/services/woocommerce-development",
+	description: "WooCommerce store setup, product and checkout improvements, and migrations scoped to your catalog.",
+};
 const wordpressDeveloper: ServiceCard = {
 	name: developerPages.wordpress.service.name,
 	href: developerPages.wordpress.path,
@@ -64,7 +69,7 @@ const speedOptimization: ServiceCard = {
 export const footerServiceLinks: ServiceLink[] = [wordpressDevelopment, shopifyDevelopment, wordpressDeveloper, shopifyDeveloper, customWebsite, webApplication];
 
 export const serviceGroups = [
-	{ id: "development", name: "Development", entries: [wordpressDevelopment, shopifyDevelopment, customWebsite, webApplication] },
+	{ id: "development", name: "Development", entries: [wordpressDevelopment, shopifyDevelopment, woocommerceDevelopment, customWebsite, webApplication] },
 	{ id: "developer", name: "Developer", entries: [wordpressDeveloper, shopifyDeveloper] },
 	{ id: "care-speed", name: "Care & speed", entries: [wordpressCare, shopifyCare, speedOptimization] },
 ];
@@ -74,7 +79,8 @@ const wordpressParts = getService("wordpress-development")?.parts?.filter(({ id 
 	.map(({ id, name }) => ({ name, href: `#${id}` })) ?? [];
 
 export const relatedServiceLinks: Partial<Record<string, ServiceLink[]>> = {
-	[wordpressDevelopment.href]: [wordpressDeveloper, wordpressCare, speedOptimization, ...wordpressParts],
+	[wordpressDevelopment.href]: [wordpressDeveloper, woocommerceDevelopment, wordpressCare, speedOptimization, ...wordpressParts],
+	[woocommerceDevelopment.href]: [wordpressDevelopment, wordpressDeveloper, { name: "WordPress website cost guide", href: "/wordpress-website-cost" }],
 	[shopifyDevelopment.href]: [shopifyDeveloper, shopifyCare, speedOptimization],
 	[wordpressDeveloper.href]: [wordpressDevelopment, wordpressCare, speedOptimization, pricingLink],
 	[shopifyDeveloper.href]: [shopifyDevelopment, shopifyCare, speedOptimization, pricingLink],

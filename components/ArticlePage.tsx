@@ -168,7 +168,7 @@ export default function ArticlePage({ post, path, articleType = post.schemaType 
 						<div className="author-box">
 							<Image src={profile.photo} alt="" width={64} height={64} />
 							<p>
-								<strong>Written by {profile.name}</strong>
+								<strong>Written by {profile.name}</strong>{" "}
 								Freelance WordPress, Shopify, and Laravel developer for clients in the US and worldwide. Building websites since {profile.since}.{" "}
 								<Link href="/about">About me</Link>
 							</p>

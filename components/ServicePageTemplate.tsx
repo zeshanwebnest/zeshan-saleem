@@ -11,6 +11,7 @@ import { absoluteUrl } from "@/lib/site";
 const carePriceSummary = `Care plans from $${pricing.care.tiers.basic.monthly}/mo`;
 const priceSummaries: Record<ServiceSlug, string> = {
 	"wordpress-development": `Websites from $${pricing.rates.wordpressWebsite.amount} · ${carePriceSummary}`,
+	"woocommerce-development": "WooCommerce store work quoted after your brief",
 	"shopify-development": `Stores from $${pricing.rates.shopifyStore.amount} · Theme customization from $${pricing.rates.shopifyTheme.amount} · ${carePriceSummary}`,
 	"custom-website-development": `Projects from $${pricing.rates.wordpressWebsite.amount}`,
 	"laravel-development": `Hourly $${pricing.rates.hourly.amount}/hr · fixed quote per project`,
@@ -82,7 +83,11 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 				data={{
 					"@context": "https://schema.org",
 					"@type": "FAQPage",
-					mainEntity: service.faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+					mainEntity: service.faqs.map(({ question, answer, link }) => ({
+						"@type": "Question",
+						name: question,
+						acceptedAnswer: { "@type": "Answer", text: link ? `${answer} ${link.name}.` : answer },
+					})),
 				}}
 			/>
 			<header className="page-header">
@@ -197,18 +202,20 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 				);
 			})}
 
-			<section className="section" aria-labelledby="work-heading">
-				<div className="container">
-					<div className="section-head">
-						<h2 id="work-heading">Related work</h2>
-						<Link href="/work" className="text-link arrow">
-							All work
-						</Link>
+			{examples.length > 0 && (
+				<section className="section" aria-labelledby="work-heading">
+					<div className="container">
+						<div className="section-head">
+							<h2 id="work-heading">Related work</h2>
+							<Link href="/work" className="text-link arrow">
+								All work
+							</Link>
+						</div>
+						{landing && <p className="panel-intro">{landing.portfolioSummary}</p>}
+						<CaseList projects={examples} />
 					</div>
-					{landing && <p className="panel-intro">{landing.portfolioSummary}</p>}
-					<CaseList projects={examples} />
-				</div>
-			</section>
+				</section>
+			)}
 
 			<section className="section" aria-labelledby="process-heading">
 				<div className="container">
@@ -236,7 +243,7 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 							{service.faqs.map((faq) => (
 								<div key={faq.question} style={{ marginBottom: 22 }}>
 									<h3 style={{ fontSize: "1.05rem", marginBottom: 6 }}>{faq.question}</h3>
-									<p>{faq.answer}</p>
+									<p>{faq.answer}{faq.link && <>{" "}<Link href={faq.link.href}>{faq.link.name}</Link>.</>}</p>
 								</div>
 							))}
 						</div>
@@ -274,9 +281,20 @@ export default function ServicePageTemplate(props: { service: Service } | Develo
 									<li key={item}>{item}</li>
 								))}
 							</ul>
-							<p>
-								{landing ? "Pricing depends on the scope of your project." : carePlatform ? <>See <Link href="/pricing">all monthly care plans and project rates</Link>.</> : <>Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.</>}
-							</p>
+							{service.projectPricing ? (
+								<>
+									<h3>Pricing and project scope</h3>
+									<p>{service.projectPricing.note}</p>
+									<ul className="divided-list">
+										{service.projectPricing.links.map(({ name, href }) => <li key={href}><Link href={href}>{name}</Link></li>)}
+									</ul>
+									<p>Send your store details through the <Link href="/contact">project inquiry form</Link>.</p>
+								</>
+							) : (
+								<p>
+									{landing ? "Pricing depends on the scope of your project." : carePlatform ? <>See <Link href="/pricing">all monthly care plans and project rates</Link>.</> : <>Pricing depends on scope. See <Link href="/pricing">how projects are scoped and priced</Link>.</>}
+								</p>
+							)}
 						</div>
 					</div>
 				</div>
