@@ -13,14 +13,19 @@ const CASE_STUDY_UPDATE = new Date("2026-12-17");
 const UPDATED_PAGES = new Set(["/", "/work", "/case-studies", "/services", "/about"]);
 const PRICING_UPDATED_PAGES = new Set(["/", "/services", "/pricing", "/contact", "/blog"]);
 const UPDATED_SERVICE_SLUGS = new Set(["wordpress-care-plans", "wordpress-development", "woocommerce-development"]);
-const UPDATED_CASE_STUDY_SLUGS = new Set(["evoptix", "advantage", "electric-miles", "invest-loft"]);
+const UPDATED_CASE_STUDY_LISTINGS = new Set(["/work", "/case-studies"]);
+const UPDATED_CASE_STUDY_SLUGS = new Set(["copper-essentials", "evoptix", "advantage", "electric-miles", "invest-loft"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	const pages = ["/", "/work", "/case-studies", "/services", "/about", "/contact", "/pricing", "/blog"];
 	return [
 		...pages.map((path) => ({
 			url: absoluteUrl(path),
-			lastModified: path === "/services" || path === "/contact" ? SERVICE_UPDATE : PRICING_UPDATED_PAGES.has(path) ? PRICING_UPDATE : UPDATED_PAGES.has(path) ? LINKING_UPDATE : PREVIOUS_UPDATE,
+			lastModified: UPDATED_CASE_STUDY_LISTINGS.has(path)
+				? CASE_STUDY_UPDATE
+				: path === "/services" || path === "/contact"
+					? SERVICE_UPDATE
+					: PRICING_UPDATED_PAGES.has(path) ? PRICING_UPDATE : UPDATED_PAGES.has(path) ? LINKING_UPDATE : PREVIOUS_UPDATE,
 		})),
 		...Object.values(developerPages).map(({ path }) => ({ url: absoluteUrl(path), lastModified: PRICING_UPDATE })),
 		...Object.values(costGuides).map(({ path, dateModified }) => ({ url: absoluteUrl(path), lastModified: dateModified })),

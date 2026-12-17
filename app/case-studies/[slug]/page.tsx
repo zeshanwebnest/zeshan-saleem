@@ -38,7 +38,7 @@ export default async function CaseStudyPage({ params }: Props) {
 		.slice(0, 3)
 		.map((post) => ({ label: post.title, href: `/blog/${post.slug}` }));
 	const relatedLinks = [...(project.relatedLinks ?? []), ...guideLinks];
-	const faqs = [
+	const faqs = project.faqs ?? [
 		{ question: `What was Zeshan Saleem's role on ${project.name}?`, answer: `${project.role}. ${project.contribution}` },
 		project.need ? { question: `What did ${project.name} need?`, answer: project.need } : null,
 		{ question: `What was built for ${project.name}?`, answer: project.built.join(". ").replace(/\.\.+/g, ".") + "." },
@@ -114,6 +114,34 @@ export default async function CaseStudyPage({ params }: Props) {
 			<section className="section" style={{ borderTop: 0 }} aria-label="Case study">
 				<div className="container case-layout">
 					<div>
+						{project.results && (
+							<section className="case-section" aria-labelledby="results-heading">
+								<h2 id="results-heading">Results at a glance</h2>
+								<dl className="kinds">
+									{project.results.metrics.map((metric) => (
+										<div key={metric.label}>
+											<dt>{metric.label}</dt>
+											<dd><strong>{metric.value}</strong></dd>
+											<dd className="small">{metric.note}</dd>
+										</div>
+									))}
+								</dl>
+								<p>{project.results.comparison}</p>
+								<h3>Net sales by month</h3>
+								<dl className="info-table">
+									{project.results.monthlyNetSales.map((entry) => (
+										<div key={entry.period}>
+											<dt>{entry.period}</dt>
+											<dd>{entry.amount}</dd>
+										</div>
+									))}
+								</dl>
+								<figure className="shot" style={{ marginTop: 28 }}>
+									<Image src={project.results.graphic.src} alt={project.results.graphic.alt} placeholder="blur" sizes="(min-width: 1260px) 780px, 94vw" />
+									{project.results.graphic.caption && <figcaption>{project.results.graphic.caption}</figcaption>}
+								</figure>
+							</section>
+						)}
 						{project.need && (
 							<section className="case-section" aria-labelledby="brief-heading">
 								<span className="label">The brief</span>
@@ -124,7 +152,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
 						<section className="case-section" aria-labelledby="built-heading">
 							<span className="label">My contribution</span>
-							<h2 id="built-heading">{project.deliveryHighlights ? "What was delivered" : "What I built"}</h2>
+							<h2 id="built-heading">{project.builtHeading ?? (project.deliveryHighlights ? "What was delivered" : "What I built")}</h2>
 							<ul className="divided-list">
 								{(project.deliveryHighlights ?? project.built).map((item) => (
 									<li key={item}>{item}</li>
@@ -199,7 +227,7 @@ export default async function CaseStudyPage({ params }: Props) {
 							)}
 							<dt>Service</dt>
 							<dd>
-								<Link href={`/services/${service.slug}`}>{service.name}</Link>
+							<Link href={`/services/${service.slug}`}>{project.serviceLinkLabel ?? service.name}</Link>
 							</dd>
 							{project.liveUrl && (
 								<>

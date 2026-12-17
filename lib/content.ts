@@ -3,6 +3,8 @@
 // Do not add outcomes, metrics, clients, stacks or features here unless they can be verified.
 
 import type { StaticImageData } from "next/image";
+import copperEssentialsHome from "@/public/images/case-studies/copper-essentials-home.png";
+import copperEssentialsSales from "@/public/images/case-studies/copper-essentials-sales-stats.png";
 import evoptixFilters from "@/public/images/work/evoptix/evoptix-homepage-filters.webp";
 import evoptixThumb from "@/public/images/work/evoptix/evoptix-filters-thumb.webp";
 import evoptixFinder from "@/public/images/work/evoptix/evoptix-charger-finder.webp";
@@ -535,7 +537,7 @@ export const getService = (slug: string) => services.find((service) => service.s
 /* Case studies                                                        */
 /* ------------------------------------------------------------------ */
 
-export type CaseStudySlug = "evoptix" | "autofocuss-marketing" | "electric-miles" | "advantage" | "invest-loft" | "scout-court";
+export type CaseStudySlug = "copper-essentials" | "evoptix" | "autofocuss-marketing" | "electric-miles" | "advantage" | "invest-loft" | "scout-court";
 
 export interface CaseImage {
 	src: StaticImageData;
@@ -573,7 +575,15 @@ export interface CaseStudy {
 	/** The brief: what the client needed */
 	need: string;
 	built: string[];
+	builtHeading?: string;
 	deliveryHighlights?: string[];
+	results?: {
+		metrics: { label: string; value: string; note: string }[];
+		comparison: string;
+		monthlyNetSales: { period: string; amount: string }[];
+		graphic: CaseImage;
+	};
+	faqs?: { question: string; answer: string }[];
 	visible: { title: string; text: string }[];
 	/** Where the visible features were observed */
 	visibleSource?: string;
@@ -593,6 +603,7 @@ export interface CaseStudy {
 	/** Short role label for compact tables */
 	roleShort: string;
 	stack: string[];
+	serviceLinkLabel?: string;
 	/** Monthly traffic reported by the owner, shown in the project facts */
 	traffic?: string;
 	relatedLinks?: { label: string; href: string }[];
@@ -600,7 +611,89 @@ export interface CaseStudy {
 	relatedSites?: { domain: string; url: string; note?: string }[];
 }
 
+const copperSales = {
+	december: { orders: 33, totalSales: "$2,748.84", netSales: "$2,598.20", averageOrder: "$78.73", itemsSold: 51 },
+	novemberSamePeriod: { orders: 6, netSales: "$662.87" },
+	novemberFullMonth: "$1,211.98",
+	octoberFullMonth: "$581.58",
+};
+const copperStack = ["WordPress", "WooCommerce", "Elementor", "PHP", "JavaScript"];
+
 export const caseStudies: CaseStudy[] = [
+	{
+		slug: "copper-essentials",
+		name: "Copper Essentials",
+		platform: "WooCommerce",
+		year: "2026",
+		service: "woocommerce-development",
+		featured: false,
+		contribution: "I improved the design and speed of this WooCommerce store and provide ongoing WordPress maintenance.",
+		seoTitle: "WooCommerce Developer Case Study | Copper Essentials",
+		seoDescription: `Copper Essentials WooCommerce case study on design, speed and maintenance. The store recorded ${copperSales.december.orders} orders and ${copperSales.december.totalSales} in total sales from Dec 1–17, 2026.`,
+		h1: "WooCommerce developer for Copper Essentials",
+		intro: "I worked as the WooCommerce developer for Copper Essentials, an existing store that sells pure copper drinkware and jewelry to US customers. I improved the storefront design and speed, fixed checkout and shipping issues, and maintain the live store.",
+		need: "Copper Essentials needed improvements to its live WooCommerce store. The work covered the storefront, category and product pages, mobile layouts, and the path from checkout to shipping. It also included site speed, search metadata, security and ongoing maintenance.",
+		builtHeading: "What was delivered",
+		built: [
+			"Storefront design improvements, updated category and product pages, and mobile layout fixes.",
+			"WooCommerce speed optimization through image compression and caching.",
+			"Checkout and shipping fixes, plus a fix for the coupon email.",
+			"SEO setup for page titles and meta descriptions.",
+			"Security hardening with Wordfence and ongoing WordPress and WooCommerce maintenance.",
+		],
+		results: {
+			metrics: [
+				{ label: "Orders", value: String(copperSales.december.orders), note: "December 1–17, 2026" },
+				{ label: "Total sales", value: copperSales.december.totalSales, note: "December 1–17, 2026" },
+				{ label: "Net sales compared with November", value: "About 4×", note: "December 1–17 vs. November 1–17, 2026" },
+				{ label: "Average order value", value: copperSales.december.averageOrder, note: "December 1–17, 2026" },
+			],
+			comparison: `The store sold ${copperSales.december.itemsSold} items from December 1–17, 2026. In the same period in November, it recorded ${copperSales.novemberSamePeriod.orders} orders and ${copperSales.novemberSamePeriod.netSales} in net sales. December orders were up 450% over that period, and net sales by December 17 had already more than doubled the full November total.`,
+			monthlyNetSales: [
+				{ period: "October 2026", amount: copperSales.octoberFullMonth },
+				{ period: "November 2026", amount: copperSales.novemberFullMonth },
+				{ period: "December 1–17, 2026", amount: copperSales.december.netSales },
+			],
+			graphic: {
+				src: copperEssentialsSales,
+				alt: "Copper Essentials WooCommerce sales summary with December 1–17 orders, total sales, average order value and net sales for October through December 17.",
+				caption: "WooCommerce Analytics, verified 17 December 2026.",
+			},
+		},
+		visible: [
+			{ title: "Copper product catalog", text: "Customers can browse pure copper water bottles, tumblers, mugs, sets and jewelry." },
+			{ title: "US shipping", text: "Orders ship from a US warehouse with free shipping to US customers." },
+		],
+		liveUrl: "https://copperessentials.com/",
+		liveLabel: "copperessentials.com",
+		domain: "copperessentials.com",
+		hero: {
+			src: copperEssentialsHome,
+			alt: "Textured and polished copper water bottles in the Copper Essentials homepage photo.",
+			caption: "The copperessentials.com homepage. Captured December 2026.",
+		},
+		thumb: { src: copperEssentialsHome, alt: "A row of textured and polished copper water bottles" },
+		gallery: [],
+		indexable: true,
+		role: "WordPress and WooCommerce developer",
+		roleShort: "WooCommerce developer",
+		stack: copperStack,
+		serviceLinkLabel: "WooCommerce development services",
+		faqs: [
+			{ question: "What was my role on the Copper Essentials store?", answer: "I worked as the WordPress and WooCommerce developer on the existing store. I improved its design and speed and look after ongoing maintenance." },
+			{ question: "What improvements were made to the WooCommerce store?", answer: "I improved the storefront, category and product pages, and mobile layouts. I compressed images, set up caching, fixed checkout, shipping and a coupon email, set page titles and meta descriptions, and hardened security with Wordfence." },
+			{ question: "What sales did WooCommerce Analytics record?", answer: `From December 1–17, 2026, the store recorded ${copperSales.december.orders} orders, ${copperSales.december.itemsSold} items sold, ${copperSales.december.totalSales} in total sales, ${copperSales.december.netSales} in net sales and a ${copperSales.december.averageOrder} average order value. From November 1–17, 2026, it recorded ${copperSales.novemberSamePeriod.orders} orders and ${copperSales.novemberSamePeriod.netSales} in net sales. December net sales were about four times the equivalent November period, and orders increased by 450%.` },
+			{ question: "Which tools were used on Copper Essentials?", answer: `${copperStack.join(", ")}. I used Wordfence for security hardening.` },
+			{ question: "Do I still maintain the WooCommerce store?", answer: "Yes. I provide ongoing WordPress and WooCommerce maintenance for the live Copper Essentials store." },
+		],
+		relatedLinks: [
+			{ label: "WordPress development for existing sites", href: "/services/wordpress-development" },
+			{ label: "Recent work as a WordPress developer", href: "/wordpress-developer" },
+			{ label: "WordPress care plans for ongoing maintenance", href: "/services/wordpress-care-plans" },
+			{ label: "Speed optimization for WordPress and WooCommerce", href: "/services/speed-optimization" },
+			{ label: "WordPress website cost guide", href: "/wordpress-website-cost" },
+		],
+	},
 	{
 		slug: "evoptix",
 		name: "EVoptix",
