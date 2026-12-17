@@ -33,7 +33,11 @@ export default async function CaseStudyPage({ params }: Props) {
 	const developer = getDeveloperPage(project.service);
 	const others = caseStudies.filter((item) => item.slug !== project.slug && item.featured).slice(0, 2);
 	const url = absoluteUrl(`/case-studies/${project.slug}`);
-	const guides = blogPosts.filter((post) => post.caseStudy === project.slug || post.service === project.service).slice(0, 3);
+	const guideLinks = blogPosts
+		.filter((post) => post.caseStudy === project.slug || post.service === project.service)
+		.slice(0, 3)
+		.map((post) => ({ label: post.title, href: `/blog/${post.slug}` }));
+	const relatedLinks = [...(project.relatedLinks ?? []), ...guideLinks];
 	const faqs = [
 		{ question: `What was Zeshan Saleem's role on ${project.name}?`, answer: `${project.role}. ${project.contribution}` },
 		project.need ? { question: `What did ${project.name} need?`, answer: project.need } : null,
@@ -100,7 +104,7 @@ export default async function CaseStudyPage({ params }: Props) {
 						<div className="art-hero">
 							<ProjectArt slug={project.slug} />
 						</div>
-						<figcaption>Illustration. Screenshots of the site will be added once approved.</figcaption>
+						{project.slug !== "invest-loft" && <figcaption>Illustration. Screenshots of the site will be added once approved.</figcaption>}
 					</figure>
 				) : (
 					<TypeCover project={project} />
@@ -120,12 +124,13 @@ export default async function CaseStudyPage({ params }: Props) {
 
 						<section className="case-section" aria-labelledby="built-heading">
 							<span className="label">My contribution</span>
-							<h2 id="built-heading">What I built</h2>
+							<h2 id="built-heading">{project.deliveryHighlights ? "What was delivered" : "What I built"}</h2>
 							<ul className="divided-list">
-								{project.built.map((item) => (
+								{(project.deliveryHighlights ?? project.built).map((item) => (
 									<li key={item}>{item}</li>
 								))}
 							</ul>
+							{project.deliveryHighlights && <p className="small">Tools used on this project include {project.stack.join(", ")}.</p>}
 							{project.relatedSites && (
 								<>
 									<h4 style={{ marginTop: 24 }}>Sites in my project records</h4>
@@ -235,13 +240,13 @@ export default async function CaseStudyPage({ params }: Props) {
 								{developer && <>See <Link href={developer.path}>my recent work as a {developer.service.name}</Link>. </>}
 								For a similar build, see <Link href="/pricing">how project pricing works</Link>.
 							</p>
-							{guides.length > 0 && (
+							{relatedLinks.length > 0 && (
 								<>
-									<h4>Related guides</h4>
+									<h4>{project.relatedLinks ? "Related services and guides" : "Related guides"}</h4>
 									<ul className="divided-list">
-										{guides.map((post) => (
-											<li key={post.slug}>
-												<Link href={`/blog/${post.slug}`} className="text-link arrow">{post.title}</Link>
+										{relatedLinks.map((link) => (
+											<li key={link.href}>
+												<Link href={link.href} className="text-link arrow">{link.label}</Link>
 											</li>
 										))}
 									</ul>

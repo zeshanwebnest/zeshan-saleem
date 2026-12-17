@@ -573,6 +573,7 @@ export interface CaseStudy {
 	/** The brief: what the client needed */
 	need: string;
 	built: string[];
+	deliveryHighlights?: string[];
 	visible: { title: string; text: string }[];
 	/** Where the visible features were observed */
 	visibleSource?: string;
@@ -594,6 +595,7 @@ export interface CaseStudy {
 	stack: string[];
 	/** Monthly traffic reported by the owner, shown in the project facts */
 	traffic?: string;
+	relatedLinks?: { label: string; href: string }[];
 	/** Other sites in the project records, with notes */
 	relatedSites?: { domain: string; url: string; note?: string }[];
 }
@@ -615,11 +617,20 @@ export const caseStudies: CaseStudy[] = [
 		need: "EV chargers differ by where they are installed, their power and their cable type. EVoptix needed a store where shoppers could compare those details and narrow the range from the homepage, without depending on a ready-made theme.",
 		built: [
 			"The storefront theme, built from scratch without a ready-made theme",
-			"Products and product filters on the homepage",
+			"A homepage charger finder that asks where the charger will be installed, what power is needed and which cable type to use, then shows matching chargers",
+			"Search and filters beside the product grid for brand, power, cable type, maximum price and MID meter",
+			"Product cards with key specs, price with VAT and installation, and an option to compare chargers",
 			"Automation and tracking integrations",
 		],
+		deliveryHighlights: [
+			"A custom Shopify storefront theme built from scratch.",
+			"A three-question charger finder that shows matching chargers by installation location, power and cable type.",
+			"Search and filters for brand, power, cable type, maximum price and MID meter beside the product grid.",
+			"Product cards with key specs, price with VAT and installation, and a compare option.",
+			"Automation and tracking integrations.",
+		],
 		visible: [
-			{ title: "Charger finder", text: "Three quick questions (where, power and cable) above the catalog, with a button to show matching chargers." },
+			{ title: "Charger finder", text: "Above the catalog, shoppers choose where the charger will be installed, the power they need and the cable type. A button then shows chargers that match." },
 			{ title: "Filters beside the products", text: "Search, brand, power, cable, maximum price and MID meter filters next to the product grid." },
 			{ title: "Product cards built for comparison", text: "Key specs, price with VAT and installation, and a compare option on each card." },
 		],
@@ -638,6 +649,7 @@ export const caseStudies: CaseStudy[] = [
 		role: "Shopify developer: custom theme, homepage filters and integrations",
 		roleShort: "Shopify developer",
 		stack: ["Shopify", "Liquid", "JavaScript", "HTML and CSS"],
+		relatedLinks: [{ label: "Shopify store cost guide", href: "/shopify-store-cost" }],
 	},
 	{
 		slug: "autofocuss-marketing",
@@ -695,12 +707,12 @@ export const caseStudies: CaseStudy[] = [
 		seoDescription:
 			"Zeshan Saleem built the Electric Miles website, which presents an EV charging product suite to operators, installers, asset owners and drivers.",
 		h1: "Electric Miles: a website for an EV charging product suite",
-		intro: "Electric Miles makes software for EV charging: an operator console, a driver app, an installer app and grid flexibility. I built the Electric Miles website.",
+		intro: "I built the Electric Miles website to introduce its EV charging products to charge point operators, installers, asset owners and drivers. The site explains how the products fit together and gives visitors a path to the right product or a demo.",
 		need: "Electric Miles has several connected products and several audiences: charge point operators, installers, asset owners and drivers. The website had to explain how the products fit together and lead each visitor to the right product or a demo.",
 		built: ["The Electric Miles website"],
 		visible: [
-			{ title: "One product suite, four products", text: "Installer Miles, the Electric Miles driver app, emPACT and SmartFlex, each with a short summary, key points and a link." },
-			{ title: "A demo request in the header", text: "A 'Book a demo' action stays in the header next to the product navigation." },
+			{ title: "One product suite, four products", text: "Installer Miles, the Electric Miles driver app, emPACT and SmartFlex each have a short summary, key points and a link so visitors can explore the product that fits their needs." },
+			{ title: "A demo request in the header", text: "Visitors can select “Book a demo” in the header next to the product navigation." },
 		],
 		visibleSource: "Seen on the live electricmiles.com homepage on 7 December 2026.",
 		liveUrl: "https://electricmiles.com/",
@@ -713,7 +725,6 @@ export const caseStudies: CaseStudy[] = [
 		},
 		thumb: { src: electricMilesHome, alt: "Electric Miles homepage" },
 		gallery: [{ src: electricMilesSuite, alt: "Electric Miles product suite section with cards for Installer Miles, Electric Miles, emPACT and SmartFlex", caption: "The product suite section on the homepage." }],
-		pendingNote: "Technical details and the exact scope of my work on this site will be added once confirmed.",
 		indexable: true,
 		role: "Website developer",
 		roleShort: "Website developer",
@@ -732,9 +743,16 @@ export const caseStudies: CaseStudy[] = [
 			"Zeshan Saleem built and maintains the WordPress website of Advantage Advokatbyrå, a Stockholm law firm, with practice-area pages and 7,000+ monthly visits.",
 		h1: "Advantage Advokatbyrå: a law firm website I built and maintain",
 		intro:
-			"Advantage Advokatbyrå is a law firm in Stockholm advising companies and private clients. I built the whole website on WordPress and I look after its maintenance. It receives more than 7,000 visits a month.",
+			"Advantage Advokatbyrå is a law firm in Stockholm advising companies and private clients. I built its WordPress website so visitors can browse practice areas in Swedish or English and request a consultation.",
 		need: "A Stockholm law firm needed a website that explains many areas of law to both companies and private clients, and makes it easy for a visitor to ask for legal advice.",
 		built: ["The whole website, built on WordPress in Swedish and English", "Practice-area pages, team profiles, process and FAQ sections", "The consultation form on the homepage", "Ongoing maintenance of the live site"],
+		deliveryHighlights: [
+			"The full WordPress site in Swedish and English, with a language menu in the header.",
+			"12 practice-area pages covering business and employment law, property, contracts and dispute resolution.",
+			"A homepage consultation form, team profiles, a four-step process and an FAQ section.",
+			"Ongoing maintenance of the live site.",
+			"The site receives more than 7,000 visits a month.",
+		],
 		visible: [
 			{ title: "Consultation form on the homepage", text: "Visitors can describe their legal matter and request advice straight from the first screen." },
 			{ title: "Practice-area pages", text: "Twelve areas of law on the homepage, from business and employment law to property, contracts and dispute resolution, each with its own page." },
@@ -756,7 +774,11 @@ export const caseStudies: CaseStudy[] = [
 		role: "WordPress developer: full build and ongoing maintenance",
 		roleShort: "WordPress developer",
 		stack: ["WordPress", "PHP"],
-		traffic: "7,000+ visits a month",
+		traffic: "More than 7,000 visits a month",
+		relatedLinks: [
+			{ label: "WordPress care plans for ongoing maintenance", href: "/services/wordpress-care-plans" },
+			{ label: "WordPress website cost guide", href: "/wordpress-website-cost" },
+		],
 	},
 	{
 		slug: "invest-loft",
@@ -770,21 +792,21 @@ export const caseStudies: CaseStudy[] = [
 		seoDescription:
 			"Zeshan Saleem's work on Invest Loft, a marketplace for profitable websites: custom listing and transaction features, performance work, hosting and migrations.",
 		h1: "Invest Loft: listing and transaction features for a website marketplace",
-		intro: "Invest Loft showcases profitable online businesses for sale. I worked on the platform part-time and remotely from July 2023 to November 2026.",
+		intro: "Invest Loft is a marketplace for buying and selling websites. I worked remotely as a part-time WordPress and web developer from July 2023 to November 2026. My work covered backend features for business listings and transactions, performance and user experience, and domains, hosting and migrations.",
 		need: "A marketplace for online businesses has to present each business clearly, support buying and selling, and stay fast and reliable as listings grow.",
 		built: ["Custom backend features for business listings and transactions", "Performance and UX optimization", "Domains, hosting and migrations"],
 		visible: [
-			{ title: "Business listings", text: "Listings that present each online business for sale." },
-			{ title: "Buy, sell and valuation paths", text: "Separate routes for buyers and sellers, and a request form for a free site valuation." },
+			{ title: "Business listings", text: "Each listing presents an online business for sale and gives buyers a place to review it." },
+			{ title: "Buy, sell and valuation paths", text: "Buyers and sellers had separate paths through the site, and visitors could request a free website valuation through a dedicated form." },
 		],
 		visibleSource: "Buy, sell and valuation paths seen in an archived copy of the homepage from October 2025.",
 		domain: "investloft.club",
 		gallery: [],
-		pendingNote: "The public site could not be reached on 7 December 2026, so no live link or screenshot is shown.",
 		indexable: true,
 		role: "WordPress and web developer (part-time, remote), July 2023 – November 2026",
 		roleShort: "WordPress & web developer",
 		stack: ["WordPress", "PHP", "MySQL", "JavaScript"],
+		relatedLinks: [{ label: "WordPress care plans for an existing site", href: "/services/wordpress-care-plans" }],
 	},
 	{
 		slug: "scout-court",
@@ -1031,15 +1053,15 @@ export interface ArchiveSite {
 }
 
 const archiveImages = new Set([
-	"1105social.com", "advantage.se", "advokatdoldafel-premium-website.vercel.app", "advokatdoldafel.se", "anchilex.com",
+	"1105social.com", "advantage.se", "advokatdoldafel.se", "anchilex.com",
 	"autofocuss.co.uk", "autofocuss.com", "autofocuss.in", "betriebseinrichtung.de", "clearearservices.co.uk",
 	"copperessentials.com", "corva.co.uk", "danielrazcoaching.com", "doctorlavine.com", "doctorvivekgaur.com",
 	"earcare.dynamasstech.com", "easyboba.in", "ecopure-reinigungen.ch", "electricmiles.com", "elegantnestinterior.com",
 	"fuzzlpet.com", "industrialpalm.com", "islamicschoolers.com", "itechsole.com", "mazisupplements.com",
-	"nazirestate.com", "pakreport.pk", "prestigeride.vercel.app", "pureclinic.ittechsole.com", "quranio.com",
+	"nazirestate.com", "pakreport.pk", "pureclinic.ittechsole.com", "quranio.com",
 	"raisleep.com.au", "rooted-state.com", "sabakutours.com", "sapphire-hair.ca", "shreejiibottle.in", "step-up.earth",
-	"studiors.in", "sxopehit.vercel.app", "tambi.in", "theworldofhsy.com", "titanlandscapeimprovement.com",
-	"toyotavigo.com", "trading-website-sooty-beta.vercel.app", "ugc.autofocuss.in", "windsorhandy.com",
+	"studiors.in", "tambi.in", "theworldofhsy.com", "titanlandscapeimprovement.com",
+	"toyotavigo.com", "ugc.autofocuss.in", "windsorhandy.com",
 ]);
 
 // Staging copies, unnamed development stores and hiring assessments are kept out of the public archive.
@@ -1097,11 +1119,7 @@ const rawArchive: [string, ArchiveCategory, string?][] = [
 	["itechsole.com", "WordPress"],
 	["advokatdoldafel.se", "WordPress"],
 	["tambi.in", "WordPress"],
-	["prestigeride.vercel.app", "WordPress"],
-	["trading-website-sooty-beta.vercel.app", "WordPress"],
 	["elegantnestinterior.com", "WordPress"],
-	["sxopehit.vercel.app", "WordPress"],
-	["advokatdoldafel-premium-website.vercel.app", "WordPress"],
 	["pureclinic.ittechsole.com", "WordPress"],
 	["copperessentials.com", "WordPress"],
 ];

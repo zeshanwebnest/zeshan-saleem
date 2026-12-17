@@ -9,9 +9,11 @@ const PREVIOUS_UPDATE = new Date("2026-12-11");
 const LINKING_UPDATE = new Date("2026-12-12");
 const PRICING_UPDATE = new Date("2026-12-13");
 const SERVICE_UPDATE = new Date("2026-12-15");
+const CASE_STUDY_UPDATE = new Date("2026-12-17");
 const UPDATED_PAGES = new Set(["/", "/work", "/case-studies", "/services", "/about"]);
 const PRICING_UPDATED_PAGES = new Set(["/", "/services", "/pricing", "/contact", "/blog"]);
 const UPDATED_SERVICE_SLUGS = new Set(["wordpress-care-plans", "wordpress-development", "woocommerce-development"]);
+const UPDATED_CASE_STUDY_SLUGS = new Set(["evoptix", "advantage", "electric-miles", "invest-loft"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
 	const pages = ["/", "/work", "/case-studies", "/services", "/about", "/contact", "/pricing", "/blog"];
@@ -27,7 +29,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			lastModified: UPDATED_SERVICE_SLUGS.has(service.slug) ? SERVICE_UPDATE : PRICING_UPDATE,
 		})),
 		// Only case studies that are open to indexing; thin ones are noindex until confirmed
-		...caseStudies.filter((item) => item.indexable).map((item) => ({ url: absoluteUrl(`/case-studies/${item.slug}`), lastModified: LINKING_UPDATE })),
+		...caseStudies.filter((item) => item.indexable).map((item) => ({
+			url: absoluteUrl(`/case-studies/${item.slug}`),
+			lastModified: UPDATED_CASE_STUDY_SLUGS.has(item.slug) ? CASE_STUDY_UPDATE : LINKING_UPDATE,
+		})),
 		...blogPosts.map((post) => ({ url: absoluteUrl(`/blog/${post.slug}`), lastModified: post.dateModified })),
 	];
 }
