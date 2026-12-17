@@ -637,7 +637,7 @@ export const caseStudies: CaseStudy[] = [
 		built: [
 			"Storefront design improvements, updated category and product pages, and mobile layout fixes.",
 			"WooCommerce speed optimization through image compression and caching.",
-			"Checkout and shipping fixes, plus a fix for the coupon email.",
+			"Checkout and shipping fixes, plus a mobile layout fix for the signup popup.",
 			"SEO setup for page titles and meta descriptions.",
 			"Security hardening with Wordfence and ongoing WordPress and WooCommerce maintenance.",
 		],
@@ -681,7 +681,7 @@ export const caseStudies: CaseStudy[] = [
 		serviceLinkLabel: "WooCommerce development services",
 		faqs: [
 			{ question: "What was my role on the Copper Essentials store?", answer: "I worked as the WordPress and WooCommerce developer on the existing store. I improved its design and speed and look after ongoing maintenance." },
-			{ question: "What improvements were made to the WooCommerce store?", answer: "I improved the storefront, category and product pages, and mobile layouts. I compressed images, set up caching, fixed checkout, shipping and a coupon email, set page titles and meta descriptions, and hardened security with Wordfence." },
+			{ question: "What improvements were made to the WooCommerce store?", answer: "I improved the storefront, category and product pages, and mobile layouts. I compressed images, set up caching, fixed checkout and shipping issues, corrected the signup popup layout on mobile, set page titles and meta descriptions, and hardened security with Wordfence." },
 			{ question: "What sales did WooCommerce Analytics record?", answer: `From December 1–17, 2026, the store recorded ${copperSales.december.orders} orders, ${copperSales.december.itemsSold} items sold, ${copperSales.december.totalSales} in total sales, ${copperSales.december.netSales} in net sales and a ${copperSales.december.averageOrder} average order value. From November 1–17, 2026, it recorded ${copperSales.novemberSamePeriod.orders} orders and ${copperSales.novemberSamePeriod.netSales} in net sales. December net sales were about four times the equivalent November period, and orders increased by 450%.` },
 			{ question: "Which tools were used on Copper Essentials?", answer: `${copperStack.join(", ")}. I used Wordfence for security hardening.` },
 			{ question: "Do I still maintain the WooCommerce store?", answer: "Yes. I provide ongoing WordPress and WooCommerce maintenance for the live Copper Essentials store." },
