@@ -19,7 +19,7 @@ export const personSchema = {
 	jobTitle: profile.role,
 	url: absoluteUrl("/"),
 	image: absoluteUrl(profile.photo),
-	email: `mailto:${profile.email}`,
+	email: [`mailto:${profile.email}`, `mailto:${profile.additionalEmail}`],
 	address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
 	sameAs: [profile.linkedin, "https://github.com/zeshanwebnest"],
 	alumniOf: { "@type": "CollegeOrUniversity", name: "The Islamia University of Bahawalpur" },
@@ -187,12 +187,14 @@ export function ContactSection({
 	id = "contact",
 	headingLevel = "h2",
 	defaultService,
+	showAdditionalEmail = false,
 	className = "section",
 }: {
 	location: string;
 	id?: string;
 	headingLevel?: "h1" | "h2";
 	defaultService?: string;
+	showAdditionalEmail?: boolean;
 	/** "section" for a full-width band, or "panel ..." when it sits inside the homepage panels */
 	className?: string;
 }) {
@@ -211,6 +213,14 @@ export function ContactSection({
 							<a href={`mailto:${profile.email}`} data-location={`${location}-details`}>
 								{profile.email}
 							</a>
+							{showAdditionalEmail && (
+								<>
+									<br />
+									<a href={`mailto:${profile.additionalEmail}`} data-location={`${location}-details-additional`}>
+										{profile.additionalEmail}
+									</a>
+								</>
+							)}
 						</li>
 						<li>
 							LinkedIn:{" "}

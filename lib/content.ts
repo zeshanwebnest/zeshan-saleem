@@ -22,6 +22,7 @@ export const profile = {
 	location: "Lahore, Pakistan",
 	since: 2021,
 	email: "zeshanwebnest@gmail.com",
+	additionalEmail: "hello@zeshansaleem.com",
 	phone: "+92 309 0155045",
 	linkedin: "https://www.linkedin.com/in/zeshan-saleem-khiljee/",
 	resumeUrl: "/assets/resume.pdf",

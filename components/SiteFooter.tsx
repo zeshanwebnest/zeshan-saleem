@@ -19,6 +19,10 @@ export default function SiteFooter() {
 						<a href={`mailto:${profile.email}`} data-location="footer">
 							{profile.email}
 						</a>
+						<br />
+						<a href={`mailto:${profile.additionalEmail}`} data-location="footer-additional">
+							{profile.additionalEmail}
+						</a>
 					</p>
 				</div>
 				<nav aria-label="Services">

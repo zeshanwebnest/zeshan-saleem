@@ -27,7 +27,7 @@ export default function ContactPage() {
 				<Breadcrumbs items={[{ name: "Contact", href: "/contact" }]} />
 			</div>
 			{/* The service is prefilled from ?service= in the browser, so this page stays static */}
-			<ContactSection location="contact" id="inquiry" headingLevel="h1" />
+			<ContactSection location="contact" id="inquiry" headingLevel="h1" showAdditionalEmail />
 			<section className="section" aria-labelledby="include-heading">
 				<div className="container">
 					<div className="chapter">
