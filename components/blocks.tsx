@@ -21,7 +21,12 @@ export const personSchema = {
 	image: absoluteUrl(profile.photo),
 	email: [`mailto:${profile.email}`, `mailto:${profile.additionalEmail}`],
 	address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
-	sameAs: [profile.linkedin, "https://github.com/zeshanwebnest"],
+	sameAs: [
+		profile.linkedin,
+		"https://github.com/zeshanwebnest",
+		"https://contra.com/zeshan_saleem_c3fvgokn",
+		"https://profiles.wordpress.org/zeshansaleem/",
+	],
 	alumniOf: { "@type": "CollegeOrUniversity", name: "The Islamia University of Bahawalpur" },
 	knowsAbout: ["WordPress", "WordPress theme development", "WordPress plugin development", "Shopify", "WooCommerce", "Laravel", "PHP", "MySQL", "GoHighLevel", "Technical SEO"],
 };

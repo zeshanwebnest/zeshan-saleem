@@ -66,10 +66,27 @@ const speedOptimization: ServiceCard = {
 	description: "Performance audits and agreed fixes for WordPress sites and Shopify stores.",
 };
 
+const woocommerceToShopifyMigration: ServiceCard = {
+	name: "WooCommerce to Shopify migration",
+	href: "/services/woocommerce-to-shopify-migration",
+	description: "Move an existing store to Shopify with tested data imports, redirects and a planned launch.",
+};
+const wordpressMigration: ServiceCard = {
+	name: "WordPress migration services",
+	href: "/services/wordpress-migration",
+	description: "Move a WordPress site to a new host or domain with a staging copy, launch checks and redirects where needed.",
+};
+const whiteLabelDevelopment: ServiceCard = {
+	name: "White-label web development",
+	href: "/services/white-label-development",
+	description: "WordPress and Shopify delivery for agencies, with staging previews, NDA support and milestone billing.",
+};
+
 export const footerServiceLinks: ServiceLink[] = [wordpressDevelopment, shopifyDevelopment, wordpressDeveloper, shopifyDeveloper, customWebsite, webApplication];
 
 export const serviceGroups = [
-	{ id: "development", name: "Development", entries: [wordpressDevelopment, shopifyDevelopment, woocommerceDevelopment, customWebsite, webApplication] },
+	{ id: "development", name: "Development", entries: [wordpressDevelopment, shopifyDevelopment, woocommerceDevelopment, customWebsite, webApplication, whiteLabelDevelopment] },
+	{ id: "migrations", name: "Migrations", entries: [woocommerceToShopifyMigration, wordpressMigration] },
 	{ id: "developer", name: "Developer", entries: [wordpressDeveloper, shopifyDeveloper] },
 	{ id: "care-speed", name: "Care & speed", entries: [wordpressCare, shopifyCare, speedOptimization] },
 ];
@@ -79,9 +96,12 @@ const wordpressParts = getService("wordpress-development")?.parts?.filter(({ id 
 	.map(({ id, name }) => ({ name, href: `#${id}` })) ?? [];
 
 export const relatedServiceLinks: Partial<Record<string, ServiceLink[]>> = {
-	[wordpressDevelopment.href]: [wordpressDeveloper, woocommerceDevelopment, wordpressCare, speedOptimization, ...wordpressParts],
-	[woocommerceDevelopment.href]: [wordpressDevelopment, wordpressDeveloper, { name: "WordPress website cost guide", href: "/wordpress-website-cost" }],
-	[shopifyDevelopment.href]: [shopifyDeveloper, shopifyCare, speedOptimization],
+	[wordpressDevelopment.href]: [wordpressDeveloper, woocommerceDevelopment, wordpressCare, speedOptimization, wordpressMigration, whiteLabelDevelopment, ...wordpressParts],
+	[woocommerceDevelopment.href]: [wordpressDevelopment, wordpressDeveloper, woocommerceToShopifyMigration, { name: "WordPress website cost guide", href: "/wordpress-website-cost" }],
+	[shopifyDevelopment.href]: [shopifyDeveloper, shopifyCare, speedOptimization, woocommerceToShopifyMigration, whiteLabelDevelopment],
+	[woocommerceToShopifyMigration.href]: [shopifyDevelopment, woocommerceDevelopment],
+	[wordpressMigration.href]: [wordpressDevelopment, wordpressCare, speedOptimization],
+	[whiteLabelDevelopment.href]: [wordpressDevelopment, shopifyDevelopment],
 	[wordpressDeveloper.href]: [wordpressDevelopment, wordpressCare, speedOptimization, pricingLink],
 	[shopifyDeveloper.href]: [shopifyDevelopment, shopifyCare, speedOptimization, pricingLink],
 	[wordpressCare.href]: [

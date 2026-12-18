@@ -70,6 +70,7 @@ export default function Home() {
 							url: absoluteUrl("/"),
 							image: absoluteUrl(profile.photo),
 							founder: { "@id": absoluteUrl("/#person") },
+							sameAs: personSchema.sameAs,
 							address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
 							areaServed: serviceAreas,
 							priceRange: `$${pricing.rates.wordpressWebsite.amount}+`,

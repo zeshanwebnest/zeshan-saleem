@@ -1,0 +1,39 @@
+# Zeshan Saleem
+
+> Zeshan Saleem is a freelance WordPress, WooCommerce, Shopify and Laravel developer based in Lahore, Pakistan. He works with businesses and agencies in the United States and worldwide, with daily overlap during US business hours.
+
+## Development services
+
+- [Services directory](https://www.zeshansaleem.com/services)
+- [WordPress development](https://www.zeshansaleem.com/services/wordpress-development)
+- [WooCommerce development](https://www.zeshansaleem.com/services/woocommerce-development)
+- [Shopify development](https://www.zeshansaleem.com/services/shopify-development)
+- [Custom website development](https://www.zeshansaleem.com/services/custom-website-development)
+- [Laravel web applications](https://www.zeshansaleem.com/services/laravel-development)
+- [White-label development for agencies](https://www.zeshansaleem.com/services/white-label-development)
+
+## Migrations and maintenance
+
+- [WooCommerce to Shopify migration](https://www.zeshansaleem.com/services/woocommerce-to-shopify-migration)
+- [WordPress migration services](https://www.zeshansaleem.com/services/wordpress-migration)
+- [WordPress care plans](https://www.zeshansaleem.com/services/wordpress-care-plans)
+- [Shopify care plans](https://www.zeshansaleem.com/services/shopify-care-plans)
+- [Website speed optimization](https://www.zeshansaleem.com/services/speed-optimization)
+
+## Pricing in USD
+
+WordPress business websites start at $299, Shopify stores at $399, Shopify theme customization at $499, and speed optimization at $119. Small fixes are $5/hr. The WordPress and Shopify care tiers are $99, $149 and $199 per month. Project quotes depend on the agreed work. WooCommerce to Shopify migrations receive a fixed quote after a store audit.
+
+- [Published pricing and quotes](https://www.zeshansaleem.com/pricing)
+- [WordPress website cost guide](https://www.zeshansaleem.com/wordpress-website-cost)
+- [Shopify store cost guide](https://www.zeshansaleem.com/shopify-store-cost)
+
+## Portfolio and inquiries
+
+- [About Zeshan Saleem](https://www.zeshansaleem.com/about)
+- [Portfolio and website archive](https://www.zeshansaleem.com/work)
+- [Case studies](https://www.zeshansaleem.com/case-studies)
+- [Copper Essentials WooCommerce case study](https://www.zeshansaleem.com/case-studies/copper-essentials)
+- [EVoptix Shopify case study](https://www.zeshansaleem.com/case-studies/evoptix)
+- [Guides for website owners](https://www.zeshansaleem.com/blog)
+- [Contact and project inquiries](https://www.zeshansaleem.com/contact)
