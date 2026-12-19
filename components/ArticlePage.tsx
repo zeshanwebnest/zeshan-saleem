@@ -18,6 +18,9 @@ export default function ArticlePage({ post, path, articleType = post.schemaType 
 	const ctaService = post.ctaService ? getService(post.ctaService) : service;
 	const caseStudy = post.caseStudy ? getCaseStudy(post.caseStudy) : undefined;
 	const url = absoluteUrl(path);
+	const updatedDateLabel = post.showUpdatedDate
+		? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(post.dateModified))
+		: undefined;
 	const related = relatedSlugs
 		? relatedSlugs.map((slug) => blogPosts.find((item) => item.slug === slug)).filter((item) => item !== undefined)
 		: [...blogPosts.filter((item) => item.slug !== post.slug && item.category === post.category), ...blogPosts.filter((item) => item.slug !== post.slug && item.category !== post.category)].slice(0, 3);
@@ -69,6 +72,7 @@ export default function ArticlePage({ post, path, articleType = post.schemaType 
 						<p className="lead">{post.description}</p>
 						<p className="post-meta">
 							By <Link href="/about">{profile.name}</Link> · <time dateTime={post.date}>{post.dateLabel}</time> · {post.readMinutes} min read
+							{updatedDateLabel && <> · Updated <time dateTime={post.dateModified}>{updatedDateLabel}</time></>}
 						</p>
 					</div>
 				</header>
@@ -201,9 +205,10 @@ export default function ArticlePage({ post, path, articleType = post.schemaType 
 						</Link>
 					</div>
 					<ol className="post-list">
-						{related.map((item) => (
-							<PostItem key={item.slug} post={item} />
-						))}
+						{related.map((item) => {
+							const copy = post.relatedPostCopy?.[item.slug];
+							return <PostItem key={item.slug} post={copy ? { ...item, ...copy } : item} />;
+						})}
 					</ol>
 				</div>
 			</section>

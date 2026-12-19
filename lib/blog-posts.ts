@@ -28,6 +28,8 @@ export interface BlogPost {
 	date: string
 	dateLabel: string
 	dateModified?: string
+	showUpdatedDate?: boolean
+	relatedPostCopy?: Record<string, { title: string; description: string }>
 	readMinutes: number
 	intro: string
 	sections: BlogSection[]
@@ -55,13 +57,42 @@ const rawPosts: BlogPost[] = [
 		slug: "wordpress-vs-shopify-which-platform-to-choose",
 		service: "wordpress-development",
 		title: "WordPress vs Shopify: Which Platform Should Your Business Choose?",
-		description: "Compare WordPress and Shopify on cost, control, ecommerce features and maintenance, and find out which platform suits your business before you commit to either.",
-		keywords: ["WordPress vs Shopify", "best platform for small business website", "WordPress or Shopify", "ecommerce platform comparison"],
+		description: "WordPress vs Shopify for business. Compare US build costs, ongoing expenses, checkout, SEO and maintenance before you choose a platform or plan a move.",
+		keywords: ["WordPress vs Shopify", "WordPress or Shopify for business", "WordPress vs Shopify cost", "which is better WordPress or Shopify"],
 		date: "2026-10-06",
 		dateLabel: "6 October 2026",
-		readMinutes: 5,
-		intro: "Choosing between WordPress and Shopify is one of the first decisions a business makes when it goes online. Both platforms are mature and widely used, but they solve different problems. This guide explains where each one fits, so you can choose the platform that matches your products, budget and plans for growth.",
+		dateModified: "2026-12-19",
+		showUpdatedDate: true,
+		relatedPostCopy: {
+			"how-to-hire-a-wordpress-developer": {
+				title: "What to Check When Choosing a WordPress Developer",
+				description: "Learn what to ask, what to look for in past projects and what to include in your brief before agreeing to a project.",
+			},
+		},
+		readMinutes: 0,
+		intro: "Start with what a visitor should do on a normal day. A practice that earns inquiries from service pages needs a different site from a brand that ships products across the US. For this comparison, WordPress means the self-hosted version, with WooCommerce added when the business needs a store. Shopify means the hosted commerce platform. Both can publish pages and sell products, and both can become expensive when the project depends on workarounds.",
 		sections: [
+			{
+				heading: "WordPress vs Shopify at a glance",
+				paragraphs: [
+					"The comparison below assumes you want a site your team can operate after launch. For each platform, check what comes with the base setup, what you would buy separately, and who will take responsibility for keeping it working.",
+				],
+				table: {
+					headers: ["Factor", "WordPress", "Shopify"],
+					rows: [
+						["Best for", "Service businesses, publishers and sites with custom content or workflows.", "Product-first stores that want hosted commerce and a ready checkout."],
+						["Upfront build", "Templates, content, hosting setup and any WooCommerce configuration.", "Theme setup, catalog, shipping and payment setup, and custom sections."],
+						["Monthly cost", "Hosting, support and any recurring plugin or theme licenses.", "A Shopify subscription, any recurring apps and optional support."],
+						["Hosting and security", "Choose a host and confirm who handles backups, recovery and site security.", "Shopify runs the hosting and platform. Your team still manages account access and apps."],
+						["Upkeep", "Keep WordPress, plugins and themes current and test updates.", "Shopify maintains the core platform. Review theme changes, app permissions and integrations."],
+						["SEO and content", "Flexible page types, URLs, editorial layouts and schema implementations.", "Built-in pages and blog, standard storefront URL patterns and theme-level SEO options."],
+						["Store features", "WooCommerce adds a catalog, orders and checkout. Extensions cover specialist workflows.", "Catalog, inventory, orders and checkout are built in. Apps extend them."],
+						["Checkout control", "WooCommerce allows deeper changes, subject to gateway compatibility and testing.", "Standard branding tools are available. Advanced checkout changes depend on the plan."],
+						["Scaling", "Match hosting and caching to traffic, catalog size and extension workload.", "Shopify handles platform hosting. Check theme performance and integration limits."],
+						["Portability", "Move the site files and database. Check whether licenses transfer.", "Export supported records. Plan to rebuild platform-specific themes, apps and checkout elsewhere."],
+					],
+				},
+			},
 			{
 				heading: "When WordPress makes sense",
 				paragraphs: [
@@ -70,29 +101,141 @@ const rawPosts: BlogPost[] = [
 						{ href: "/wordpress-developer", label: "WordPress developer who builds custom sites" },
 						" can help decide what belongs in the theme and what needs a plugin.",
 					],
-					"WordPress is open source, so the main costs are hosting, premium plugins and the developer you hire. You control the hosting and the code, which gives flexibility, but someone needs to keep plugins, themes and the server up to date.",
+					"WordPress makes sense when the site needs several kinds of content, such as locations, services, team profiles and guides. Reusable templates can give your staff a consistent way to publish those pages. Decide up front who will edit each type of content and what should stay fixed across the site.",
+					[
+						"If you sell products alongside that content, ",
+						{ href: "/services/woocommerce-development", label: "WooCommerce development services" },
+						" can cover catalog structure, checkout and shipping. Check your most complicated payment, booking or membership flow early. The ongoing effort often depends more on that workflow than on how many public pages you build.",
+					],
+					[
+						"You choose the host and have access to the site files and database. Before agreeing to a ",
+						{ href: "/services/wordpress-development", label: "WordPress website build or redesign" },
+						", assign ownership for updates, backups and recovery. Test changes in staging, especially on a store or a site that accepts bookings or form submissions.",
+					],
 				],
 			},
 			{
 				heading: "When Shopify makes sense",
 				paragraphs: [
-					"Shopify is built for selling. Product pages, carts, checkout, payments, shipping rules and inventory are handled by the platform, so you spend less time on the technical side of ecommerce. Shopify also manages hosting and security for you.",
+					"Shopify suits a team that spends more time managing products and orders than publishing editorial content. Start with the everyday work your team has to do. Add a product with multiple sizes, split stock between locations, apply a discount and process a refund. Test those tasks with realistic data before committing to a theme.",
 					[
 						"The trade-offs are a monthly subscription and apps that add cost as your needs grow. For unusual catalog layouts or shopping flows, ask a ",
 						{ href: "/shopify-developer", label: "Shopify developer familiar with theme code" },
 						" which changes can be made in the theme and which need an app.",
 					],
+					[
+						"When scoping a ",
+						{ href: "/services/shopify-development", label: "Shopify storefront build" },
+						", separate product discovery and theme design from checkout requirements. Standard checkout branding is available on eligible plans, while certain changes on the information, shipping and payment steps require Shopify Plus. Confirm any delivery restrictions, account rules or other requirements with ",
+						{ href: "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations", label: "Shopify’s checkout customization guidance" },
+						" before approving a build.",
+					],
+				],
+			},
+			{
+				heading: "WordPress vs Shopify costs in the US",
+				paragraphs: [
+					"Put the proposed build and the cost to operate it in the same estimate. Separate setup from recurring charges and check renewal rates after introductory terms. The table lists approximate budget factors. Actual third-party charges depend on the provider, plan, billing period, country and the features you select.",
+					[
+						`My starting prices in USD are $${pricing.rates.wordpressWebsite.amount} for a WordPress business website, $${pricing.rates.shopifyStore.amount} for a Shopify store and $${pricing.rates.shopifyTheme.amount} for Shopify theme customization. A WooCommerce build is scoped after reviewing the catalog and checkout. My small-fix rate is $${pricing.rates.hourly.amount}/hr, care plans are $${basic.monthly}/$${growth.monthly}/$${pro.monthly}/mo, and speed optimization starts at $${pricing.rates.speedOptimization.amount}. See `,
+						{ href: "/pricing", label: "published rates and what a project quote includes" },
+						".",
+					],
+					[
+						"Use the ",
+						{ href: "/wordpress-website-cost", label: "WordPress website cost guide" },
+						" to compare hosting, plugins and build scope, and the ",
+						{ href: "/shopify-store-cost", label: "Shopify store cost guide" },
+						" to separate the subscription, theme and app costs. For payment gateways, check processing charges against your expected order volume and see ",
+						{ href: "https://help.shopify.com/en/manual/your-account/manage-billing/billing-charges/types-of-charges/third-party-charges/third-party-transaction-fees", label: "Shopify’s rules for additional transaction fees" },
+						" if you plan to use an external provider.",
+					],
+				],
+				table: {
+					headers: ["Cost factor", "WordPress estimate", "Shopify estimate"],
+					rows: [
+						["Build and setup", "Budget for page templates, design, content and the store features you want.", "Budget for theme setup, product data, collections and any custom sections."],
+						["Hosting and domain", "Compare hosting capacity, backup terms and domain renewal.", "Hosting comes with the subscription. Budget for the domain separately."],
+						["Themes and add-ons", "Allow for paid themes, booking plugins or store extensions and renewals.", "Allow for any paid theme, recurring apps and usage-based app charges."],
+						["Payment fees", "Check the gateway’s processing and any recurring extension fees.", "Check processing fees and whether Shopify charges a separate platform fee for your setup."],
+						["Support", "Plan time or support for updates, recovery and plugin troubleshooting.", "Plan time or support for catalog work, app reviews and theme testing."],
+					],
+				},
+				bullets: [
+					"First-year worksheet. Add the build, domain, recurring bills for the first year, platform or gateway fees at your expected sales volume, and any migration or maintenance work.",
+					"Renewal check. Compare the same setup for year two, including annual licenses and any subscription rate changes already listed in the estimate.",
+					"Budget trade-off. Price your two most expensive requirements individually. A store app or a booking workflow that affects every order can matter more than the base plan.",
 				],
 			},
 			{
 				heading: "How to make the decision",
 				paragraphs: [
-					"Ask three questions. Do you mainly sell products online? Do you need many content and SEO pages? How much technical maintenance can you handle? If you sell products and want a simple setup, Shopify is usually the faster start. If your business depends on content, services and inquiries, WordPress is often the better base.",
+					"List your three most important customer actions and walk through each on a phone. A local service business may need someone to find a location, read about a service and submit a form. A product business may need a shopper to filter a catalog, check delivery and pay. Pick the platform that supports those actions with a setup your team can operate.",
+					"Include whoever manages orders or edits content in the review. Give them a task they will repeat every week, such as updating a price or publishing a case study. Their experience exposes friction that a demo rarely shows. The matrix gives a starting point for common business types.",
+				],
+				table: {
+					headers: ["Business type", "Start with", "Why"],
+					rows: [
+						["Local service business", "WordPress", "Give services and locations their own pages and route inquiries to the right team."],
+						["Content or blog-led", "WordPress", "Use more flexible editorial templates, categories and reusable content."],
+						["DTC product store", "Shopify", "Start with a hosted checkout, inventory and order tools for direct sales."],
+						["Large catalog", "Shopify first", "Test the biggest product groups, filters and stock sync against real catalog data."],
+						["Memberships or bookings", "WordPress first", "Model time slots or access rules around your site using suitable extensions."],
+						["Multilingual business", "By priority", "Start with Shopify for a store with localized catalogs, or WordPress for a content-led site with translated sections."],
+					],
+				},
+			},
+			{
+				heading: "SEO, speed and control over URLs",
+				paragraphs: [
+					"Both platforms can publish indexable pages with titles, descriptions, canonical tags and a sitemap. WordPress gives you more choice over permalink structures and editorial layouts. Shopify lets you edit handles within its standard product, collection and blog paths. Check which paths are important to keep before moving a site, especially if past campaigns or other websites link to them.",
+					"WordPress usually gives editorial teams more options for detailed content types and archives. Shopify can handle a store blog and supporting pages, so a product business can keep buying guides with its catalog. Use distinct titles and helpful internal links, and check for duplicate pages generated by filters, variants or translations.",
+					"Structured data depends on what the theme, plugin or app outputs. Compare the rendered page with what users see. Watch for duplicate product schema when a theme and an app both add it, and validate the pages that matter before launch. Structured data can help search engines interpret a page, and rankings still depend on factors beyond the platform.",
+					"Measure a homepage, a typical landing page and your busiest product or service template on mobile. Large images, tracking scripts, theme code and third-party integrations affect either platform. On WordPress, hosting and cache behavior also deserve attention. Fix the problems a visitor actually encounters before comparing platform scores.",
+				],
+			},
+			{
+				heading: "When to use both or switch platforms",
+				paragraphs: [
+					"Keep WordPress for the main site and add Shopify for the store when your existing articles, services or lead forms serve a distinct purpose. For example, the main domain can host your educational content and a shop subdomain can handle product pages and checkout. Match the branding and navigation, give each product a primary page, and test tracking and consent across the two sites. Two systems also mean two sets of changes to coordinate.",
 					[
-						"Many businesses use both. WordPress runs the main website and blog, and a Shopify store handles products and checkout. If you decide to use Shopify for selling, ",
+						"If you decide to use Shopify for selling, ",
 						{ href: "/blog/custom-shopify-theme-vs-ready-made-theme", label: "compare custom and ready-made Shopify themes" },
 						" before paying for one.",
 					],
+					[
+						"If the store itself needs to move, use a ",
+						{ href: "/services/woocommerce-to-shopify-migration", label: "WooCommerce to Shopify migration plan" },
+						" to define what happens to products, customers, orders and old URLs. For a site that should stay on WordPress while moving hosts or domains, see ",
+						{ href: "/services/wordpress-migration", label: "WordPress site migration services" },
+						". Plan the launch window around the last orders or updates on the old site.",
+					],
+					[
+						"Create a map from old addresses to their closest new equivalents, check permanent redirects, update internal links and submit the new sitemap. Monitor important landing pages and indexing after launch. ",
+						{ href: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes", label: "Google’s site move guidance" },
+						" explains how search engines discover changed URLs over time.",
+					],
+				],
+			},
+			{
+				heading: "Common mistakes before you pay for a build",
+				paragraphs: [
+					[
+						"Write down who checks the site after a theme or extension update. The ",
+						{ href: "/blog/wordpress-website-maintenance-checklist", label: "WordPress maintenance checklist" },
+						" is a useful starting point for assigning backups, updates and checks. For Shopify, give someone responsibility for reviewing app permissions, theme changes and checkout after updates.",
+					],
+					[
+						"If the choice is still close, ",
+						{ href: "/contact", label: "send me your site or store brief" },
+						" with your essential workflows, who will manage the site and when you want to launch. Those details make the platform decision and estimate easier to compare.",
+					],
+				],
+				bullets: [
+					"Choosing based on a theme demo. Test your actual product data, navigation and buying or booking flow before paying for a theme.",
+					"Ignoring app and plugin renewals. List what each tool adds, what it costs to keep, and whether two tools solve the same problem.",
+					"Leaving maintenance unassigned. Name an owner for account access, testing and recovery so a broken integration has someone to fix it.",
+					"Treating migration as a visual refresh. Inventory important URLs, products and customer records before redesigning or moving a live site.",
 				],
 			},
 		],
@@ -946,13 +1089,18 @@ const extras: Record<string, Pick<EnrichedBlogPost, "category" | "keyPoints" | "
 	"wordpress-vs-shopify-which-platform-to-choose": {
 		category: "WordPress",
 		keyPoints: [
-			"Choose Shopify if selling products online is the main job of the site.",
 			"Choose WordPress if your business depends on content, service pages and inquiries.",
-			"Many businesses use both: WordPress for the main site, Shopify for the store.",
+			"Choose Shopify if selling and shipping products is the main job of the site.",
+			"You can use WordPress for the main site and Shopify for the store.",
 		],
 		faqs: [
-			{ question: "Is WordPress or Shopify cheaper?", answer: "WordPress software is free, but you pay for hosting, premium plugins and maintenance. Shopify charges a monthly subscription that includes hosting and security, plus the cost of any apps. The cheaper option depends on how much of the technical work you want handled for you." },
-			{ question: "Can I sell products on WordPress?", answer: "Yes. WooCommerce adds a full online store to WordPress. It suits businesses that want content and a store on one site and are happy to manage hosting and updates." },
+			{ question: "Is WordPress or Shopify cheaper?", answer: "A straightforward WordPress service site may have lower recurring costs when it needs few paid extensions. For a product store, Shopify can be simpler to budget for because hosting and commerce tools are part of the subscription. Compare the same features, support and expected payment costs for both platforms." },
+			{ question: "Can I sell products on WordPress?", answer: "Yes. WooCommerce adds products, inventory, shipping and checkout to WordPress. It fits a business that wants a store alongside its content or needs more control over the way it sells. Test the payment, delivery and stock workflows you need before choosing extensions." },
+			{ question: "Can I switch from WordPress to Shopify later?", answer: "Yes. Make a list of the products, customers, orders and content you need to move. Some records need a separate import workflow. Plan new templates, checkout settings and redirects alongside the data transfer, and test representative orders before switching the domain." },
+			{ question: "Is WordPress or Shopify better for SEO?", answer: "WordPress gives you more control over content types and URL structures. Shopify offers SEO settings for a standard storefront. Either can support search visibility. Focus on the pages customers need, a clean internal link structure and a redirect plan if URLs change." },
+			{ question: "Which platform needs less maintenance?", answer: "Shopify handles platform hosting and core updates. Your team still maintains the theme, installed apps and store settings. With self-hosted WordPress, someone also needs to own backups, WordPress and plugin updates, and recovery testing." },
+			{ question: "What should I include in the total first-year cost?", answer: "Add the build, domain, hosting or Shopify subscription, paid themes and extensions, maintenance and payment fees at your expected sales volume. Include migration or content preparation if applicable. Compare renewal costs separately so the estimate reflects what you will pay after the first year." },
+			{ question: "Which platform should I choose if I sell in several countries?", answer: "Start with the countries, languages, currencies and shipping rules you need. For a product-first store, check which market features and payment methods are available on the Shopify setup you are considering. For a content-led site, test how WordPress translations connect with your forms or WooCommerce pages. Run through a real purchase or inquiry in each priority market." },
 		],
 	},
 	"shopify-store-customization-guide": {
